@@ -1,3 +1,13 @@
+<strong>Buttergen v0.4-dev.20</strong>
+
+A development build, so keep a copy of your saves folder before playing.
+
+Fixes:
+- In multi clan mode, illness and injury events name cats from the sick cat's own Clan, not a healer from another Clan (a player report)
+- Clicking quickly through relationship pages no longer crashes the game or goes into negative pages (a player report)
+- Thoughts no longer name your cat before they're born (a player report)
+- When guessing why a Clanmate broke the code, "hungry" and "to meet someone" are only offered for misdeeds where they fit (a player report)
+
 <strong>Buttergen v0.4-dev.19</strong>
 
 A development build, so keep a copy of your saves folder before playing.
