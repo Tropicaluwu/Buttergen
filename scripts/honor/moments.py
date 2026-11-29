@@ -12,7 +12,7 @@ from scripts.events_module.text_adjust import event_text_adjust
 from scripts.game_structure import game
 from scripts.game_structure.localization import load_lang_resource
 from scripts.honor import core
-from scripts.honor.acts import ACTS, CAUSES, HONOR_LOSS
+from scripts.honor.acts import ACTS, CAUSES, HONOR_LOSS, HUNGER, LONGING
 
 MENTOR, DEPUTY, SENTENCE, WHY = "mentor", "deputy", "sentence", "why"
 KINDS = (MENTOR, DEPUTY, SENTENCE, WHY)
@@ -147,6 +147,15 @@ def _other_clan(c):
     return found
 
 
+# reasons that only make sense for some misdeeds (hunger for food, longing for meeting someone):
+# they're only a guess when the misdeed lists them
+ONLY_IF_LISTED = (HUNGER, LONGING)
+
+
+def _fits(cause, key) -> bool:
+    return cause not in ONLY_IF_LISTED or cause in ACTS[key]["causes"]
+
+
 def offer_why(cat, key, heard=False, other_clan=None):
     from scripts import let_decide
     from scripts.honor import choices
@@ -155,8 +164,8 @@ def offer_why(cat, key, heard=False, other_clan=None):
         # a guess for the player
         return
     real = _real_reason(cat, key)
-    others = [c for c in CAUSES if c != real]
-    answers = [real] + sample(others, 2) + [FUN]
+    others = [c for c in CAUSES if c != real and _fits(c, key)]
+    answers = [real] + sample(others, min(2, len(others))) + [FUN]
     shuffle(answers)
     choices._offer({"kind": WHY, "offender": cat.ID, "act": key, "answers": answers, "heard": heard,
                     "clan": other_clan.name if other_clan else None})
