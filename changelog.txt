@@ -1,3 +1,11 @@
+<strong>Buttergen v0.4-dev.21</strong>
+
+A development build, so keep a copy of your saves folder before playing.
+
+Fixes:
+- In multi clan mode, events about another Clan's cats name that Clan, not yours (your Clan was celebrating other Clans' new mates) (a player report)
+- Kits no longer wonder if a dead cat will mentor them, and other thoughts about living Clanmates no longer name dead cats (a player report)
+
 <strong>Buttergen v0.4-dev.20</strong>
 
 A development build, so keep a copy of your saves folder before playing.

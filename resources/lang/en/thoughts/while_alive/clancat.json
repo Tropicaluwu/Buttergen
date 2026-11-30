@@ -110,6 +110,7 @@
                 ]
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "-kitten"
                 ]
@@ -1657,6 +1658,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "status": [
                     "elder"
                 ]
@@ -2734,7 +2736,7 @@
                     ]
                 }
             },
-            "r_c": {}
+            "r_c": {"group": ["-afterlife"]}
         }
     },
     {
@@ -2768,7 +2770,7 @@
                     ]
                 }
             },
-            "r_c": { }
+            "r_c": {"group": ["-afterlife"] }
         }
     },
     {
@@ -6806,6 +6808,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "age": [
                     "kitten",
                     "adolescent"
@@ -7131,6 +7134,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "age": [
                     "kitten"
                 ]
@@ -7445,6 +7449,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "age": [
                     "kitten"
                 ]
@@ -7469,6 +7474,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "age": [
                     "kitten"
                 ]
@@ -7723,6 +7729,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "age": [
                     "newborn",
                     "kitten"
@@ -7938,6 +7945,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "health": {
                     "condition": [
                         "running_nose"
@@ -7962,6 +7970,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "health": {
                     "condition": [
                         "whitecough",
@@ -7986,6 +7995,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "health": {
                     "condition": [
                         "whitecough"
@@ -8009,6 +8019,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "health": {
                     "condition": [
                         "greencough"
@@ -8032,6 +8043,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "health": {
                     "condition": [
                         "yellowcough"
@@ -8055,6 +8067,7 @@
                 }
             },
             "r_c": {
+                "group": ["-afterlife"],
                 "health": {
                     "condition": [
                         "redcough"
