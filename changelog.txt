@@ -1,3 +1,10 @@
+<strong>Buttergen v0.3.13</strong>
+
+Fixes:
+- In multi clan mode, illness and injury events name cats from the sick cat's own Clan, not a healer from another Clan
+- In multi clan mode, events about another Clan's cats name that Clan, not yours (your Clan was celebrating other Clans' new mates)
+- Kits no longer wonder if a dead cat will mentor them, and other thoughts about living Clanmates no longer name dead cats
+
 <strong>Buttergen v0.3.12</strong>
 
 Fixes:
