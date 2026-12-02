@@ -1,3 +1,8 @@
+<strong>Buttergen v0.3.14</strong>
+
+Fixes:
+- Cats from newer Lifegen Genetics or Genemod saves no longer show as an ERROR sprite: two rusting markings were missing (a player report)
+
 <strong>Buttergen v0.3.13</strong>
 
 Fixes:
