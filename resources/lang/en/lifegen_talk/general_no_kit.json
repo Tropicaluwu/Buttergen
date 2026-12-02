@@ -80258,5 +80258,26 @@
             "What, y_c? Don't look at me like that. Of course, I'm not going to question your motives.",
             "... Well..."
         ]
+    },
+    "bg_furbydoc_leafbare_decorations": {
+        "frequency": 2,
+        "season": [
+            "leaf-bare"
+        ],
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "backstory": [
+                    "formerlyakittypet"
+                ]
+            }
+        },
+        "intro": [
+            "Oh, hey, y_c! I'm just setting up some decorations.",
+            "[In front of t_c is an impressive collection of feathers, pinecones, even a few shiny scraps from Twoleg pelts.]",
+            "See, there was this thing my housefolk would do every leaf-bare, where they hang trinkets up on branches for me to knock down, and I figured it'd be a fun game to lift our spirits while it's cold and miserable out.",
+            "At the end, they'd even give me a pelt stuffed with prey! Though I haven't figured out how to make those yet...",
+            "Oh, you want to help? That's great! I was thinking of hanging these feathers near the nursery, let's go!"
+        ]
     }
 }

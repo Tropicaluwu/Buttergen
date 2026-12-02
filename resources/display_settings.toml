@@ -133,6 +133,8 @@
         "frequent code events" = false
         ambition = true
         jealousy = true
+        "play as your cat" = false
+        "long disasters" = true
 
     # BUTTERGEN: the Clan's own warrior code (scripts/honor/code.py), one checkbox per rule
     [clan.code]
@@ -142,6 +144,7 @@
         "code leader's word" = true
         "code own clan" = true
         "healer mates break the code" = false
+        "healers cross borders" = true
         "code no needless killing" = true
         "code border markers" = true
         "code gathering truce" = true

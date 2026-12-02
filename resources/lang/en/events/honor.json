@@ -30,5 +30,47 @@
             "lost_trust": "lost trust",
             "demotion": "demoted"
         }
+    },
+    "log": {
+        "link": "(history)",
+        "title": "%{name}'s honor",
+        "empty": "Nothing has changed %{name}'s honor yet.",
+        "note": "The last 20 changes, newest first.",
+        "line": "Moon %{moon}: %{line} (%{amount})",
+        "why": {
+            "broke": "%{act}",
+            "along": "went along when a patrolmate %{act}",
+            "resisted": "almost %{act}, but didn't",
+            "stopped": "stopped a patrolmate before they %{act}",
+            "kept": "%{act}",
+            "reported": "reported a cat who %{act}",
+            "served": "served {PRONOUN/m_c/poss} sentence",
+            "switched": "joined another Clan the warrior code's way",
+            "broke_any": "broke the warrior code",
+            "kept_any": "kept the warrior code"
+        },
+        "follow": {
+            "give_share": "gave {PRONOUN/m_c/poss} share of fresh-kill to a hungry Clanmate",
+            "defend_clanmate": "stood up for a Clanmate who was blamed unfairly",
+            "help_kit": "carried a lost kit back to o_c_n",
+            "renew_markers": "renewed the o_c_n border markers",
+            "feed_elders": "brought {PRONOUN/m_c/poss} catch to the elders first",
+            "keep_vigil": "kept watch over the camp all night",
+            "extra_patrol": "joined extra patrols",
+            "practice": "practiced long after training was over",
+            "help_healer": "helped in the healer's den",
+            "honest_sign": "shared a bad sign from StarClan honestly",
+            "sick_vigil": "stayed up all night with a sick Clanmate",
+            "teach_apprentice": "taught {PRONOUN/m_c/poss} apprentice every herb in the stores",
+            "share_herbs": "shared herbs with o_c_n's healer",
+            "settle_fairly": "settled a quarrel fairly",
+            "nurse_kit": "nursed a kit that wasn't {PRONOUN/m_c/poss} own",
+            "watch_nursery": "watched over the nursery all night",
+            "old_stories": "taught the kits the warrior code through the old stories",
+            "fair_patrols": "organized the patrols fairly",
+            "lead_dawn": "led the dawn patrol {PRONOUN/m_c/self}",
+            "eat_last": "ate only after every cat had eaten",
+            "leader_vigil": "sat vigil for a Clanmate all night"
+        }
     }
 }

@@ -101,7 +101,7 @@ def on_new_mate(cat_a, cat_b):
             continue
         rec["secret"].append(mate.ID)
         if game.clan.age > 0:
-            core.change_honor(healer, -randint(*HONOR_LOSS["serious"]))
+            core.change_honor(healer, -randint(*HONOR_LOSS["serious"]), why="broke", act=MATE_ACT)
             from scripts.honor import witness
 
             if _alive_in_clan(mate):
@@ -177,7 +177,7 @@ def _adoptions():
             if kit.ID in rec["adopted"]:
                 continue
             rec["adopted"].append(kit.ID)
-            core.change_honor(healer, -randint(*HONOR_LOSS["serious"]))
+            core.change_honor(healer, -randint(*HONOR_LOSS["serious"]), why="broke", act=ADOPT_ACT)
             witness.report(healer, None, ADOPT_ACT, None, "out")
 
 
@@ -236,7 +236,7 @@ def after_birth(bearer, other_parents, kits):
     if not healers:
         return
     for healer in healers:
-        core.change_honor(healer, -randint(*HONOR_LOSS["serious"]))
+        core.change_honor(healer, -randint(*HONOR_LOSS["serious"]), why="broke", act=KITS_ACT)
     living = [k for k in kits if not k.dead]
     if not living:
         return

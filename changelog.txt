@@ -1,3 +1,32 @@
+<strong>Buttergen v0.4-dev.22</strong>
+
+A development build, so keep a copy of your saves folder before playing.
+
+New:
+- Play as your cat (Buttergen tab in Clan Settings): your cat can only do what their rank allows. Buttons for other ranks are grayed out, and hovering says who can use them. When your cat's new rank opens something up, an event says what
+- A new Cruel Season card, No Turning Back: Play as your cat is always on
+- Kits who sneak out or wander to the border get scolded, clear out the elders' bedding, or, if they keep at it, wait a moon longer for their apprentice ceremony (a player suggestion)
+- Long disasters (Buttergen tab, on by default): droughts, floods, wildfires, blizzards and more can last a few moons, costing prey and hurting cats. Lifegen wrote them, but they were turned off (a player suggestion)
+- War plans: while your Clan is at war, the leader's den can pick a plan: attack, defend, raid or seek peace (a player suggestion)
+- Healers may cross borders (warrior code tab, on by default): healers' border crossings rarely count as breaking the code (a player suggestion)
+- Deathbed confessions only reveal serious misdeeds, not small ones like eating kittypet food (a player suggestion)
+- Six new talk lines with kits, apprentices and ex-kittypets (a player suggestion)
+- Old parents: when your cat's parent becomes an elder, your cat goes to see them, and every so often something comes up (aching joints, a cough, a secret, one last walk, and more) with a kind, a middle and a cold answer they'll remember (a player suggestion)
+- Honor history: click "(history)" after a cat's honor on their profile to see the last 20 things that changed it, and when (a player suggestion)
+- When your cat is dead, talking to a living cat in another Clan has six lines of its own instead of the bug line (a player report)
+- With Pride And Joy, the no deputy line says none of the leader's kits are old enough yet, and shows every 6 moons instead of every moon (a player report)
+
+Fixes:
+- Talking to a loner, rogue or kittypet your cat has met no longer gives the bug line: they have 23 lines of their own for talking, insults and flirts (a player report)
+- Loners, rogues and kittypets met while exploring no longer think about their new place in the Clan (a player report)
+- Cat maker: picking None for vitiligo takes the vitiligo gene away too (it stayed, and could show as the cat grew up) (a player report)
+- Cat maker: picking the tortie color a real tortie has (like Red on a black cat), or the cat's own pattern as the tortie pattern, no longer makes a chimera, so going back to them takes the chimera away (a player report)
+- When another Clan catches a cat breaking the code, it says that cat's own Clan will hear of it, not the player's Clan (a player report)
+- A solo hunting patrol no longer crashes when no patrol fits the chosen prey size (a player report)
+- Feeding a nursing kit by hand works again (kits under 3 moons with their mother stayed hungry no matter how often they were fed) (a player report)
+- In multi clan mode, relationship logs from another Clan's patrol name that Clan, not the player's (a cat who joined FlickClan was "invited to ShiveringClan") (a player report)
+- In multi clan mode, kits who come along when their parent joins another Clan join that Clan too, not the player's
+
 <strong>Buttergen v0.4-dev.21</strong>
 
 A development build, so keep a copy of your saves folder before playing.

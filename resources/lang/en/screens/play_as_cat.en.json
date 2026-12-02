@@ -1,0 +1,29 @@
+{
+    "en": {
+        "roles": "Only the leader can change a cat's role.",
+        "mentor": "Only the leader can change mentors.",
+        "exile": "Only the leader can exile cats.",
+        "adoptive_parents": "Only the leader can change a cat's adoptive parents. Your cat can change them for their own kits.",
+        "name": "Only the leader can rename other cats.",
+        "mate": "Cats choose their own mates. Your cat can only choose their own.",
+        "kits": "Only your cat can try for kits.",
+        "kill": "Your cat can't decide who lives or dies. Murder is still their own choice.",
+        "god": "Not in Play as your cat.",
+        "leader_den": "Only the leader can use the leader's den. The deputy can while the leader is away.",
+        "warrior_den": "Only the deputy and the leader can set the Clan's focus.",
+        "feed": "Only the deputy and the leader can choose who eats first.",
+        "war_plans": "Only the deputy and the leader can plan the war.",
+        "healer_den": "Only healers can treat cats.",
+        "mediation": "Only mediators can mediate.",
+        "nursery": "Only queens can advise cats in the nursery.",
+        "rank_up": {
+            "deputy": "As deputy, m_c can now set the Clan's focus and choose who eats first, and can use the leader's den while the leader is away.",
+            "leader": "As leader, m_c can now decide the Clan's roles, mentors and names, and who is exiled.",
+            "healer apprentice": "As a healer apprentice, m_c can now help out in the healer's den.",
+            "healer": "As a healer, m_c now looks after the healer's den.",
+            "mediator apprentice": "As a mediator apprentice, m_c can now watch mediations in the clearing.",
+            "mediator": "As a mediator, m_c can now mediate between Clanmates.",
+            "queen": "As a queen, m_c can now give advice in the nursery."
+        }
+    }
+}

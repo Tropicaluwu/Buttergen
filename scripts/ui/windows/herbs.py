@@ -72,6 +72,10 @@ class HerbManagementWindow(GameWindow):
                 container=self,
                 anchors={"bottom": "bottom", "centerx": "centerx"},
             )
+            # BUTTERGEN: Play as your cat, only healers and their apprentices go in
+            from scripts import play_as_cat
+
+            play_as_cat.apply(self.med_den_button, "healer_den")
         else:
             self.med_den_button = None
 

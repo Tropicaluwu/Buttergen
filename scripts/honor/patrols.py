@@ -203,7 +203,8 @@ def _break(spec, offender, patrol, cats, other_clan) -> list:
     act = spec["act"]
     level = spec["level"] or ACTS[act]["level"]
     low, high = HONOR_LOSS[level]
-    core.change_honor(offender, -(high if spec["top"] else randint(low, high)))
+    core.change_honor(offender, -(high if spec["top"] else randint(low, high)), why="broke", act=act,
+                      clan=other_clan)
     offender.code_done[act] = game.clan.age
     for cause in ACTS[act]["causes"]:
         offender.temptation[cause] = 0
@@ -253,7 +254,8 @@ def _follower_loss(spec, cat, offenders, cats) -> bool:
     if cat is you and spec["ordered"] and cat.status.rank == CatRank.APPRENTICE and leader is not you:
         return False  # answer 1: an apprentice following the patrol leader's order
     low, high = HONOR_LOSS[spec["follower_level"]]
-    core.change_honor(cat, -randint(low, high))
+    core.change_honor(cat, -randint(low, high), why="along", act=spec["act"],
+                      about=next((o for o in offenders if o), None))
     return True
 
 
@@ -265,6 +267,10 @@ def _run_break(spec, patrol, cats, text, other_clan) -> list:
     else:
         c = _cat(spec["who"], cats, text)
         offenders = [c] if _alive(c) else []
+    if not offenders:
+        return []
+    # healers may cross borders (Warrior code tab)
+    offenders = [c for c in offenders if not code.healer_excused(spec["act"], c)]
     if not offenders:
         return []
     lines = []
@@ -312,9 +318,10 @@ def _run_gain(spec, cats, text, other_clan) -> list:
         return []
     cat.code_done[key] = game.clan.age
     if spec["kind"] == "resist":
-        core.change_honor(cat, randint(*RESIST_GAIN))
+        core.change_honor(cat, randint(*RESIST_GAIN), why="resisted", act=spec["act"], clan=other_clan)
         return _post("resist", cat, spec["act"], other_clan)
-    core.change_honor(cat, randint(*HONOR_GAIN) + spec.get("extra", 0))
+    core.change_honor(cat, randint(*HONOR_GAIN) + spec.get("extra", 0),
+                      why="stopped" if spec["kind"] == "stop" else "kept", act=spec["act"], clan=other_clan)
     core.change_reputation(cat, randint(*REPUTATION_GAIN))
     return []
 

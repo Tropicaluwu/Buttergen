@@ -73,6 +73,7 @@ LIFEGEN_SAVED_FIELDS = (
     "clan_trust",
     "temptation",
     "code_done",
+    "honor_log",
     "code_record",
     "code_sentence",
     "code_exile",
@@ -118,6 +119,8 @@ def accurate_porting(cat, info):
     cat.phenotype.ext = ["E", "E"]
     cat.phenotype.corin = ["N", "N"]
     cat.phenotype.karp = ["k", "k"]
+    # BUTTERGEN: no vitiligo unless the pelt has it (the cat maker's "None" left the gene on)
+    cat.phenotype.vitiligo = False
     cat.phenotype.bleach = ["Lb", "Lb"]
     cat.phenotype.ghosting = ["gh", "gh"]
     cat.phenotype.satin = ["St", "St"]

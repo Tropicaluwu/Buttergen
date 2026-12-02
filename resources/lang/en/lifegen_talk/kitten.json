@@ -25912,5 +25912,261 @@
             "[t_c's own tail puffs up, and {PRONOUN/t_c/subject} {VERB/t_c/drape/drapes} {PRONOUN/t_c/poss} paws over it protectively.]",
             "[Hm. Maybe that was a bit too much for t_c?]"
         ]
+    },
+    "bg_furbydoc_career_warrior": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {
+                "rank": [
+                    "warrior"
+                ]
+            },
+            "t_c": {
+                "cluster": [
+                    "silly",
+                    "troublesome"
+                ]
+            },
+            "r_c": {}
+        },
+        "relationships": [
+            {
+                "cats_from": [
+                    "r_c"
+                ],
+                "cats_to": [
+                    "t_c"
+                ],
+                "relationship": [
+                    "parent/child"
+                ]
+            }
+        ],
+        "intro": [
+            "y_c! y_c! Why'd you choose to be a warrior?"
+        ],
+        "intro_choices": {
+            "choice1": {
+                "text": "It's a long answer.",
+                "next_scene": "long"
+            },
+            "choice2": {
+                "text": "I thought it would be fun.",
+                "next_scene": "fun"
+            },
+            "choice3": {
+                "text": "It's how I felt I could help the Clan best.",
+                "next_scene": "help"
+            }
+        },
+        "long": [
+            "Okay, I don't care then!",
+            "[{PRONOUN/t_c/subject/CAP} {VERB/t_c/turn/turns} around and {VERB/t_c/bound/bounds} away, leaving you perplexed.]"
+        ],
+        "fun": [
+            "You were right, weren't you? I can't wait till I'm a warrior like you! I already win all my fights against r_c, so I'll be the greatest warrior ever!",
+            "[You decide to spare t_c from the more boring and tiresome parts of your job as {PRONOUN/t_c/subject} {VERB/t_c/chatter/chatters} excitedly about {PRONOUN/t_c/poss} plans.]"
+        ],
+        "help": [
+            "[t_c looks at you skeptically.]",
+            "Right, but how am I supposed to know which one that is?",
+            "Ugh, you're not about to tell me it's different for everycat, or that I still have lots of time, right? r_c already said that!",
+            "[You give t_c a sympathetic shrug before {PRONOUN/t_c/subject} {VERB/t_c/sigh/sighs} and {VERB/t_c/walk/walks} away.]"
+        ]
+    },
+    "bg_furbydoc_career_healer": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {
+                "rank": [
+                    "healer"
+                ]
+            },
+            "t_c": {
+                "cluster": [
+                    "silly",
+                    "troublesome"
+                ]
+            },
+            "r_c": {}
+        },
+        "relationships": [
+            {
+                "cats_from": [
+                    "r_c"
+                ],
+                "cats_to": [
+                    "t_c"
+                ],
+                "relationship": [
+                    "parent/child"
+                ]
+            }
+        ],
+        "intro": [
+            "y_c! y_c! Why'd you choose to be a healer?"
+        ],
+        "intro_choices": {
+            "choice1": {
+                "text": "It's a long answer.",
+                "next_scene": "long"
+            },
+            "choice2": {
+                "text": "I thought it would be fun.",
+                "next_scene": "fun"
+            },
+            "choice3": {
+                "text": "It's how I felt I could help the Clan best.",
+                "next_scene": "help"
+            }
+        },
+        "long": [
+            "Okay, I don't care then!",
+            "[{PRONOUN/t_c/subject/CAP} {VERB/t_c/turn/turns} around and {VERB/t_c/bound/bounds} away, leaving you perplexed.]"
+        ],
+        "fun": [
+            "Really? I think hunting and fighting foxes would be way more fun than your job!",
+            "Actually, what is it you do all day?",
+            "[As you explain, you're surprised to see t_c absorbed in your answer, looking as if {PRONOUN/t_c/subject} just had an epiphany about the meaning of life.]",
+            "That's it, y_c! I'll be a healer, just like you!",
+            "[{PRONOUN/t_c/subject/CAP} {VERB/t_c/bound/bounds} away without another word, no doubt to spread the news of {PRONOUN/t_c/poss} new destiny to the Clan.]",
+            "[You wonder just how serious {PRONOUN/t_c/subject} {VERB/t_c/are/is} being.]"
+        ],
+        "help": [
+            "[t_c looks at you skeptically.]",
+            "Right, but how am I supposed to know which one that is?",
+            "Ugh, you're not about to tell me it's different for everycat, or that I still have lots of time, right? r_c already said that!",
+            "[You give t_c a sympathetic shrug before {PRONOUN/t_c/subject} {VERB/t_c/sigh/sighs} and {VERB/t_c/walk/walks} away.]"
+        ]
+    },
+    "bg_furbydoc_career_mediator": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {
+                "rank": [
+                    "mediator"
+                ]
+            },
+            "t_c": {
+                "cluster": [
+                    "silly",
+                    "troublesome"
+                ]
+            },
+            "r_c": {}
+        },
+        "relationships": [
+            {
+                "cats_from": [
+                    "r_c"
+                ],
+                "cats_to": [
+                    "t_c"
+                ],
+                "relationship": [
+                    "parent/child"
+                ]
+            }
+        ],
+        "intro": [
+            "y_c! y_c! Why'd you choose to be a mediator?"
+        ],
+        "intro_choices": {
+            "choice1": {
+                "text": "It's a long answer.",
+                "next_scene": "long"
+            },
+            "choice2": {
+                "text": "I thought it would be fun.",
+                "next_scene": "fun"
+            },
+            "choice3": {
+                "text": "It's how I felt I could help the Clan best.",
+                "next_scene": "help"
+            }
+        },
+        "long": [
+            "Okay, I don't care then!",
+            "[{PRONOUN/t_c/subject/CAP} {VERB/t_c/turn/turns} around and {VERB/t_c/bound/bounds} away, leaving you perplexed.]"
+        ],
+        "fun": [
+            "Really? I think hunting and fighting foxes would be way more fun than your job!",
+            "Actually, what is it you do all day?",
+            "[As you explain, you're surprised to see t_c absorbed in your answer, looking as if {PRONOUN/t_c/subject} just had an epiphany about the meaning of life.]",
+            "That's it, y_c! I'll be a mediator, just like you!",
+            "[{PRONOUN/t_c/subject/CAP} {VERB/t_c/bound/bounds} away without another word, no doubt to spread the news of {PRONOUN/t_c/poss} new destiny to the Clan.]",
+            "[You wonder just how serious {PRONOUN/t_c/subject} {VERB/t_c/are/is} being.]"
+        ],
+        "help": [
+            "[t_c looks at you skeptically.]",
+            "Right, but how am I supposed to know which one that is?",
+            "Ugh, you're not about to tell me it's different for everycat, or that I still have lots of time, right? r_c already said that!",
+            "[You give t_c a sympathetic shrug before {PRONOUN/t_c/subject} {VERB/t_c/sigh/sighs} and {VERB/t_c/walk/walks} away.]"
+        ]
+    },
+    "bg_furbydoc_career_queen": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {
+                "rank": [
+                    "queen"
+                ]
+            },
+            "t_c": {
+                "cluster": [
+                    "silly",
+                    "troublesome"
+                ]
+            },
+            "r_c": {}
+        },
+        "relationships": [
+            {
+                "cats_from": [
+                    "r_c"
+                ],
+                "cats_to": [
+                    "t_c"
+                ],
+                "relationship": [
+                    "parent/child"
+                ]
+            }
+        ],
+        "intro": [
+            "y_c! y_c! Why'd you choose to be a queen?"
+        ],
+        "intro_choices": {
+            "choice1": {
+                "text": "It's a long answer.",
+                "next_scene": "long"
+            },
+            "choice2": {
+                "text": "I thought it would be fun.",
+                "next_scene": "fun"
+            },
+            "choice3": {
+                "text": "It's how I felt I could help the Clan best.",
+                "next_scene": "help"
+            }
+        },
+        "long": [
+            "Okay, I don't care then!",
+            "[{PRONOUN/t_c/subject/CAP} {VERB/t_c/turn/turns} around and {VERB/t_c/bound/bounds} away, leaving you perplexed.]"
+        ],
+        "fun": [
+            "Really? I think hunting and fighting foxes would be way more fun than your job!",
+            "Actually, what is it you do all day?",
+            "[As you explain, you're surprised to see t_c absorbed in your answer, looking as if {PRONOUN/t_c/subject} just had an epiphany about the meaning of life.]",
+            "That's it, y_c! I'll be a queen, just like you!",
+            "[{PRONOUN/t_c/subject/CAP} {VERB/t_c/bound/bounds} away without another word, no doubt to spread the news of {PRONOUN/t_c/poss} new destiny to the Clan.]",
+            "[You wonder just how serious {PRONOUN/t_c/subject} {VERB/t_c/are/is} being.]"
+        ],
+        "help": [
+            "[t_c looks at you skeptically.]",
+            "Right, but how am I supposed to know which one that is?",
+            "Ugh, you're not about to tell me it's different for everycat, or that I still have lots of time, right? r_c already said that!",
+            "[You give t_c a sympathetic shrug before {PRONOUN/t_c/subject} {VERB/t_c/sigh/sighs} and {VERB/t_c/walk/walks} away.]"
+        ]
     }
 }

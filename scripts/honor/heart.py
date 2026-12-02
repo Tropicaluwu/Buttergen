@@ -168,7 +168,7 @@ def _start(home, away, decided_by_you=False):
                          "out": False, "met_moon": None})
     home.set_mate(away)
     if not open_:
-        core.change_honor(home, -randint(*HONOR_LOSS["serious"]))
+        core.change_honor(home, -randint(*HONOR_LOSS["serious"]), why="broke", act=ACT)
     if home is _you() or away is _you():
         _post("mates_open" if open_ else "mates", home, away, top=True)
     if affair and not open_:

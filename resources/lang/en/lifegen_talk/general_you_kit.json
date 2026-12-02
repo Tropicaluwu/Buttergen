@@ -15533,5 +15533,57 @@
             "Make sure to come tell me how everything's going. I want to hear about your training, and if anyone's being mean to you, and if you noticed something scary...",
             "Oh! And the good things, too, of course!"
         ]
+    },
+    "bg_furbydoc_hawk": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "cluster": [
+                    "neurotic"
+                ]
+            }
+        },
+        "relationships": [
+            {
+                "cats_from": [
+                    "t_c"
+                ],
+                "cats_to": [
+                    "y_c"
+                ],
+                "relationship": [
+                    "parent/child"
+                ]
+            }
+        ],
+        "intro": [
+            "[You're nestled under t_c's legs, the nursery unnervingly quiet following reports of a hawk near camp.]",
+            "[t_c's ears are flat against {PRONOUN/t_c/poss} head, tail and pelt puffed up as {PRONOUN/t_c/subject} {VERB/t_c/scan/scans} the sky for the dangerous bird.]",
+            "[Despite that, when {PRONOUN/t_c/subject} {VERB/t_c/look/looks} down at you, {PRONOUN/t_c/subject} {VERB/t_c/smile/smiles} and {VERB/t_c/lick/licks} the top of your head reassuringly.]",
+            "Don't be afraid, y_c. I won't let it lay a single claw on you."
+        ]
+    },
+    "bg_furbydoc_wet_food": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "backstory": [
+                    "formerlyakittypet"
+                ],
+                "cluster": [
+                    "silly",
+                    "charming"
+                ]
+            }
+        },
+        "intro": [
+            "[You ask t_c if kittypet food is actually gross.]",
+            "[t_c makes a show of checking over {PRONOUN/t_c/poss} shoulders before leaning in and whispering conspiratorially.]",
+            "It's delicious. Don't tell anyone I said so, but it puts mouse to shame!",
+            "[{PRONOUN/t_c/subject/CAP} {VERB/t_c/lean/leans} back with a sly grin.]",
+            "'Cept the dry stuff. Any prey is better than that."
+        ]
     }
 }

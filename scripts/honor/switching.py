@@ -335,7 +335,7 @@ def _told(cat, target, how):
         from scripts.honor import witness
         from scripts.honor.acts import HONOR_LOSS
 
-        core.change_honor(cat, -randint(*HONOR_LOSS["minor"]))
+        core.change_honor(cat, -randint(*HONOR_LOSS["minor"]), why="broke", act="pass_secrets", clan=clan)
         witness.after_break(cat, "pass_secrets", clan, level="minor")
         _post("loyalty_little", cat, leader_of(target), target)
     else:
@@ -359,7 +359,7 @@ def move(cat, target):
     other_clan = clan_of_group(target if target != home_group() else old)
     if other_clan is not None and other_clan is not game.clan:
         cotc.change_clan_relations(game.clan, other_clan, -1)
-    core.change_honor(cat, randint(2, 4))
+    core.change_honor(cat, randint(2, 4), why="switched")
     if old == home_group() and cat.status.rank == CatRank.MEDICINE_CAT:
         game.clan.remove_med_cat(cat)
     cat.history.add_beginning(False)

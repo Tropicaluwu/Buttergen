@@ -114,7 +114,11 @@ def _post(group, offender, witness, key, other_clan, variant=None, named_key=Non
         text = text.replace("[act you]", _phrase(key, True)).replace("[act]", them)
     if named_key:
         text = text.replace("[act r_c]", _phrase(named_key, False, "r_c"))
-    text = event_text_adjust(Cat, text, main_cat=offender, random_cat=witness, clan=game.clan,
+    # c_n in the caught lines is the offender's own Clan
+    from scripts.honor.temptation import clan_of
+
+    own = (clan_of(offender) if group == "caught" and offender else None) or game.clan
+    text = event_text_adjust(Cat, text, main_cat=offender, random_cat=witness, clan=own,
                              other_clan=other_clan)
     ids = [c.ID for c in (offender, witness) if c]
     event = EventInformation(text, ["misc"], ids)
@@ -305,7 +309,8 @@ def report(offender, witness, key, other_clan, group, naming=True, level=None):
         _nudge(offender, witness, like=-randint(5, 10),
                log=moments.log_line("reported", offender, witness, key, other_clan))
         if group == "report":
-            core.change_honor(witness, REPORT_HONOR)
+            core.change_honor(witness, REPORT_HONOR, why="reported", act=key, clan=other_clan,
+                              about=offender)
             core.change_reputation(witness, REPORT_REPUTATION)
             # a friend who reports a friend: they fall out
             from scripts import friends
@@ -382,7 +387,9 @@ def on_skip():
             continue
         if witness is None or witness.dead:
             game.clan.code_secrets.remove(secret)
-            if witness is not None and random() < DEATHBED_CHANCE:
+            # BUTTERGEN: only serious and grave misdeeds are worth a dying cat's last words (a player suggestion)
+            if (witness is not None and (level or ACTS[key]["level"]) in ("serious", "grave")
+                    and random() < DEATHBED_CHANCE):
                 report(offender, witness, key, other_clan, "deathbed", level=level)
             continue
         if _like(witness, offender) < FALLING_OUT_LIKE and witness.status.alive_in_player_clan:

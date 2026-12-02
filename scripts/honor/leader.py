@@ -117,7 +117,7 @@ def misdeed_in_judgment(leader, key):
 
     if not code.counts(key):
         return
-    core.change_honor(leader, -randint(*HONOR_LOSS[ACTS[key]["level"]]))
+    core.change_honor(leader, -randint(*HONOR_LOSS[ACTS[key]["level"]]), why="broke", act=key)
     leader.code_done[key] = game.clan.age
     witness.after_break(leader, key, None)
     after_break(leader, key)

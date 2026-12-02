@@ -1,0 +1,156 @@
+{
+    "bg_mo_flirt_1": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "group": [
+                    "none",
+                    "household",
+                    "loner_group",
+                    "rogue_group"
+                ],
+                "rank": [
+                    "loner",
+                    "rogue"
+                ]
+            }
+        },
+        "intro": [
+            "[t_c's tail brushes yours.]",
+            "If you ever get tired of all those rules, you know where to find me."
+        ]
+    },
+    "bg_mo_flirt_2": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "group": [
+                    "none",
+                    "household",
+                    "loner_group",
+                    "rogue_group"
+                ],
+                "rank": [
+                    "loner",
+                    "rogue"
+                ]
+            }
+        },
+        "intro": [
+            "You're not like the others from c_n, are you? I like that."
+        ]
+    },
+    "bg_mo_flirt_kittypet_1": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "group": [
+                    "none",
+                    "household",
+                    "loner_group",
+                    "rogue_group"
+                ],
+                "rank": [
+                    "kittypet"
+                ]
+            }
+        },
+        "intro": [
+            "[t_c rolls over in the grass.]",
+            "You could visit more often, you know. My housefolk wouldn't even notice."
+        ]
+    },
+    "bg_mo_flirt_kittypet_2": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "group": [
+                    "none",
+                    "household",
+                    "loner_group",
+                    "rogue_group"
+                ],
+                "rank": [
+                    "kittypet"
+                ]
+            }
+        },
+        "intro": [
+            "You're kind of brave, living out there. I like brave cats."
+        ]
+    },
+    "bg_mo_flirt_reject_1": {
+        "frequency": 2,
+        "tags": [
+            "reject"
+        ],
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "group": [
+                    "none",
+                    "household",
+                    "loner_group",
+                    "rogue_group"
+                ]
+            }
+        },
+        "intro": [
+            "[t_c snorts.]",
+            "Me and a Clan cat? Your leader would have kits."
+        ]
+    },
+    "bg_mo_flirt_reject_2": {
+        "frequency": 2,
+        "tags": [
+            "reject"
+        ],
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "group": [
+                    "none",
+                    "household",
+                    "loner_group",
+                    "rogue_group"
+                ],
+                "rank": [
+                    "loner",
+                    "rogue"
+                ]
+            }
+        },
+        "intro": [
+            "Nice try. I don't need anyone, and I definitely don't need a Clan cat."
+        ]
+    },
+    "bg_mo_flirt_reject_3": {
+        "frequency": 2,
+        "tags": [
+            "reject"
+        ],
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "group": [
+                    "none",
+                    "household",
+                    "loner_group",
+                    "rogue_group"
+                ],
+                "rank": [
+                    "kittypet"
+                ]
+            }
+        },
+        "intro": [
+            "[t_c's eyes go wide.]",
+            "Oh! Um. I think my housefolk are calling me.",
+            "[t_c dashes off toward the Twoleg nest.]"
+        ]
+    }
+}

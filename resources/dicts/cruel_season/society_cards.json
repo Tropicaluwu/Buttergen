@@ -87,5 +87,11 @@
     "modifiers": {
       "patrol_related.allow_player_selection.all": false
     }
+  },
+  "no_turning_back": {
+    "card_art": "society/on_their_own.png",
+    "modifiers": {
+      "settings.force_enable.play as your cat": true
+    }
   }
 }

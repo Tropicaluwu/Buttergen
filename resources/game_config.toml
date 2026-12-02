@@ -1839,6 +1839,7 @@ dev_tools = false
   # force a game setting to be true, stopping players from changing it
   [settings.force_enable]
     "deputy" = false
+    "play as your cat" = false
     "modded_kits" = false
     "disasters" = false
 

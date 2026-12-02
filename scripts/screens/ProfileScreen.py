@@ -263,6 +263,13 @@ class ProfileScreen(Screens):
                 game.clan.your_cat.relationships[self.the_cat.ID].like += randint(0, 3)
 
     def handle_event(self, event):
+        # BUTTERGEN: the "(history)" link after the honor label opens the cat's honor history
+        if (event.type == pygame_gui.UI_TEXT_BOX_LINK_CLICKED and event.link_target == "honor_log"
+                and not switch_get_value(Switch.window_open)):
+            from scripts.ui.windows.honor_log import HonorLogWindow
+
+            HonorLogWindow(self.the_cat)
+            return
         if event.type == pygame.MOUSEBUTTONDOWN and pygame.mouse.get_pressed()[2]:
             if self.profile_elements["favourite_button"].rect.collidepoint(event.pos):
                 self.the_cat.favourite = 0
@@ -4147,6 +4154,35 @@ class ProfileScreen(Screens):
         # Conditions Tab
         elif self.open_tab == "conditions":
             self.display_conditions_page()
+
+        self.play_as_cat_locks()
+
+    def play_as_cat_locks(self):
+        """BUTTERGEN: Play as your cat grays out what your cat's rank can't do"""
+        from scripts import play_as_cat
+
+        if not play_as_cat.on():
+            return
+        cat = self.the_cat
+        if self.open_tab == "relations":
+            play_as_cat.apply(self.change_adoptive_parent_button, "adoptive_parents", cat)
+            play_as_cat.apply(self.choose_mate_button, "mate", cat)
+            play_as_cat.apply(self.try_kits_button, "kits", cat)
+        elif self.open_tab == "roles":
+            play_as_cat.apply(self.manage_roles, "roles", cat)
+            play_as_cat.apply(self.change_mentor_button, "mentor", cat)
+        elif self.open_tab == "personal":
+            play_as_cat.apply(self.change_name_button, "name", cat)
+        elif self.open_tab == "dangerous":
+            if not cat.dead:
+                play_as_cat.apply(self.exile_cat_button, "exile", cat)
+                play_as_cat.apply(self.kill_cat_button, "kill", cat)
+                if cat is not game.clan.your_cat:
+                    # your cat may still leave or ask another Clan to take them in
+                    play_as_cat.apply(self.leave_clan_button, "god", cat)
+            elif cat.ID not in (game.clan.instructor.ID, game.clan.demon.ID):
+                # moving a dead cat between afterlives (following a guide and fading stay open)
+                play_as_cat.apply(self.exile_cat_button, "god", cat)
 
     def close_current_tab(self):
         """Closes current tab."""

@@ -1,0 +1,63 @@
+{
+    "bg_mo_loner_1": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "group": [
+                    "none",
+                    "household",
+                    "loner_group",
+                    "rogue_group"
+                ],
+                "rank": [
+                    "loner"
+                ]
+            }
+        },
+        "intro": [
+            "I go where I want and eat what I catch. No leader, no patrols. You should try it sometime."
+        ]
+    },
+    "bg_mo_loner_2": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "group": [
+                    "none",
+                    "household",
+                    "loner_group",
+                    "rogue_group"
+                ],
+                "rank": [
+                    "loner"
+                ]
+            }
+        },
+        "intro": [
+            "[t_c stretches in a patch of sun.]",
+            "Rain's coming tonight. I can smell it. You'd better get back to your camp before it does."
+        ]
+    },
+    "bg_mo_loner_3": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "group": [
+                    "none",
+                    "household",
+                    "loner_group",
+                    "rogue_group"
+                ],
+                "rank": [
+                    "loner"
+                ]
+            }
+        },
+        "intro": [
+            "You're a long way from your borders. I won't tell your Clanmates I saw you."
+        ]
+    }
+}

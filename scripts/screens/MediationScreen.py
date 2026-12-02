@@ -936,6 +936,11 @@ class MediationScreen(Screens):
         else:
             self.elements["improve_rel"].enable()
             self.elements["sabotage_rel"].enable()
+        # BUTTERGEN: Play as your cat, mediator apprentices only watch
+        from scripts import play_as_cat
+
+        play_as_cat.apply(self.elements["improve_rel"], "mediate")
+        play_as_cat.apply(self.elements["sabotage_rel"], "mediate")
 
     def update_search_cats(self, search_text):
         """Run this function when the search text changes, or when the screen is switched to."""

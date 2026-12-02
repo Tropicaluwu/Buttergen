@@ -1,0 +1,14 @@
+{
+    "scold": {
+        "you": ["r_c scolds you all the way back to the nursery."],
+        "others": ["r_c scolds m_c all the way back to the nursery."]
+    },
+    "bedding": {
+        "you": ["As punishment, you have to clear out the elders' old bedding. The elders don't seem to mind."],
+        "others": ["As punishment, m_c has to clear out the elders' old bedding. The elders don't seem to mind."]
+    },
+    "delay": {
+        "you": ["You've broken the rules once too often. The leader says your apprentice ceremony will have to wait another moon."],
+        "others": ["m_c has broken the rules once too often. The leader says m_c's apprentice ceremony will have to wait another moon."]
+    }
+}

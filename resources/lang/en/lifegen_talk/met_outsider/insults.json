@@ -1,0 +1,85 @@
+{
+    "bg_mo_insult_1": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "group": [
+                    "none",
+                    "household",
+                    "loner_group",
+                    "rogue_group"
+                ],
+                "rank": [
+                    "loner",
+                    "rogue"
+                ]
+            }
+        },
+        "intro": [
+            "Run along back to your Clan, little warrior. Your leader must be missing you."
+        ]
+    },
+    "bg_mo_insult_2": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "group": [
+                    "none",
+                    "household",
+                    "loner_group",
+                    "rogue_group"
+                ],
+                "rank": [
+                    "loner",
+                    "rogue"
+                ]
+            }
+        },
+        "intro": [
+            "You smell like crowfood and moss. Is that a Clan thing?"
+        ]
+    },
+    "bg_mo_insult_kittypet_1": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "group": [
+                    "none",
+                    "household",
+                    "loner_group",
+                    "rogue_group"
+                ],
+                "rank": [
+                    "kittypet"
+                ]
+            }
+        },
+        "intro": [
+            "Ew, you've got burrs all through your fur. Doesn't anyone in your Clan groom you?"
+        ]
+    },
+    "bg_mo_insult_kittypet_2": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "group": [
+                    "none",
+                    "household",
+                    "loner_group",
+                    "rogue_group"
+                ],
+                "rank": [
+                    "kittypet"
+                ]
+            }
+        },
+        "intro": [
+            "[t_c sniffs you and wrinkles {PRONOUN/t_c/poss} nose.]",
+            "My housefolk would never let something that smelly inside."
+        ]
+    }
+}

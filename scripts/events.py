@@ -798,6 +798,46 @@ def _one_moon_impl():
 
         traceback.print_exc()
 
+    # BUTTERGEN: old parents: visits and choices when your cat's parents are elders (a player suggestion)
+    try:
+        from scripts import old_parents
+
+        old_parents.on_skip()
+    except Exception:  # pylint: disable=broad-except
+        import traceback
+
+        traceback.print_exc()
+
+    # BUTTERGEN: war plans: raids bring prey home (a player suggestion)
+    try:
+        from scripts import war_plans
+
+        war_plans.on_skip()
+    except Exception:  # pylint: disable=broad-except
+        import traceback
+
+        traceback.print_exc()
+
+    # BUTTERGEN: long disasters (droughts, floods and the like, a player suggestion)
+    try:
+        from scripts import long_disasters
+
+        long_disasters.on_skip()
+    except Exception:  # pylint: disable=broad-except
+        import traceback
+
+        traceback.print_exc()
+
+    # BUTTERGEN: Play as your cat, a line when your cat's new rank opens something up
+    try:
+        from scripts import play_as_cat
+
+        play_as_cat.on_skip()
+    except Exception:  # pylint: disable=broad-except
+        import traceback
+
+        traceback.print_exc()
+
     # BUTTERGEN: let your cat decide, after everything that asks the player something
     try:
         from scripts import let_decide
@@ -3623,13 +3663,25 @@ def check_war():
                     if enemy_clan_temper[0] in ["mellow", "amiable", "gracious"]:
                         threshold = 7
 
+                    # BUTTERGEN: war plans (defending makes the war last longer, attacking or seeking
+                    # peace can end it)
+                    from scripts import war_plans
+
+                    threshold += war_plans.threshold_bonus(clan, enemy)
                     threshold -= int(game.clan.war[clan][enemy]["duration"])
                     rel_value = game.clan.get_relations(main_clan, enemy_clan)
                     if rel_value < 0:
                         rel_value = 0
+                    plan_end = war_plans.war_end(clan, enemy, rel_value)
 
+                    if plan_end:
+                        game.clan.war[clan][enemy]["at_war"] = False
+                        game.clan.war[clan][enemy]["duration"] = 0
+                        war_events = war_plans.end_lines(plan_end, WAR_TXT)
+                        if plan_end == "truce":
+                            rel_value += 2
                     # check if war should conclude, if not, continue
-                    if rel_value >= threshold and game.clan.war[clan][enemy]["duration"] > 1:
+                    elif rel_value >= threshold and game.clan.war[clan][enemy]["duration"] > 1:
                         game.clan.war[clan][enemy]["at_war"] = False
                         game.clan.war[clan][enemy]["duration"] = 0
                         rel_value += 2

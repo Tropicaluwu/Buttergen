@@ -388,6 +388,10 @@ class Screens:
                 continue
             else:
                 button.show()
+        # BUTTERGEN: Play as your cat grays out dens your cat's rank can't use
+        from scripts import play_as_cat
+
+        play_as_cat.apply_dens(self.menu_buttons)
 
     @classmethod
     def hide_mute_buttons(cls):

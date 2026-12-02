@@ -199,6 +199,18 @@ class Clan:
         self.code_stolen_kits = []
         # cats waiting for the leader's judgment (scripts/honor/judgment.py)
         self.code_judgments = []
+        # BUTTERGEN: your cat's rank at the last skip, for Play as your cat's rank-up line
+        self.play_as_cat_rank = None
+        # kits whose apprentice ceremony waits a moon (scripts/honor/kit_mischief.py)
+        self.kit_mischief_delayed = []
+        # Pride And Joy: when the "no deputy" line last showed, per Clan
+        self.deputy_none_shown = {}
+        # the long disaster going on now (scripts/long_disasters.py)
+        self.long_disaster = None
+        # war plans per enemy Clan (scripts/war_plans.py)
+        self.war_plans = {}
+        # your cat's elder parents: choices made and when the next one comes (scripts/old_parents.py)
+        self.old_parents = {}
         # the warrior code rules as of the last skip, so a change gets announced (scripts/honor/code.py)
         self.code_rules_seen = None
         # other Clans' own codes: Clan name --> the rules they don't follow (flavor only for now)
@@ -1162,6 +1174,12 @@ class Clan:
             "code_secrets": self.code_secrets,
             "code_stolen_kits": self.code_stolen_kits,
             "code_judgments": self.code_judgments,
+            "play_as_cat_rank": self.play_as_cat_rank,
+            "kit_mischief_delayed": self.kit_mischief_delayed,
+            "deputy_none_shown": self.deputy_none_shown,
+            "long_disaster": self.long_disaster,
+            "war_plans": self.war_plans,
+            "old_parents": self.old_parents,
             "code_rules_seen": self.code_rules_seen,
             "other_codes": self.other_codes,
             "code_choice": self.code_choice,
@@ -1770,6 +1788,12 @@ class Clan:
         game.clan.code_secrets = list(clan_data.get("code_secrets", []))
         game.clan.code_stolen_kits = list(clan_data.get("code_stolen_kits", []))
         game.clan.code_judgments = list(clan_data.get("code_judgments", []))
+        game.clan.play_as_cat_rank = clan_data.get("play_as_cat_rank")
+        game.clan.kit_mischief_delayed = list(clan_data.get("kit_mischief_delayed") or [])
+        game.clan.deputy_none_shown = dict(clan_data.get("deputy_none_shown") or {})
+        game.clan.long_disaster = clan_data.get("long_disaster")
+        game.clan.war_plans = dict(clan_data.get("war_plans") or {})
+        game.clan.old_parents = dict(clan_data.get("old_parents") or {})
         game.clan.code_rules_seen = clan_data.get("code_rules_seen")
         game.clan.other_codes = dict(clan_data.get("other_codes") or {})
         game.clan.code_choice = clan_data.get("code_choice")

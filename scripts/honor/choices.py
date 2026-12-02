@@ -69,6 +69,7 @@ def pending():
         or (c["kind"] in _heart_kinds() and _heart().pending_gone(c))
         or (c["kind"] in _half_kinds() and _half().pending_gone(c))
         or (c["kind"] in _feel().KINDS and _feel().pending_gone(c))
+        or (c["kind"] in _old().KINDS and _old().pending_gone(c))
         or (c["kind"] == WITNESS and c["act"] in _half().ACTS
             and not _half().has_secret(Cat.fetch_cat(c["offender"]), c["act"]))
     )
@@ -121,6 +122,12 @@ def _feel():
     from scripts import feelings
 
     return feelings
+
+
+def _old():
+    from scripts import old_parents
+
+    return old_parents
 
 
 def _offer(entry):
@@ -216,6 +223,8 @@ def window_text():
         prompt, options = _half().window_text(c)
     elif c["kind"] in _feel().KINDS:
         prompt, options = _feel().window_text(c)
+    elif c["kind"] in _old().KINDS:
+        prompt, options = _old().window_text(c)
     elif c["kind"] in SWITCH_KINDS:
         from scripts.honor import switching
 
@@ -321,6 +330,8 @@ def _resolve(option):
         return _half().resolve_choice(c, option)
     if c["kind"] in _feel().KINDS:
         return _feel().resolve_choice(c, option)
+    if c["kind"] in _old().KINDS:
+        return _old().resolve_choice(c, option)
     if c["kind"] in SWITCH_KINDS:
         from scripts.honor import switching
 
@@ -396,11 +407,11 @@ def _resolve_temptation(c, option):
     you.code_done[key] = game.clan.age
     text = _render(a[option], you, _leader_or(other), oc)
     if option == RESIST:
-        core.change_honor(you, randint(*RESIST_HONOR))
+        core.change_honor(you, randint(*RESIST_HONOR), why="resisted", act=key, clan=oc)
         return _post(text)
     _post(text)
     if a.get("between_breaks"):
-        core.change_honor(you, -randint(*HONOR_LOSS["minor"]))
+        core.change_honor(you, -randint(*HONOR_LOSS["minor"]), why="broke", act=key, clan=oc)
         witness.after_break(you, key, oc, level="minor")
     return text
 

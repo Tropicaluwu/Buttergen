@@ -1,0 +1,63 @@
+{
+    "bg_mo_kittypet_1": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "group": [
+                    "none",
+                    "household",
+                    "loner_group",
+                    "rogue_group"
+                ],
+                "rank": [
+                    "kittypet"
+                ]
+            }
+        },
+        "intro": [
+            "Do you really sleep on the cold ground every night? On purpose?"
+        ]
+    },
+    "bg_mo_kittypet_2": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "group": [
+                    "none",
+                    "household",
+                    "loner_group",
+                    "rogue_group"
+                ],
+                "rank": [
+                    "kittypet"
+                ]
+            }
+        },
+        "intro": [
+            "[t_c licks a paw.]",
+            "My housefolk give me food in a bowl. Every day! You don't have to catch anything at all."
+        ]
+    },
+    "bg_mo_kittypet_3": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "group": [
+                    "none",
+                    "household",
+                    "loner_group",
+                    "rogue_group"
+                ],
+                "rank": [
+                    "kittypet"
+                ]
+            }
+        },
+        "intro": [
+            "Is it true Clan cats fight foxes? I've only ever fought a sock."
+        ]
+    }
+}

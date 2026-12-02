@@ -1,0 +1,16 @@
+{
+    "en": {
+        "button": "War plans",
+        "heading": "The war with %{clan}",
+        "attack": "Attack",
+        "defend": "Defend",
+        "raid": "Raid",
+        "peace": "Seek peace",
+        "attack_line": "Strike hard and end this quickly.",
+        "defend_line": "Guard our borders and wait them out.",
+        "raid_line": "Hit their prey, not their warriors.",
+        "peace_line": "Send word that we want this to end.",
+        "announce": "lead_name tells the Clan's warriors the new plan: %{line}",
+        "announce_no_leader": "c_n's warriors hear the new plan: %{line}"
+    }
+}

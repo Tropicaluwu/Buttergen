@@ -5,7 +5,7 @@ Texts: events/explore_patrols.json. Rules: Notes\\Buttergen exploring patrol (fo
 import copy
 from random import choice, choices, randint, random
 
-from scripts.cat.enums import CatSocial
+from scripts.cat.enums import CatSocial, CatThought
 from scripts.game_structure import game
 from scripts.game_structure.localization import load_lang_resource
 
@@ -140,7 +140,9 @@ def _outside_cat(kind: str):
              and c.status.is_outsider and c.moons >= 12]
     if known and random() < KNOWN_OUTSIDER_CHANCE:
         return choice(known)
-    cat = create_new_cat(Cat, moons=randint(12, 100), outside=True, original_social=social)[0]
+    # BUTTERGEN: a cat met out there gets a thought about meeting the Clan, not about joining it
+    cat = create_new_cat(Cat, moons=randint(12, 100), outside=True, original_social=social,
+                         thought=CatThought.ON_MEETING)[0]
     cat.history.beginning = None
     game.clan.add_cat(cat)
     return cat

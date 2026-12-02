@@ -1,0 +1,81 @@
+{
+    "bg_mo_rogue_1": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "group": [
+                    "none",
+                    "household",
+                    "loner_group",
+                    "rogue_group"
+                ],
+                "rank": [
+                    "rogue"
+                ]
+            }
+        },
+        "intro": [
+            "[t_c's lip curls.]",
+            "Your Clan marks a lot of land for so few cats."
+        ]
+    },
+    "bg_mo_rogue_2": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "group": [
+                    "none",
+                    "household",
+                    "loner_group",
+                    "rogue_group"
+                ],
+                "rank": [
+                    "rogue"
+                ]
+            }
+        },
+        "intro": [
+            "Keep your claws sheathed and so will I. For now."
+        ]
+    },
+    "bg_mo_rogue_3": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "group": [
+                    "none",
+                    "household",
+                    "loner_group",
+                    "rogue_group"
+                ],
+                "rank": [
+                    "rogue"
+                ]
+            }
+        },
+        "intro": [
+            "[t_c circles you slowly.]",
+            "You're braver than most of your Clanmates. Or more mousebrained."
+        ],
+        "intro_choices": {
+            "choice1": {
+                "text": "Brave.",
+                "next_scene": "brave"
+            },
+            "choice2": {
+                "text": "Probably both.",
+                "next_scene": "both"
+            }
+        },
+        "brave": [
+            "We'll see."
+        ],
+        "both": [
+            "[t_c lets out a rough laugh.]",
+            "Honest, at least."
+        ]
+    }
+}

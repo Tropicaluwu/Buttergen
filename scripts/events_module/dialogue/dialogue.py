@@ -41,6 +41,14 @@ class Dialogue:
 
         special_date = get_special_date()
 
+        # BUTTERGEN: the player's dead cat talking to a living cat in another Clan (Lifegen only has
+        # lines for living Clanmates, so this was the bug line)
+        from scripts import outsiders
+
+        if (self.you.dead and not self.cat.dead and self.cat.status.is_other_clancat
+                and self.cat.status.group_ID != self.you.status.group_ID):
+            return load_lang_resource(f"{resource_dir}/other_clan/dead_you.json")
+
         # BUTTERGEN: a cat from another Clan gets lines about being from another Clan (not if the
         # player's cat lives there too)
         from scripts import outsiders
@@ -59,6 +67,19 @@ class Dialogue:
                 return load_lang_resource(f"{resource_dir}/other_clan/{part}.json")
             possible_texts.update(load_lang_resource(f"{resource_dir}/other_clan/general.json"))
             possible_texts.update(load_lang_resource(f"{resource_dir}/other_clan/{outsiders.mood(self.cat)}.json"))
+            return possible_texts
+
+        # BUTTERGEN: a living loner, rogue or kittypet the player's cat has met (Lifegen's outsider
+        # lines are all for dead cats, so talking to them always gave the bug line)
+        if (outsiders.on() and not self.cat.dead and self.cat.status.is_outsider
+                and self.you.status.alive_in_player_clan and outsiders.has_met(self.cat)):
+            part = {"insult": "insults", "flirt": "flirt"}.get(switch_get_value(Switch.talk_category))
+            if part:
+                return load_lang_resource(f"{resource_dir}/met_outsider/{part}.json")
+            possible_texts.update(load_lang_resource(f"{resource_dir}/met_outsider/general.json"))
+            kind = self.cat.status.rank.lifegen_name()
+            if kind in ("loner", "rogue", "kittypet"):
+                possible_texts.update(load_lang_resource(f"{resource_dir}/met_outsider/{kind}.json"))
             return possible_texts
 
         if switch_get_value(Switch.talk_category) == "insult":
@@ -538,6 +559,21 @@ class Dialogue:
 
         if relationship_block:
             unpack_rel_block(Cat, relationship_block, self, dialogue_dict=cat_dict)
+
+        # BUTTERGEN: a choice that breaks the warrior code: "code_break": {"cat": "y_c", "act": "sneak_out",
+        # "seen": 0.25} (honor lost, and a Clanmate may have seen)
+        code_break = scene_effects.get("code_break")
+        if code_break and cat_dict.get(code_break["cat"]):
+            from random import randint
+
+            from scripts.honor import code, core, witness
+            from scripts.honor.acts import ACTS, HONOR_LOSS
+
+            offender, act = cat_dict[code_break["cat"]], code_break["act"]
+            if act in ACTS and code.counts(act):
+                core.change_honor(offender, -randint(*HONOR_LOSS[ACTS[act]["level"]]), why="broke", act=act)
+                offender.code_done[act] = game.clan.age
+                witness.after_break(offender, act, None, chance=code_break.get("seen"))
 
         if dark_forest_block:
             if "join" in dark_forest_block:

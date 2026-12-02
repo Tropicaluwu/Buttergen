@@ -221,7 +221,10 @@ def check_for_ceremony(main_cat: Cat, clan):
             return
 
     # BECOME APPRENTICE
-    if main_cat.moons == cat_class.age_moons[CatAge.ADOLESCENT][0]:
+    # BUTTERGEN: a kit punished for mischief may have its ceremony pushed back a moon
+    from scripts.honor import kit_mischief
+
+    if kit_mischief.ceremony_due(main_cat, cat_class.age_moons[CatAge.ADOLESCENT][0]):
         if main_cat.status.rank == CatRank.KITTEN:
             requested = _requested_apprentice_rank(main_cat)
             if requested:
@@ -386,11 +389,23 @@ def check_and_promote_deputy(clan):
             main_cat = pick(trusted_first(all_warriors))
         else:
             # If there are no warriors at all, no one is named deputy.
-            game.cur_events_list.append(
-                EventInformation(i18n.t("hardcoded.ceremony_deputy_none"), "ceremony", clan=clan.group_ID)
-            )
+            # BUTTERGEN: with Pride And Joy the line says why, and shows every 6 moons, not every moon
+            if get_config("roles.only_leader_kits_deputy") and clan.leader is not None:
+                shown = getattr(game.clan, "deputy_none_shown", None)
+                if shown is None:
+                    shown = game.clan.deputy_none_shown = {}
+                last = shown.get(str(clan.group_ID))
+                if last is not None and game.clan.age - last < 6:
+                    return
+                shown[str(clan.group_ID)] = game.clan.age
+                text = i18n.t("hardcoded.ceremony_deputy_none_pride")
+            else:
+                text = i18n.t("hardcoded.ceremony_deputy_none")
+            game.cur_events_list.append(EventInformation(text, "ceremony", clan=clan.group_ID))
             return
 
+    # BUTTERGEN: a deputy again, so the Pride And Joy line shows at once if the spot empties later
+    getattr(game.clan, "deputy_none_shown", {}).pop(str(clan.group_ID), None)
     prev_dep = {"past_deputy": clan.deputy}
     trigger_ceremony(main_cat, CatRank.DEPUTY, prev_dep, show_for_player_cat=True)
     clan.deputy = main_cat

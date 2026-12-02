@@ -1,0 +1,97 @@
+{
+    "remembers": "m_c hasn't forgotten what you said last time.",
+    "first": {
+        "prompt": "m_c has moved to the elders' den. Your cat goes to see {PRONOUN/m_c/object}.",
+        "options": [
+            "Help {PRONOUN/m_c/object} settle in",
+            "Listen to {PRONOUN/m_c/poss} stories",
+            "Tell {PRONOUN/m_c/object} to get lost"
+        ],
+        "results": [
+            "You bring m_c fresh moss and the best piece from the fresh-kill pile.",
+            "m_c tells you about the Clan when {PRONOUN/m_c/subject} {VERB/m_c/were/was} young. You stay until the moon is high.",
+            "You tell m_c you have better things to do."
+        ]
+    },
+    "joints": {
+        "prompt": "m_c's joints ache in the cold, and {PRONOUN/m_c/subject} {VERB/m_c/are/is} struggling to get out of {PRONOUN/m_c/poss} nest.",
+        "options": [
+            "Help {PRONOUN/m_c/object} up and bring fresh moss",
+            "Ask a healer to look at {PRONOUN/m_c/object}",
+            "Tell {PRONOUN/m_c/object} to ask an apprentice"
+        ],
+        "results": [
+            "You help m_c up and bring fresh moss for {PRONOUN/m_c/poss} nest.",
+            "You ask a healer to look at m_c's joints.",
+            "You tell m_c to ask an apprentice."
+        ]
+    },
+    "cough": {
+        "prompt": "m_c has had a cough for days. {PRONOUN/m_c/subject/CAP} {VERB/m_c/say/says} it's nothing.",
+        "options": [
+            "Sit with {PRONOUN/m_c/object} through the night",
+            "Fetch a healer",
+            "Leave it to the healers"
+        ],
+        "results": [
+            "You sit with m_c through the night.",
+            "You fetch a healer to look at m_c's cough.",
+            "You leave m_c's cough to the healers."
+        ]
+    },
+    "secret": {
+        "prompt": "m_c asks you to stay after the others have gone to sleep. {PRONOUN/m_c/subject/CAP} {VERB/m_c/have/has} something {PRONOUN/m_c/subject} {VERB/m_c/have/has} never told anyone.",
+        "options": [
+            "Listen",
+            "Ask {PRONOUN/m_c/object} to tell you another time",
+            "Say you don't want to hear it"
+        ],
+        "results": [
+            "You listen. m_c tells you a story about your family you've never heard before.",
+            "You ask m_c to tell you another time.",
+            "You tell m_c you don't want to hear it."
+        ]
+    },
+    "last_look": {
+        "prompt": "m_c wants to see the place where {PRONOUN/m_c/subject} caught {PRONOUN/m_c/poss} first prey, one last time. It's a long walk.",
+        "options": [
+            "Go with {PRONOUN/m_c/object}",
+            "Bring {PRONOUN/m_c/object} something from there instead",
+            "Say it's too far"
+        ],
+        "results": [
+            "You walk with m_c to the place where {PRONOUN/m_c/subject} caught {PRONOUN/m_c/poss} first prey.",
+            "You bring m_c something from the place where {PRONOUN/m_c/subject} caught {PRONOUN/m_c/poss} first prey.",
+            "You tell m_c it's too far."
+        ],
+        "hurt": "On the way back, r_c slips and gets hurt."
+    },
+    "proud": {
+        "prompt": "m_c is telling the whole elders' den about your latest catch. Again.",
+        "options": [
+            "Thank {PRONOUN/m_c/object}",
+            "Pretend you didn't hear",
+            "Tell {PRONOUN/m_c/object} to stop embarrassing you"
+        ],
+        "results": [
+            "You thank m_c.",
+            "You pretend you didn't hear m_c.",
+            "You tell m_c to stop embarrassing you."
+        ]
+    },
+    "names": {
+        "prompt": "m_c calls you by {PRONOUN/m_c/poss} old denmate's name, then laughs it off. It's the third time this moon.",
+        "options": [
+            "Laugh with {PRONOUN/m_c/object} and stay a while",
+            "Mention it to a healer",
+            "Snap at {PRONOUN/m_c/object}"
+        ],
+        "results": [
+            "You laugh with m_c and stay a while.",
+            "You mention it to a healer.",
+            "You snap at m_c."
+        ]
+    },
+    "death_kind": "You sit with m_c's body until dawn. {PRONOUN/m_c/subject/CAP} knew you cared.",
+    "death_cold": "You sit with m_c's body until dawn, and wish you'd said more."
+}

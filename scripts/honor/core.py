@@ -27,8 +27,54 @@ def clamp(value) -> int:
     return max(LOW, min(HIGH, int(round(value))))
 
 
-def change_honor(cat, amount):
+HONOR_LOG_MAX = 20
+
+
+def change_honor(cat, amount, why=None, act=None, clan=None, about=None):
+    """why/act/clan/about go in the cat's honor history (profile), the last HONOR_LOG_MAX changes"""
+    before = cat.honor
     cat.honor = clamp(cat.honor + amount)
+    from scripts.game_structure import game
+
+    if why and cat.honor != before and game.clan:
+        entry = {"moon": game.clan.age, "amount": cat.honor - before, "why": why}
+        if act:
+            entry["act"] = act
+        if clan is not None:
+            entry["clan"] = str(getattr(clan, "name", clan))
+        if about is not None:
+            entry["about"] = about.ID
+        cat.honor_log = (list(getattr(cat, "honor_log", None) or []) + [entry])[-HONOR_LOG_MAX:]
+
+
+def _act_phrase(key):
+    if not key:
+        return None
+    acts = load_lang_resource("events/honor_witness.json")["acts"]
+    if key in acts:
+        return acts[key][0]
+    return texts()["log"]["follow"].get(key)
+
+
+def honor_log_lines(cat) -> list:
+    """the cat's honor history, newest first"""
+    from scripts.cat.cats import Cat
+    from scripts.events_module.text_adjust import event_text_adjust
+    from scripts.game_structure import game
+
+    t = texts()["log"]
+    out = []
+    for e in reversed(getattr(cat, "honor_log", None) or []):
+        phrase = _act_phrase(e.get("act"))
+        template = t["why"].get(e["why"], "")
+        if not template or ("%{act}" in template and not phrase):
+            template = t["why"]["broke_any" if e["amount"] < 0 else "kept_any"]
+        about = Cat.fetch_cat(e["about"]) if e.get("about") else None
+        line = event_text_adjust(Cat, template.replace("%{act}", phrase or ""), main_cat=about or cat,
+                                 clan=cat.status.fetch_clan_object(game.clan), other_clan=e.get("clan"))
+        out.append(t["line"].replace("%{moon}", str(e["moon"])).replace("%{line}", line)
+                   .replace("%{amount}", f"{e['amount']:+d}"))
+    return out
 
 
 def change_reputation(cat, amount):
@@ -85,7 +131,11 @@ def profile_lines(cat) -> str:
 
     out = profile["honor_line"].replace("%{honor}", with_number(honor_label(cat), cat.honor)).replace(
         "%{reputation}", with_number(reputation_label(cat), cat.reputation)
-    ) + profile_note(cat) + "\n"
+    ) + profile_note(cat)
+    # the honor history window (ProfileScreen opens it)
+    if getattr(cat, "honor_log", None):
+        out += f' <a href="honor_log">{texts()["log"]["link"]}</a>'
+    out += "\n"
     if has_clan_trust(cat):
         out += profile["trust_line"].replace("%{trust}", with_number(trust_label(cat), cat.clan_trust)) + "\n"
     return out

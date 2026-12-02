@@ -1,0 +1,71 @@
+{
+    "bg_mo_general_1": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "group": [
+                    "none",
+                    "household",
+                    "loner_group",
+                    "rogue_group"
+                ]
+            }
+        },
+        "intro": [
+            "Oh, it's you again. Do all you Clan cats smell this much like each other, or is it just you?"
+        ]
+    },
+    "bg_mo_general_2": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "group": [
+                    "none",
+                    "household",
+                    "loner_group",
+                    "rogue_group"
+                ]
+            }
+        },
+        "intro": [
+            "[t_c watches you for a moment, tail flicking.]",
+            "Doesn't c_n ever let you go anywhere on your own? Or did you sneak out?"
+        ],
+        "intro_choices": {
+            "choice1": {
+                "text": "I'm allowed out.",
+                "next_scene": "allowed"
+            },
+            "choice2": {
+                "text": "Don't tell anyone.",
+                "next_scene": "secret"
+            }
+        },
+        "allowed": [
+            "Sure you are."
+        ],
+        "secret": [
+            "[t_c's whiskers twitch.]",
+            "Who would I even tell?"
+        ]
+    },
+    "bg_mo_general_3": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {},
+            "t_c": {
+                "group": [
+                    "none",
+                    "household",
+                    "loner_group",
+                    "rogue_group"
+                ]
+            }
+        },
+        "intro": [
+            "I've heard all about your warrior code. Lots of rules for a bunch of cats who say they're free."
+        ]
+    }
+}

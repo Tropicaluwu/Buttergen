@@ -93,7 +93,11 @@ def create_short_event(
     # if the war didn't go badly, then we decrease the chance of this event being war-focused
     if rel_changed != "rel_down":
         war_chance = 2
-    if chosen_enemy and random.randint(1, war_chance) != 1:
+    # BUTTERGEN: war plans make battles likelier (attack) or rarer (defend)
+    from scripts import war_plans
+
+    battle = war_plans.battle_chance(clan, chosen_enemy, (war_chance - 1) / war_chance) if chosen_enemy else 0
+    if chosen_enemy and random.random() < battle:
         other_clan = [c for c in [
             game.clan]+game.clan.all_other_clans if c.group_ID == chosen_enemy][0]
         sub_types.append("war")

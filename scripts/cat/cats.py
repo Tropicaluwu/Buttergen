@@ -258,6 +258,8 @@ class Cat:
         # what's tempting the cat, by cause, and the Clan age when they last did each act
         self.temptation = {}
         self.code_done = {}
+        # the last changes to honor and why (scripts/honor/core.py, profile honor history)
+        self.honor_log = []
         # judgments: [[clan age, step], ...] and the sentence being served, or None
         self.code_record = []
         self.code_sentence = None
@@ -3199,6 +3201,7 @@ class Cat:
                 "clan_trust": self.clan_trust,
                 "temptation": self.temptation,
                 "code_done": self.code_done,
+                "honor_log": self.honor_log,
                 "favorite_prey": self.favorite_prey,
                 "disliked_prey": self.disliked_prey,
                 "code_record": self.code_record,

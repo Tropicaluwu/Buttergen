@@ -85,6 +85,10 @@ class LeaderDenScreen(Screens):
         if event.type == pygame_gui.UI_BUTTON_START_PRESS:
             if event.ui_element == self.back_button:
                 self.change_screen(game.last_screen_forupdate)
+            elif getattr(self, "war_plans_button", None) and event.ui_element == self.war_plans_button:
+                from scripts import war_plans
+
+                war_plans.war_plans_window(war_plans.player_enemies()[0])
             elif event.ui_element == self.outsider_selection_elements["page_right"]:
                 self.current_page += 1
                 self.update_outsider_cats()
@@ -154,6 +158,20 @@ class LeaderDenScreen(Screens):
             manager=MANAGER,
             tool_tip_text="screens.leader_den.help_tooltip",
         )
+        # BUTTERGEN: war plans, while the player's Clan is at war (a player suggestion)
+        from scripts import play_as_cat, war_plans
+
+        self.war_plans_button = None
+        enemies = war_plans.player_enemies() if game.selected_clan is game.clan else []
+        if enemies:
+            self.war_plans_button = UISurfaceImageButton(
+                ui_scale(pygame.Rect((560, 25), (150, 30))),
+                "screens.war_plans.button",
+                get_button_dict(ButtonStyles.SQUOVAL, (150, 30)),
+                object_id="@buttonstyles_squoval",
+                manager=MANAGER,
+            )
+            play_as_cat.apply(self.war_plans_button, "war_plans")
         # This is here incase the leader comes back
         self.no_leader = False
 
@@ -381,6 +399,9 @@ class LeaderDenScreen(Screens):
         """
         self.back_button.kill()
         self.help_button.kill()
+        if getattr(self, "war_plans_button", None):
+            self.war_plans_button.kill()
+            self.war_plans_button = None
 
         for ele in self.screen_elements:
             self.screen_elements[ele].kill()

@@ -59,6 +59,22 @@ def follows(rule: str) -> bool:
     return bool(get_clan_setting(rule, default=True))
 
 
+# BUTTERGEN: "Healers may cross borders" (a player suggestion): healers' border crossings only count
+# 1 in 5 times (some leaders punish them anyway)
+HEALER_BORDER_ACTS = ("cross_border", "herb_border")
+HEALER_BORDER_CHANCE = 0.2
+
+
+def healer_excused(act_key: str, cat) -> bool:
+    from random import random
+    from scripts.cat.enums import CatRank
+
+    return (act_key in HEALER_BORDER_ACTS and cat is not None
+            and cat.status.rank in (CatRank.MEDICINE_CAT, CatRank.MEDICINE_APPRENTICE)
+            and bool(get_clan_setting("healers cross borders", default=True))
+            and random() >= HEALER_BORDER_CHANCE)
+
+
 def counts(act_key: str) -> bool:
     """True if the Clan follows the rule this act belongs to (acts with no rule always count)"""
     rule = RULE_OF.get(act_key)

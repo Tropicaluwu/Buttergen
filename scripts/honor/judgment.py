@@ -338,7 +338,7 @@ def tick_sentences():
             continue
         if game.clan.age >= s["until"]:
             cat.code_sentence = None
-            core.change_honor(cat, SERVED_HONOR)
+            core.change_honor(cat, SERVED_HONOR, why="served")
             if cat is you:
                 _post(choice(t[s["type"] + "_end"]["you"]), cat, _judge_for(cat))
         elif cat is you and game.clan.age > s["start"] and random() < REMINDER_CHANCE:

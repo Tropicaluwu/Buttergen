@@ -293,7 +293,7 @@ def _resolve_mentor(c, option):
         text = _post(_render(t["cover"].replace("[act]", _phrase(cat, key)), cat, leader or you, _other_clan(c)),
                      (cat, you))
         # lying to the leader is a misdeed of its own, and can come out like any other
-        core.change_honor(you, -randint(*HONOR_LOSS["minor"]))
+        core.change_honor(you, -randint(*HONOR_LOSS["minor"]), why="broke", act="lie_leader")
         if "lie_leader" in ACTS:
             witness.after_break(you, "lie_leader", None, level="minor")
         return text

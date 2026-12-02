@@ -97,7 +97,15 @@ class FreshkillManagementWindow(GameWindow):
 
         self.feed_view_elements = {}
         self.current_page = 1
-        self.create_feed_view()
+        # BUTTERGEN: Play as your cat, only the deputy and the leader feed cats and pick who eats first
+        from scripts import play_as_cat
+
+        if play_as_cat.allowed("feed"):
+            self.create_feed_view()
+        else:
+            self.create_log_view()
+            play_as_cat.apply(self.feed_cats, "feed")
+            play_as_cat.apply(self.change_tactics, "feed")
 
     def get_help_tooltip(self) -> str:
         """

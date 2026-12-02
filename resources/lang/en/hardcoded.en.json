@@ -20,6 +20,7 @@
         "lifegen_ceremony_moonplace": "{PRONOUN/lead_name/subject/CAP} {VERB/lead_name/visit/visits} the %{moonplace} that night to recieve {PRONOUN/lead_name/poss} lives.",
         "ceremony_closer": "Visit lead_name's profile to see {PRONOUN\/lead_name\/poss} full leader ceremony.",
         "ceremony_deputy_none": "There are no cats fit to become deputy.",
+        "ceremony_deputy_none_pride": "None of the leader's kits are old enough to become deputy.",
         "adoption_kittens_single": {
             "one": "%{names} found a %{insert} and decided to adopt it.",
             "many": "%{names} found a %{insert} and decided to adopt them."

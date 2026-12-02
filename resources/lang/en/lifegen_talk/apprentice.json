@@ -12224,5 +12224,80 @@
             "Maybe through... hibernation?",
             "Aw, c'mon, it's gotta be too cold to leave camp!"
         ]
+    },
+    "bg_furbydoc_twoleg_treat": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {
+                "rank": [
+                    "apprentice"
+                ]
+            },
+            "t_c": {
+                "cluster": [
+                    "troublesome"
+                ]
+            }
+        },
+        "relationships": [
+            {
+                "cats_from": [
+                    "t_c"
+                ],
+                "cats_to": [
+                    "y_c"
+                ],
+                "relationship": [
+                    "min_like_20"
+                ]
+            }
+        ],
+        "intro": [
+            "[You wake up late at night when you hear a quiet sound, like crunching leaves, and realize t_c isn't in {PRONOUN/t_c/poss} nest.]",
+            "[You poke your head outside in time to see {PRONOUN/t_c/object} slipping past the edge of camp.]"
+        ],
+        "intro_choices": {
+            "choice1": {
+                "text": "Go back to sleep.",
+                "next_scene": "sleep"
+            },
+            "choice2": {
+                "text": "Follow.",
+                "next_scene": "follow"
+            }
+        },
+        "sleep": [
+            "[Whatever. t_c's codebreaking adventure isn't your problem.]",
+            "[You fall asleep imagining what kind of nonsense {PRONOUN/t_c/subject} might get into this time.]"
+        ],
+        "follow": [
+            "[You creep out of camp, following that odd crunching sound into a thicket, where t_c is chewing an object you don't recognize.]",
+            "[t_c startles when {PRONOUN/t_c/subject} {VERB/t_c/hear/hears} you, but then {VERB/t_c/smile/smiles} and {VERB/t_c/wave/waves} you in.]",
+            "Look at this thing, y_c! I snagged it from a Twoleg when I went exploring near their dens!",
+            "[It's flat, long, and brightly colored. It looks like t_c gnawed one end off. Whatever's inside it, it smells incredible.]",
+            "Here, let's eat and head back before anyone notices!"
+        ],
+        "follow_scene_effects": {
+            "relationships": [
+                {
+                    "cats_from": [
+                        "t_c"
+                    ],
+                    "cats_to": [
+                        "y_c"
+                    ],
+                    "values": [
+                        "like"
+                    ],
+                    "amount": 2,
+                    "mutual": true
+                }
+            ],
+            "code_break": {
+                "cat": "y_c",
+                "act": "sneak_out",
+                "seen": 0.25
+            }
+        }
     }
 }

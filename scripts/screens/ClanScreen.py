@@ -576,6 +576,10 @@ class ClanScreen(Screens):
             self.label_toggle.hide()
             for ele in self.camp_labels:
                 self.camp_labels[ele].hide()
+        # BUTTERGEN: Play as your cat grays out dens your cat's rank can't use
+        from scripts import play_as_cat
+
+        play_as_cat.apply_dens(camp_labels=self.camp_labels)
 
     def handle_thought_tooltip(self, button):
         cat = Cat.fetch_cat(button.cat_id)

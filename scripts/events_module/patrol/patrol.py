@@ -543,6 +543,7 @@ class Patrol:
                 p, patrol_type, is_debug_patrol=p.event_id == self.debug_patrol_id
             )
         ]
+        all_of_type = possible_patrols
         # make sure the hunting and herb patrols are balanced
         if patrol_type == "hunting" and not self.debug_patrol_id:
             possible_patrols = self._balance_hunting(possible_patrols)
@@ -576,6 +577,16 @@ class Patrol:
             chosen_patrol = self._set_valid_patrol(
                 normal_patrols.copy(), find_romance=False
             )
+            # BUTTERGEN: nothing fit (a lone cat and a prey size with only group patrols): try
+            # again ignoring rarity, then with any prey size, before giving up
+            if not chosen_patrol:
+                chosen_patrol = self._set_valid_patrol(
+                    normal_patrols.copy(), find_romance=False, frequency_active=False
+                )
+            if not chosen_patrol and len(all_of_type) != len(possible_patrols):
+                chosen_patrol = self._set_valid_patrol(
+                    [p for p in all_of_type if "romance" not in p.tags], find_romance=False, frequency_active=False
+                )
             if not chosen_patrol:
                 raise Exception(
                     f"ERROR: No patrols could be found for type: {patrol_type}, even after resetting the used patrol list."

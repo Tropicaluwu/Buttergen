@@ -1,0 +1,142 @@
+{
+    "bg_deadyou_oc_why_me": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {
+                "residence": [
+                    "any"
+                ]
+            },
+            "t_c": {
+                "group": [
+                    "other_clan"
+                ],
+                "condition": [
+                    "blind:any:false"
+                ]
+            }
+        },
+        "intro": [
+            "Who's there? ... y_c? You're from c_n. Why would a c_n spirit come to me?"
+        ]
+    },
+    "bg_deadyou_oc_gathering": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {
+                "residence": [
+                    "any"
+                ]
+            },
+            "t_c": {
+                "group": [
+                    "other_clan"
+                ],
+                "condition": [
+                    "blind:any:false"
+                ]
+            }
+        },
+        "intro": [
+            "I've seen you at Gatherings. I heard you died. I'm sorry, y_c. Does StarClan let you visit any Clan you like now?"
+        ]
+    },
+    "bg_deadyou_oc_clanmates": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {
+                "residence": [
+                    "any"
+                ]
+            },
+            "t_c": {
+                "group": [
+                    "other_clan"
+                ],
+                "condition": [
+                    "blind:any:false"
+                ]
+            }
+        },
+        "intro": [
+            "If my Clanmates knew a c_n cat was talking to me in my sleep, they'd never let me hear the end of it."
+        ]
+    },
+    "bg_deadyou_oc_message": {
+        "frequency": 2,
+        "cats": {
+            "y_c": {
+                "residence": [
+                    "any"
+                ]
+            },
+            "t_c": {
+                "group": [
+                    "other_clan"
+                ],
+                "condition": [
+                    "blind:any:false"
+                ]
+            }
+        },
+        "intro": [
+            "Did StarClan send you with a message? Please tell me it isn't about my Clan."
+        ]
+    },
+    "bg_deadyou_oc_grieving": {
+        "frequency": 3,
+        "cats": {
+            "y_c": {
+                "residence": [
+                    "any"
+                ]
+            },
+            "t_c": {
+                "group": [
+                    "other_clan"
+                ],
+                "condition": [
+                    "blind:any:false",
+                    "grief stricken"
+                ]
+            }
+        },
+        "intro": [
+            "Have you seen the one I lost, up there? Tell me they're safe."
+        ]
+    },
+    "bg_deadyou_oc_never_friends": {
+        "frequency": 3,
+        "cats": {
+            "y_c": {
+                "residence": [
+                    "any"
+                ]
+            },
+            "t_c": {
+                "group": [
+                    "other_clan"
+                ],
+                "condition": [
+                    "blind:any:false"
+                ]
+            }
+        },
+        "relationships": [
+            {
+                "cats_from": [
+                    "t_c"
+                ],
+                "cats_to": [
+                    "y_c"
+                ],
+                "relationship": [
+                    "max_like_-10"
+                ]
+            }
+        ],
+        "intro": [
+            "We were never friends, y_c. Why come to me now?"
+        ]
+    }
+}

@@ -273,11 +273,11 @@ def do_act(cat, key, other, other_clan):
     a = ACTS[key]
     you = cat is game.clan.your_cat
     # an act against a rule the Clan doesn't follow (Warrior code tab) isn't a misdeed
-    misdeed = a["kind"] == "break" and code.counts(key)
+    misdeed = a["kind"] == "break" and code.counts(key) and not code.healer_excused(key, cat)
     if misdeed:
-        core.change_honor(cat, -randint(*HONOR_LOSS[a["level"]]))
+        core.change_honor(cat, -randint(*HONOR_LOSS[a["level"]]), why="broke", act=key, clan=other_clan)
     elif a["kind"] == "follow" and code.counts(key):
-        core.change_honor(cat, randint(*HONOR_GAIN))
+        core.change_honor(cat, randint(*HONOR_GAIN), why="kept", act=key, clan=other_clan)
         core.change_reputation(cat, randint(*REPUTATION_GAIN))
     # the "why?" questions need the real reason, before it resets
     from scripts.honor import moments
@@ -285,6 +285,10 @@ def do_act(cat, key, other, other_clan):
     moments.remember_reason(cat, key)
     for cause in a["causes"]:
         cat.temptation[cause] = 0
+    # BUTTERGEN: when this kit last got up to mischief (for the kit punishments)
+    from scripts.honor import kit_mischief
+
+    last_mischief = max((cat.code_done[k] for k in kit_mischief.KEYS if k in cat.code_done), default=None)
     cat.code_done[key] = game.clan.age
     side_effects(cat, key, other, other_clan)
 
@@ -296,6 +300,9 @@ def do_act(cat, key, other, other_clan):
         game.cur_events_list.insert(0, event)
     else:
         game.cur_events_list.append(event)
+    # kits are dealt with by a parent or a queen right away
+    if key in kit_mischief.KEYS and code.counts(key):
+        kit_mischief.punish(cat, last_mischief)
     # step 3: someone may have seen it
     from scripts.honor import leader
 

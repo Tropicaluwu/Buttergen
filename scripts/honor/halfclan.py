@@ -204,7 +204,7 @@ def _lose_honor(home, away):
     pair = heart.pair_of(home, away)
     if pair and not pair.pop("from_litter", False):
         return
-    core.change_honor(home, -randint(*HONOR_LOSS["serious"]))
+    core.change_honor(home, -randint(*HONOR_LOSS["serious"]), why="broke", act=CLAN_ACT)
 
 
 def _new(home, away, kits, **extra):
