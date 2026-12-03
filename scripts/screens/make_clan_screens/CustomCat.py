@@ -3201,7 +3201,9 @@ class CustomCatScreen(MakeClanScreenBase):
         return {
             "genes": (dict(self.gene_edits), self.white_picks, self.tortie_enabled, legacy.tortie_marking,
                       tuple(self.tortie_extra), tuple(self.tortie_cut),
-                      frozenset(self.picked_traits), self.custom_cat.gender),
+                      frozenset(self.picked_traits), self.custom_cat.gender,
+                      # BUTTERGEN: the vitiligo pick too, it was lost when it was the only change
+                      legacy.vitiligo),
             "gender": self.custom_cat.gender,
             "accessory": tuple(legacy.accessory or ()),
             "scars": tuple(legacy.scars or ()),

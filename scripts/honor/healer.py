@@ -165,6 +165,8 @@ def _adoptions():
     """a healer who takes in kits breaks the vow too. It happens in the open, so it comes out now"""
     from scripts.honor import witness
 
+    # kits taken in the same moon are one misdeed, not one per kit
+    caught = []
     for kit in list(Cat.all_cats_list):
         if kit.dead or kit.moons > ADOPTED_WITHIN or not kit.status.alive_in_player_clan:
             continue
@@ -177,8 +179,11 @@ def _adoptions():
             if kit.ID in rec["adopted"]:
                 continue
             rec["adopted"].append(kit.ID)
-            core.change_honor(healer, -randint(*HONOR_LOSS["serious"]), why="broke", act=ADOPT_ACT)
-            witness.report(healer, None, ADOPT_ACT, None, "out")
+            if healer not in caught:
+                caught.append(healer)
+    for healer in caught:
+        core.change_honor(healer, -randint(*HONOR_LOSS["serious"]), why="broke", act=ADOPT_ACT)
+        witness.report(healer, None, ADOPT_ACT, None, "out")
 
 
 def on_full_moon():

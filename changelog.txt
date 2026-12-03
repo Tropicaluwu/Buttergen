@@ -1,3 +1,13 @@
+<strong>Buttergen v0.4-dev.23</strong>
+
+A development build, so keep a copy of your saves folder before playing.
+
+Fixes:
+- The cross-eyed condition shows its name, not conditions.permanent_conditions.cross_eyed (a player report)
+- A healer who takes in a litter loses honor once for it, and the Clan finds out once, not once for each kit (player reports)
+- Cat editor: vitiligo picked for a cat who already exists stays on after Done (a player report)
+- Cats killed by some events (battles with other Clans, hard births, a healer's deathberries) get a cause of death in their history, it was missing (a player report)
+
 <strong>Buttergen v0.4-dev.22</strong>
 
 A development build, so keep a copy of your saves folder before playing.
