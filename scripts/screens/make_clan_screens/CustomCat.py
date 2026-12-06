@@ -3271,7 +3271,8 @@ class CustomCatScreen(MakeClanScreenBase):
             target.skills.primary = Skill.get_skill_from_string(Skill, self.skill, "True")
         if now["faith"] != start["faith"]:
             target.lock_faith = self.faith
-        for name in now["conditions"]:
+        # dead cats can have their looks changed (a player suggestion), but they don't fall ill
+        for name in now["conditions"] if not target.dead else ():
             if name not in start["conditions"]:
                 self.give_starting_condition(target, name)
         target.pelt.rebuild_sprite = True

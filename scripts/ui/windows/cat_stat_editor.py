@@ -117,8 +117,8 @@ class CatStatEditorWindow(EditorWindowBase):
         for i, (key, label) in enumerate(TABS):
             self._button(label, (20 + i * 124, 50, 118, 32), lambda k=key: self._set_tab(k),
                          disabled=self.tab == key)
+        # dead cats too: StarClan guides and old founders get redone for Clan backstories (a player suggestion)
         self._button("Appearance", (518, 50, 162, 32), self._open_appearance,
-                     disabled=cat.dead,
                      tooltip="Opens the cat customizer for this cat. Only what you change there gets changed, "
                              "the rest of their looks and genes stay as they are. Their family keeps its genes too, "
                              "only kits born after the change inherit the new ones.")

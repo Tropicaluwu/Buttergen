@@ -239,12 +239,13 @@ dev_tools = false
       trust = 25
 
     # which conditions all current mate relationships has to have towards the new possible mate + vise versa
+    # BUTTERGEN: 10s (was like 15, comfort 15, trust 20), poly mates almost never happened
     [mates.poly.mates_to_each_other]
       romance = 0
-      like = 15
+      like = 10
       respect = 0
-      comfort = 15
-      trust = 20
+      comfort = 10
+      trust = 10
 
   [mates.breakup]
     # the chance for a break up to happen after an affair has been discovered

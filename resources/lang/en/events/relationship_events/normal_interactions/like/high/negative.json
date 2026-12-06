@@ -298,8 +298,8 @@
             "m_c says r_c makes a mockery of past leaders' legacies.",
             "m_c heckles r_c during meetings.",
             "m_c accuses r_c of not putting the Clan first.",
-            "m_c said aloud how {PRONOUN/m_c/subject} couldn't wait for m_c to die so that someone better could become leader.",
-            "r_c wonders how easy it'd be to convince the rest of the clan to agree exiling r_c is a good move..."
+            "m_c said aloud how {PRONOUN/m_c/subject} couldn't wait for r_c to die so that someone better could become leader.",
+            "m_c wonders how easy it'd be to convince the rest of the Clan to agree exiling r_c is a good move..."
         ],
         "involved_cats": {
             "r_c": {

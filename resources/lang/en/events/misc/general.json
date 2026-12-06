@@ -1043,17 +1043,17 @@
         "sub_type": [
             "murder_reveal"
         ],
-        "tags": [ "clan:leader" ],
+        "tags": [ "clan:leader", "clan_wide" ],
         "frequency": 2,
-        "event_text": "m_c called a Clan meeting and revealed that r_c was responsible for taking mur_c's life. With the Clan leader against {PRONOUN/r_c/object}, r_c's place in the Clan was thrown into jeopardy.",
+        "event_text": "r_c called a Clan meeting and revealed that m_c was responsible for taking mur_c's life. With the Clan leader against {PRONOUN/m_c/object}, m_c's place in the Clan was thrown into jeopardy.",
         "m_c": {
             "status": [
-                "leader"
+                "any"
             ]
         },
         "r_c": {
             "status": [
-                "any"
+                "leader"
             ]
         },
         "relationships": [
@@ -1072,7 +1072,7 @@
                 ],
                 "amount": -30,
                 "log": {
-                    "cats_from": "m_c discovered r_c's crimes and revealed them to the Clan."
+                    "cats_from": "r_c discovered m_c's crimes and revealed them to the Clan."
                 }
             },
             {

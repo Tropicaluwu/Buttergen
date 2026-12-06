@@ -13,12 +13,12 @@
             "r_c makes a snide remark about one of m_c's friends.",
             "m_c is baffled by something r_c says about religion.",
             "r_c makes a crude remark about the Clan to m_c.",
-            "m_c interrupted r_c when {PRONOUN/r_c/subject} {VERB/r_c/was/were} very busy with an important task, ruining {PRONOUN/r_c/poss} focus.",
-            "m_c realized r_c was only pretending to pay attention to {PRONOUN/m_c/object} when {PRONOUN/m_c/subject} {VERB/m_c/was/were} talking.",
-            "m_c got up and walked away when m_c sat nearby.",
+            "m_c interrupted r_c when {PRONOUN/r_c/subject} {VERB/r_c/were/was} very busy with an important task, ruining {PRONOUN/r_c/poss} focus.",
+            "m_c realized r_c was only pretending to pay attention to {PRONOUN/m_c/object} when {PRONOUN/m_c/subject} {VERB/m_c/were/was} talking.",
+            "m_c got up and walked away when r_c sat nearby.",
             "Lately, m_c's had some choice words for r_c about how {PRONOUN/m_c/subject}{VERB/m_c/'ve/'s} been acting.",
             "r_c is caught tossing out a gift m_c <i>just</i> gave {PRONOUN/m_c/object}.",
-            "m_c actively avoids r_c any chance {PRONOUN/m_c/subject} get."
+            "m_c actively avoids r_c any chance {PRONOUN/m_c/subject} {VERB/m_c/get/gets}."
         ]
     },
     {
@@ -292,7 +292,7 @@
             "m_c growls at r_c to get out from under {PRONOUN/m_c/poss} paws.",
             "m_c snaps at r_c's annoying antics.",
             "m_c tells someone to get r_c away from {PRONOUN/m_c/object}.",
-            "r_c wishes {PRONOUN/r_c/subject} {VERB/r_c/was/were} all grown up so m_c would take {PRONOUN/r_c/object} seriously."
+            "r_c wishes {PRONOUN/r_c/subject} {VERB/r_c/were/was} all grown up so m_c would take {PRONOUN/r_c/object} seriously."
         ],
         "involved_cats": {
             "m_c": {

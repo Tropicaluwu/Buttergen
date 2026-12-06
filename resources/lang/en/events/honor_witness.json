@@ -126,6 +126,17 @@
             "It's out: everyone knows that m_c [act]."
         ]
     },
+    "scolded": {
+        "others": [
+            "With no one to lead the Clan, r_c scolds m_c {PRONOUN/r_c/self}."
+        ],
+        "you_did": [
+            "With no one to lead the Clan, r_c scolds you {PRONOUN/r_c/self}."
+        ],
+        "you_saw": [
+            "With no one to lead the Clan, you scold m_c yourself."
+        ]
+    },
     "falling_out": {
         "others": [
             "After falling out with m_c, r_c tells the leader that m_c [act] moons ago."

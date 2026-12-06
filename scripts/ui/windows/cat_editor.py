@@ -5,6 +5,12 @@ from scripts.cat.cats import Cat
 from scripts.cat_editor_logic import (
     REL_STATS,
     apply_preset,
+    family_options,
+    make_adoptive_parent,
+    make_birth_parent,
+    make_littermate,
+    make_sibling,
+    remove_from_family,
     get_rel_value,
     nudge_faith,
     nudge_rel_stat,
@@ -183,8 +189,9 @@ class CatEditorWindow(EditorWindowBase):
 
     # ------------------------------------------------------------------ helpers
     def _candidates(self):
-        # every living cat, the bar starts on your Clan
-        cats = [c for c in Cat.all_cats_list if c.ID != self.the_cat.ID and not c.dead and not c.faded]
+        # every cat but faded ones, the bar starts on your Clan. BUTTERGEN: dead cats too, for family
+        # trees (they're in the filter's dead group)
+        cats = [c for c in Cat.all_cats_list if c.ID != self.the_cat.ID and not c.faded]
         return self.cat_filter.apply(cats) if self.cat_filter else cats
 
     def _relationship(self, other):
@@ -365,11 +372,13 @@ class CatEditorWindow(EditorWindowBase):
                 "Make mates",
                 (330, 426 + oy, 160, 34),
                 self._make_mates,
-                disabled=is_mate or is_related or too_young,
+                disabled=is_mate or is_related or too_young or cat.dead or other.dead,
             )
             self._button("End mate bond", (500, 426 + oy, 170, 34), self._end_mates, disabled=not is_mate)
             self._text(
-                "These two are related, so they can't be made mates."
+                "One of them is dead, so they can't become mates now."
+                if (cat.dead or other.dead) and not is_mate
+                else "These two are related, so they can't be made mates."
                 if is_related and not is_mate
                 else "One of them is too young for romance or mates."
                 if too_young and not is_mate
@@ -377,6 +386,31 @@ class CatEditorWindow(EditorWindowBase):
                 (190, 466 + oy, 500, 30),
                 "#text_box_26_horizleft_pad_10_14",
             )
+
+            # BUTTERGEN: family (a player suggestion). Only the links change, looks and genes stay
+            options = family_options(cat, other)
+            self._text("Family:", (20, 508 + oy, 160, 30))
+            for i, (key, label, action, what) in enumerate((
+                ("birth", "Make birth parent", make_birth_parent, f"Makes {other.name} {cat.name}'s birth parent."),
+                ("adoptive", "Make adoptive parent", make_adoptive_parent,
+                 f"Makes {other.name} {cat.name}'s adoptive parent."),
+                ("sibling", "Make sibling", make_sibling,
+                 f"Gives {cat.name} and {other.name} the same birth parents."),
+                ("littermate", "Make littermate", make_littermate,
+                 f"Gives {cat.name} and {other.name} the same birth parents, and {cat.name} "
+                 f"{other.name}'s age."),
+                ("remove", "Remove from family", remove_from_family,
+                 f"Ends a parent and kit link between {cat.name} and {other.name}."),
+            )):
+                col, row = i % 3, i // 3
+                why = options.get(key, "")
+                self._button(
+                    label,
+                    (190 + col * 165, 506 + oy + row * 40, 160, 34),
+                    lambda a=action: a(self.the_cat, self.target),
+                    disabled=bool(why),
+                    tooltip=f"{why or what} Looks and genes stay as they are.",
+                )
         else:
             self._text(
                 "Pick a cat to edit how they feel about each other, set rivals, lovers or mates.",
@@ -433,6 +467,8 @@ class CatEditorWindow(EditorWindowBase):
         apply_preset(self.the_cat, self.target, preset, self.both_ways)
 
     def _make_mates(self):
+        if self.the_cat.dead or self.target.dead:
+            return
         if self.the_cat.age.can_have_mate() and self.target.age.can_have_mate():
             self.the_cat.set_mate(self.target)
 

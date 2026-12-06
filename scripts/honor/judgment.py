@@ -181,6 +181,9 @@ def _sentence_text(step, cat, key, deputy_push, clan_push):
         lines = t["demotion_vow"][who]
     elif step == DEMOTION:
         lines = t[DEMOTION][("you_" if you else "") + kind]
+    elif step == LOST_TRUST and cat.status.rank.is_any_apprentice_rank():
+        # an apprentice can't be passed over for an apprentice of their own
+        lines = t[step]["apprentice_" + who]
     else:
         lines = t[step][who]
     text = choice(lines)

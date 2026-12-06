@@ -8,6 +8,7 @@ from scripts.events_module.event_information import EventInformation
 from scripts.events_module.text_adjust import event_text_adjust
 from scripts.game_structure import game
 from scripts.game_structure.localization import load_lang_resource
+from scripts.clan_package.settings import get_clan_setting
 from scripts.honor import core
 from scripts.honor.acts import HONOR_LOSS
 
@@ -164,6 +165,10 @@ def found_out(cat, kits=False):
 def _adoptions():
     """a healer who takes in kits breaks the vow too. It happens in the open, so it comes out now"""
     from scripts.honor import witness
+
+    # "Healers may adopt" (Warrior code tab, a player suggestion): taking in kits is allowed
+    if get_clan_setting("healers may adopt", default=False):
+        return
 
     # kits taken in the same moon are one misdeed, not one per kit
     caught = []

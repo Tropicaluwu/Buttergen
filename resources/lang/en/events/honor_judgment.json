@@ -43,6 +43,12 @@
         ],
         "you": [
             "Because you [act you], r_c tells you plainly: you won't be trusted with an apprentice, or anything more, for some moons."
+        ],
+        "apprentice_others": [
+            "Because m_c [act], r_c says {PRONOUN/m_c/subject} won't set paw outside camp without {PRONOUN/m_c/poss} mentor for some moons."
+        ],
+        "apprentice_you": [
+            "Because you [act you], r_c tells you plainly: you won't set paw outside camp without your mentor for some moons."
         ]
     },
     "lost_trust_end": {

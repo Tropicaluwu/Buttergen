@@ -1,0 +1,220 @@
+"""BUTTERGEN: edit the other Clans' name, symbol, temperament and relations (a player suggestion),
+from Clan Allegiances. Changes only apply on Done."""
+
+import pygame
+import pygame_gui
+
+from scripts.cat.sprites.load_sprites import sprites
+from scripts.game_structure import game
+from scripts.ui.elements.image_button import UIImageButton
+from scripts.ui.scale import ui_scale
+from scripts.ui.windows.cat_editor import EditorWindowBase
+
+SYMBOL_COLUMNS = 8
+SYMBOL_ROWS = 3
+NAME_LIMIT = 15
+
+
+def relations_word(value: int) -> str:
+    """the game's own split: 30 and under is hostile, 71 and up is allied"""
+    return "hostile" if value <= 30 else "allied" if value >= 71 else "neutral"
+
+
+def _replace_name(value, old, new):
+    """old Clan name -> new one in saved records (lists and dicts of plain values only)"""
+    if isinstance(value, str):
+        return new if value == old else value
+    if isinstance(value, list):
+        return [_replace_name(v, old, new) for v in value]
+    if isinstance(value, dict):
+        return {k: _replace_name(v, old, new) for k, v in value.items()}
+    return value
+
+
+def rename_clan(clan, prefix: str):
+    """renames from now on: old events and histories keep the old name, like a real Clan's would,
+    but records the game looks Clans up in by name (judgments, secrets, choices...) follow"""
+    old = str(clan.name)
+    clan.name = prefix
+    new = str(clan.name)
+    if old == new:
+        return
+    for attr, value in list(vars(game.clan).items()):
+        if attr == "all_other_clans" or not isinstance(value, (list, dict)):
+            continue
+        try:
+            setattr(game.clan, attr, _replace_name(value, old, new))
+        except AttributeError:
+            pass
+
+
+class OtherClanEditorWindow(EditorWindowBase):
+    def __init__(self, on_close=None):
+        super().__init__(pygame.Rect((50, 20), (700, 660)))
+        self.on_close = on_close
+        self.clans = list(game.clan.all_other_clans)
+        self.index = 0
+        # group ID -> the picks so far, applied on Done
+        self.drafts = {
+            c.group_ID: {"prefix": c.prefix, "symbol": c.chosen_symbol, "temper": list(c.temperament),
+                         "rep": int(c.reputation)}
+            for c in self.clans
+        }
+        self.symbol_page = None
+        self.name_entry = None
+        self.slider = None
+        self.rep_text = None
+        self.redraw_content()
+
+    @property
+    def clan(self):
+        return self.clans[self.index]
+
+    @property
+    def draft(self):
+        return self.drafts[self.clan.group_ID]
+
+    def _name_problem(self) -> str:
+        for gid, d in self.drafts.items():
+            prefix = d["prefix"].strip()
+            if not prefix:
+                return "Every Clan needs a name."
+            others = [str(game.clan.prefix).lower()] + [
+                o["prefix"].strip().lower() for g, o in self.drafts.items() if g != gid]
+            if prefix.lower() in others:
+                return f"{prefix}Clan is taken."
+        return ""
+
+    def _symbols(self):
+        return list(sprites.clan_symbols)
+
+    def redraw_content(self):
+        self._clear()
+        self.name_entry = self.slider = self.rep_text = None
+        clan, draft = self.clan, self.draft
+        self._text("Edit other Clans", (0, 10, 700, 34), "#text_box_34_horizcenter")
+        self._button("<", (20, 50, 40, 32), self._prev_clan, disabled=len(self.clans) < 2)
+        self._text(f"{draft['prefix'].strip() or '...'}Clan", (70, 50, 560, 32), "#text_box_30_horizcenter")
+        self._button(">", (640, 50, 40, 32), self._next_clan, disabled=len(self.clans) < 2)
+
+        # name
+        self._text("Name", (20, 100, 110, 32))
+        self.name_entry = pygame_gui.elements.UITextEntryLine(
+            ui_scale(pygame.Rect((140, 100), (240, 32))), container=self, initial_text=draft["prefix"])
+        self.name_entry.set_forbidden_characters("forbidden_file_path")
+        self.name_entry.set_text_length_limit(NAME_LIMIT)
+        self.elements.append(self.name_entry)
+        self._text("Clan", (385, 100, 80, 32))
+
+        # symbol, the same grid of pages as Clan creation
+        self._text("Symbol", (20, 150, 110, 32))
+        symbols = self._symbols()
+        per_page = SYMBOL_COLUMNS * SYMBOL_ROWS
+        pages = max(1, (len(symbols) + per_page - 1) // per_page)
+        if self.symbol_page is None:
+            self.symbol_page = symbols.index(draft["symbol"]) // per_page if draft["symbol"] in symbols else 0
+        self.symbol_page = max(0, min(self.symbol_page, pages - 1))
+        if draft["symbol"] in sprites.sprites:
+            current = pygame_gui.elements.UIImage(
+                ui_scale(pygame.Rect((140, 140), (54, 54))), sprites.sprites[draft["symbol"]], container=self)
+            self.elements.append(current)
+        chunk = symbols[self.symbol_page * per_page:(self.symbol_page + 1) * per_page]
+        for i, symbol in enumerate(chunk):
+            x, y = 60 + (i % SYMBOL_COLUMNS) * 74, 210 + (i // SYMBOL_COLUMNS) * 66
+            image = pygame_gui.elements.UIImage(
+                ui_scale(pygame.Rect((x, y), (50, 50))), sprites.sprites[symbol], container=self)
+            self.elements.append(image)
+            pick = UIImageButton(ui_scale(pygame.Rect((x - 6, y - 6), (62, 62))), "",
+                                 object_id="#symbol_select_button", container=self)
+            if symbol == draft["symbol"]:
+                pick.disable()
+            self.elements.append(pick)
+            self.actions[pick] = lambda s=symbol: self._pick_symbol(s)
+        self._button("Prev", (20, 412, 100, 32), self._prev_symbols, disabled=self.symbol_page == 0)
+        self._text(f"Page {self.symbol_page + 1} / {pages}", (290, 414, 120, 30), "#text_box_26_horizcenter")
+        self._button("Next", (580, 412, 100, 32), self._next_symbols, disabled=self.symbol_page >= pages - 1)
+
+        # temperament: one word from each of the game's two lists
+        self._text("Temperament", (20, 462, 140, 32))
+        for slot, x in ((0, 170), (1, 430)):
+            self._button("<", (x, 462, 36, 32), lambda s=slot: self._turn_temper(s, -1))
+            self._text(draft["temper"][slot], (x + 40, 462, 160, 32), "#text_box_30_horizcenter")
+            self._button(">", (x + 204, 462, 36, 32), lambda s=slot: self._turn_temper(s, 1))
+
+        # relations
+        self._text("Relations", (20, 512, 140, 32))
+        self.slider = pygame_gui.elements.UIHorizontalSlider(
+            ui_scale(pygame.Rect((170, 514), (340, 28))), draft["rep"], (1, 100), container=self)
+        self.elements.append(self.slider)
+        self.rep_text = self._text(self._rep_label(), (520, 512, 170, 32))
+
+        problem = self._name_problem()
+        self._text(problem or "Changes apply on Done. Old events keep a renamed Clan's old name.",
+                   (20, 560, 660, 30), "#text_box_26_horizleft_pad_10_14")
+        self._button("Cancel", (360, 610, 150, 34), self.kill)
+        self._button("Done", (530, 610, 150, 34), self._done, disabled=bool(problem))
+
+    def _rep_label(self):
+        value = self.draft["rep"]
+        return f"{value} ({relations_word(value)})"
+
+    def _prev_clan(self):
+        self.index = (self.index - 1) % len(self.clans)
+        self.symbol_page = None
+
+    def _next_clan(self):
+        self.index = (self.index + 1) % len(self.clans)
+        self.symbol_page = None
+
+    def _pick_symbol(self, symbol):
+        self.draft["symbol"] = symbol
+
+    def _prev_symbols(self):
+        self.symbol_page -= 1
+
+    def _next_symbols(self):
+        self.symbol_page += 1
+
+    def _turn_temper(self, slot, step):
+        from scripts.clan import OtherClan
+
+        words = OtherClan.first_temper_list if slot == 0 else OtherClan.second_temper_list
+        current = self.draft["temper"][slot]
+        i = words.index(current) if current in words else -1
+        self.draft["temper"][slot] = words[(i + step) % len(words)]
+
+    def _done(self):
+        if self._name_problem():
+            return
+        for clan in self.clans:
+            draft = self.drafts[clan.group_ID]
+            if draft["prefix"].strip() != clan.prefix:
+                rename_clan(clan, draft["prefix"].strip())
+            clan.chosen_symbol = draft["symbol"]
+            clan.temperament = tuple(draft["temper"])
+            clan.reputation = int(draft["rep"])
+        self.kill()
+
+    def process_event(self, event):
+        if event.type == pygame_gui.UI_TEXT_ENTRY_CHANGED and event.ui_element is self.name_entry:
+            self.draft["prefix"] = self.name_entry.get_text()
+            return True
+        if event.type == pygame_gui.UI_TEXT_ENTRY_FINISHED and event.ui_element is self.name_entry:
+            # show the new name, and whether it's taken
+            self.redraw_content()
+            return True
+        if event.type == pygame_gui.UI_HORIZONTAL_SLIDER_MOVED and event.ui_element is self.slider:
+            self.draft["rep"] = int(self.slider.get_current_value())
+            if self.rep_text:
+                label = self._rep_label()
+                self.rep_text.set_text(f"<font color='#EFE5CE'>{label}</font>" if self.dark else label)
+            return True
+        return super().process_event(event)
+
+    def kill(self):
+        super().kill()
+        if self.on_close:
+            try:
+                self.on_close()
+            except Exception as error:  # pylint: disable=broad-except
+                print("Other Clan editor: on_close failed:", error)

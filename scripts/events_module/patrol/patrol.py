@@ -56,6 +56,15 @@ from scripts.special_dates import SpecialDate, is_today
 logger = logging.getLogger(__name__)
 
 
+def _with_alpha(surface: pygame.Surface) -> pygame.Surface:
+    """BUTTERGEN: some patrol art has no alpha channel, and premul_alpha crashed on it"""
+    try:
+        return surface.convert_alpha()
+    except pygame.error:
+        # no window yet (headless runs)
+        return surface
+
+
 # BUTTERGEN: added to a date's chance (out of 100) when the date is the player's cat's mate
 MATE_DATE_BONUS = 15
 
@@ -1268,6 +1277,6 @@ class Patrol:
         if is_today(SpecialDate.APRIL_FOOLS):
             april_fools_root_dir = "resources/images/patrol_art/april_fools/"
             if path_exists(f"{april_fools_root_dir}{file_name}.png"):
-                return pygame.image.load(f"{april_fools_root_dir}{file_name}.png")
+                return _with_alpha(pygame.image.load(f"{april_fools_root_dir}{file_name}.png"))
 
-        return pygame.image.load(f"{root_dir}{file_name}.png")
+        return _with_alpha(pygame.image.load(f"{root_dir}{file_name}.png"))

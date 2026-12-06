@@ -2,11 +2,30 @@
 
 A development build, so keep a copy of your saves folder before playing.
 
+New:
+- Healers may adopt (warrior code tab, off by default): healers can take in kits without breaking the code, while having kits of their own still does (a player suggestion)
+- The cat editor's Appearance button works on dead cats too (a player suggestion)
+- Cat editor family buttons: make the picked cat a birth parent, adoptive parent, sibling or littermate, or remove a parent and kit link. Dead cats can be picked too (not as mates). Looks and genes stay as they are (a player suggestion)
+- Edit other Clans (Clan Allegiances): the other Clans' names, symbols, temperaments and relations. Old events keep a renamed Clan's old name (a player suggestion)
+- Poly mates happen more: a cat's mates only need to get along with the new cat a little (like, comfort and trust 10, was 15, 15 and 20). The first time a mate stands in the way, an event says so (a player report)
+- With no leader, misdeeds are told to the deputy. With no deputy either, they're told to the Clan, and the cat who told scolds the one who did it right away (player reports)
+- An apprentice who loses the Clan's trust can't leave camp without their mentor for a while, instead of hearing they won't get an apprentice (a player report)
+
 Fixes:
 - The cross-eyed condition shows its name, not conditions.permanent_conditions.cross_eyed (a player report)
 - A healer who takes in a litter loses honor once for it, and the Clan finds out once, not once for each kit (player reports)
 - Cat editor: vitiligo picked for a cat who already exists stays on after Done (a player report)
 - Cats killed by some events (battles with other Clans, hard births, a healer's deathberries) get a cause of death in their history, it was missing (a player report)
+- Multi clan mode: a rare patrol crash when another Clan's patrol met a cat from the player's Clan (player logs)
+- A rare crash on border patrols, from one patrol picture with no transparency (a player report)
+- A leader who killed someone no longer names an innocent cat as the killer when the murder comes out (a player report)
+- Lone Steps starts with one cat, no extra kits join at the start (a player report)
+- Starting a new life shows the Clan's own symbol, not the default one (a player report)
+- Cruel Season: the card button on the Events screen no longer covers the player's cat (a player report)
+- A queen who joins a Clan with kits can't have them born a moon or two apart from her other litter, they're the same litter then (a player report)
+- Some lines said "were" for one cat ("when she were talking")
+- The player's cat's family shares their breed: made-up parents and siblings are the same breed (it showed with the Pedigreed card), and a Clanmate parent passes on their breed (a player report)
+- Relationship events: a cat no longer walks away from themselves or wishes themselves dead (a player report)
 
 <strong>Buttergen v0.4-dev.22</strong>
 

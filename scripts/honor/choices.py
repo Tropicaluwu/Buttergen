@@ -269,10 +269,16 @@ def window_text():
 
         offender = Cat.fetch_cat(c["offender"])
         w = t["witness"]
-        leader = _leader_or(None)
+        from scripts.honor.witness import who_hears
+
+        # no leader: it's told to the deputy, or with no deputy either, to the Clan
+        hears, leader = who_hears()
         # step 8: as the leader you judge it yourself, and a leader's misdeed goes to the Clan
-        labels = w["options_leader" if is_leader(offender) else "options_as_leader" if is_leader(you)
-                   else "options"]
+        labels = list(w["options_leader" if is_leader(offender)
+                        else "options_as_leader" if is_leader(you) or (leader is you and leader is not None)
+                        else "options"])
+        if hears == "clan" and not is_leader(offender):
+            labels[0] = w["tell_clan"]
         prompt = _render(w["prompt"].replace("[act]", _phrase(c["act"], False)), offender, leader, oc)
         options = [(o, _render(label, offender, leader, oc)) for o, label in zip((REPORT, KEEP, TALK), labels)]
     options.append((DECIDE, t["let_decide"].replace("%{name}", str(you.name))))

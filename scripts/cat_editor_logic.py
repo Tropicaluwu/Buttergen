@@ -1,6 +1,7 @@
 """Shared helpers for the cat editor, used by the editor window and the debug console. No UI in here."""
 
 from scripts.cat.cats import Cat
+from scripts.cat.enums import CatAge
 from scripts.cat_relations.relationship import create_one_relationship
 from scripts.game_structure.game.settings import game_setting_get
 
@@ -432,3 +433,156 @@ def set_rank(cat: Cat, rank) -> None:
         cat.rank_change(rank, resort=True)
         if rank == CatRank.DEPUTY:
             game.clan.new_deputy(cat)
+
+
+# family (a player suggestion): only the family links change, every cat keeps its own looks and genes
+
+def _birth_parents(cat: Cat) -> list:
+    return [p for p in (cat.parent1, cat.parent2) if p]
+
+
+def _descends_from(cat: Cat, maybe_ancestor: Cat, seen=None) -> bool:
+    """True if maybe_ancestor is cat's parent, grandparent and so on (blood or adoptive)"""
+    seen = seen if seen is not None else set()
+    for parent_id in _birth_parents(cat) + list(cat.adoptive_parents or []):
+        if parent_id in seen:
+            continue
+        seen.add(parent_id)
+        if parent_id == maybe_ancestor.ID:
+            return True
+        parent = Cat.fetch_cat(parent_id)
+        if parent and _descends_from(parent, maybe_ancestor, seen):
+            return True
+    return False
+
+
+def _same_parents(a: Cat, b: Cat) -> bool:
+    return bool(_birth_parents(a)) and set(_birth_parents(a)) == set(_birth_parents(b))
+
+
+def _litter_moons(cat: Cat, other: Cat) -> int:
+    """the edited cat's age if born with other (dead cats stopped aging when they died)"""
+    return other.moons + other.dead_for - cat.dead_for
+
+
+def family_options(cat: Cat, other: Cat) -> dict:
+    """which family buttons work for cat and other: name -> "" if it works, or why not"""
+    if other is None or other.ID == cat.ID:
+        return {}
+    loop = _descends_from(other, cat)
+    direct = (other.ID in _birth_parents(cat) or other.ID in (cat.adoptive_parents or [])
+              or cat.ID in _birth_parents(other) or cat.ID in (other.adoptive_parents or []))
+    options = {}
+    if other.ID in _birth_parents(cat):
+        options["birth"] = "They're already a birth parent."
+    elif len(_birth_parents(cat)) >= 2:
+        options["birth"] = "This cat already has two birth parents. Remove one first."
+    elif loop:
+        options["birth"] = "A cat can't be the parent of their own parent or grandparent."
+    else:
+        options["birth"] = ""
+    if other.ID in (cat.adoptive_parents or []) or other.ID in _birth_parents(cat):
+        options["adoptive"] = "They're already a parent."
+    elif loop:
+        options["adoptive"] = "A cat can't be the parent of their own parent or grandparent."
+    else:
+        options["adoptive"] = ""
+    if not _birth_parents(cat) and not _birth_parents(other):
+        options["sibling"] = "One of them needs birth parents first."
+    elif _same_parents(cat, other):
+        options["sibling"] = "They're already siblings."
+    elif direct or loop or _descends_from(cat, other):
+        options["sibling"] = "A parent and their kit can't be siblings."
+    else:
+        options["sibling"] = ""
+    if options["sibling"] and options["sibling"] != "They're already siblings.":
+        options["littermate"] = options["sibling"]
+    elif _litter_moons(cat, other) < 0:
+        options["littermate"] = "They were born too far apart: one died before the other was born."
+    elif CatAge.get_from_moons(_litter_moons(cat, other)) != cat.age:
+        options["littermate"] = "Littermates are the same age: they need to be at the same life stage."
+    elif _same_parents(cat, other) and cat.moons + cat.dead_for == other.moons + other.dead_for:
+        options["littermate"] = "They're already littermates."
+    else:
+        options["littermate"] = ""
+    options["remove"] = "" if direct else "They aren't this cat's parent or kit."
+    return options
+
+
+def _refresh_family(cats):
+    """rebuilds the family data the game keeps (both the new and the old kind) for these cats and
+    everyone in their families"""
+    from scripts.cat_relations.inheritance import Inheritance
+    from scripts.cat_relations.inheritance2 import inheritance_db
+
+    inheritance_db.load_inheritances(Cat)
+    involved = set()
+    for cat in cats:
+        if cat:
+            involved.add(cat.ID)
+            involved.update(getattr(cat.inheritance, "all_involved", []) if getattr(cat, "inheritance", None) else [])
+    for _ in range(2):
+        for cat_id in list(involved):
+            cat = Cat.fetch_cat(cat_id)
+            if cat and not cat.faded:
+                cat.inheritance = Inheritance(cat)
+                involved.update(cat.inheritance.all_involved)
+
+
+def make_birth_parent(cat: Cat, parent: Cat):
+    if family_options(cat, parent).get("birth"):
+        return
+    if parent.ID in (cat.adoptive_parents or []):
+        cat.adoptive_parents.remove(parent.ID)
+    if not cat.parent1:
+        cat.parent1 = parent.ID
+    else:
+        cat.parent2 = parent.ID
+    _refresh_family([cat, parent])
+
+
+def make_adoptive_parent(cat: Cat, parent: Cat):
+    if family_options(cat, parent).get("adoptive"):
+        return
+    cat.set_adoptive_parent(parent)
+    _refresh_family([cat, parent])
+
+
+def _share_parents(cat: Cat, other: Cat):
+    """the cat without birth parents gets the other's; if both have some, other gets cat's"""
+    give, take = (cat, other) if _birth_parents(cat) else (other, cat)
+    old = [Cat.fetch_cat(p) for p in _birth_parents(take)]
+    take.parent1, take.parent2 = give.parent1, give.parent2
+    take.parent3 = getattr(give, "parent3", None)
+    return old
+
+
+def make_sibling(cat: Cat, other: Cat):
+    if family_options(cat, other).get("sibling"):
+        return
+    old = _share_parents(cat, other)
+    _refresh_family([cat, other] + old)
+
+
+def make_littermate(cat: Cat, other: Cat):
+    """littermates share their birth parents and their age: the edited cat's age changes to match"""
+    if family_options(cat, other).get("littermate"):
+        return
+    old = _share_parents(cat, other) if not _same_parents(cat, other) else []
+    cat.moons = _litter_moons(cat, other)
+    cat.pelt.rebuild_sprite = True
+    _refresh_family([cat, other] + old)
+
+
+def remove_from_family(cat: Cat, other: Cat):
+    """ends a direct parent and kit link between the two, either way round"""
+    for child, parent in ((cat, other), (other, cat)):
+        if child.parent1 == parent.ID:
+            child.parent1 = None
+        if child.parent2 == parent.ID:
+            child.parent2 = None
+        if parent.ID in (child.adoptive_parents or []):
+            child.adoptive_parents.remove(parent.ID)
+        if child.parent2 and not child.parent1:
+            child.parent1, child.parent2 = child.parent2, None
+    _refresh_family([cat, other])

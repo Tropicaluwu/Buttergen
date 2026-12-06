@@ -145,6 +145,7 @@
         "code own clan" = true
         "healer mates break the code" = false
         "healers cross borders" = true
+        "healers may adopt" = false
         "code no needless killing" = true
         "code border markers" = true
         "code gathering truce" = true

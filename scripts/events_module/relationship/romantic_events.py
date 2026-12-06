@@ -325,6 +325,11 @@ def _attempt_confession(cat_from: Cat) -> bool:
     if not _check_against_grief(cat_from, cat_to):
         return False
 
+    # BUTTERGEN: a mate who doesn't get along with them holds the confession back, said once per pair
+    if not can_confess(cat_from, cat_to):
+        _held_back(cat_from, cat_to, chosen_relationship)
+        return False
+
     # BUTTERGEN: a confession to the player's cat can be the player's choice (scripts/feelings.py)
     from scripts import feelings
 
@@ -332,6 +337,25 @@ def _attempt_confession(cat_from: Cat) -> bool:
         return True
 
     return confess(cat_from, cat_to)
+
+
+def _held_back(cat_from, cat_to, relationship):
+    """BUTTERGEN: the first time cat_from's own mate stands in the way of a new one, the player hears why"""
+    from_mates, _ = _get_existing_mates(cat_from, cat_to)
+    if not from_mates or not POLY_MATE_DICTS.get("held_back"):
+        return
+    text = event_text_adjust(Cat, choice(POLY_MATE_DICTS["held_back"]), main_cat=cat_from, random_cat=cat_to)
+    if text in relationship.log:
+        return
+    relationship.log.append(text)
+    game.cur_events_list.append(
+        EventInformation(
+            text,
+            ["relation", "misc"],
+            cat_dict={"m_c": cat_from, "r_c": cat_to},
+            clan=cat_from.status.group_ID,
+        )
+    )
 
 
 def can_confess(cat_from, cat_to) -> bool:

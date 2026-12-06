@@ -34,6 +34,7 @@ class AllegiancesScreen(Screens):
         self.scroll_container = None
         self.heading = None
         self.export_button = None
+        self.edit_clans_button = None
 
         self.event_screen_container = None
         self.current_clan = None
@@ -49,6 +50,11 @@ class AllegiancesScreen(Screens):
                     return  # BUTTERGEN: the warrior code row has no cat
                 switch_set_value(Switch.cat, event.ui_element.return_cat_id())
                 self.change_screen('profile_screen')
+            elif self.edit_clans_button and event.ui_element == self.edit_clans_button:
+                # BUTTERGEN: edit the other Clans (a player suggestion)
+                from scripts.ui.windows.other_clan_editor import OtherClanEditorWindow
+
+                OtherClanEditorWindow(on_close=self._after_clan_edit)
             elif event.ui_element == self.export_button:
                 ExportAllegiancesWindow(self.get_outside_allegiances() if self.current_clan == "cotc" else self.get_allegiances_text(), 
                 (f"{self.current_clan.name} Allegiances" if self.current_clan != "cotc" else "Cats Outside the Clan")+f"_moon_{game.clan.age}")
@@ -68,6 +74,11 @@ class AllegiancesScreen(Screens):
 
     def on_use(self):
         super().on_use()
+
+    def _after_clan_edit(self):
+        """names and symbols may have changed: rebuild the screen"""
+        self.exit_screen()
+        self.screen_switches()
 
     def screen_switches(self):
         super().screen_switches()
@@ -91,6 +102,17 @@ class AllegiancesScreen(Screens):
             manager=MANAGER,
             starting_height=1,
         )
+
+        self.edit_clans_button = None
+        if game.clan.all_other_clans:
+            self.edit_clans_button = UISurfaceImageButton(
+                ui_scale(pygame.Rect((25, 133), (150, 30))),
+                "Edit other Clans",
+                get_button_dict(ButtonStyles.SQUOVAL, (150, 30)),
+                object_id="@buttonstyles_squoval",
+                manager=MANAGER,
+                starting_height=1,
+            )
 
         self.event_screen_container = pygame_gui.core.UIContainer(
             ui_scale(pygame.Rect((600, 100), (200, 300))),
@@ -181,6 +203,9 @@ class AllegiancesScreen(Screens):
         del self.heading
         self.export_button.kill()
         del self.export_button
+        if self.edit_clans_button:
+            self.edit_clans_button.kill()
+            self.edit_clans_button = None
 
         self.event_screen_container.kill()
         self.choose_group_button.kill()

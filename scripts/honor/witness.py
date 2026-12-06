@@ -63,6 +63,14 @@ def _alive_in_clan(cat) -> bool:
     return bool(cat) and not cat.dead and cat.status.alive_in_player_clan
 
 
+def who_hears():
+    """who a misdeed is told to: the leader, the deputy when there's no leader, or the Clan"""
+    for who, cat in (("leader", game.clan.leader), ("deputy", game.clan.deputy)):
+        if _alive_in_clan(cat) and not cat.status.is_shunned():
+            return who, cat
+    return "clan", None
+
+
 def _like(cat_from, cat_to) -> int:
     rel = cat_from.relationships.get(cat_to.ID) if cat_from and cat_to else None
     return rel.like if rel else 0
@@ -106,6 +114,10 @@ def _post(group, offender, witness, key, other_clan, variant=None, named_key=Non
     if variant not in lines:
         return None
     text = choice(lines[variant])
+    # no leader to tell: the deputy, or the whole Clan (before [act], so "lied to the leader" stays)
+    hears = who_hears()[0]
+    if hears != "leader":
+        text = text.replace("the leader", "the deputy" if hears == "deputy" else "the Clan")
     if key:
         from scripts.honor import moments
 
@@ -298,7 +310,7 @@ def report(offender, witness, key, other_clan, group, naming=True, level=None):
     if key in healer.HEALER_ACTS:
         healer.mark_known(offender)
 
-    came_out(offender, key, other_clan, level, by=witness)
+    scolded = came_out(offender, key, other_clan, level, by=witness, can_scold=group != "naming")
     from scripts.honor import moments
 
     leader = game.clan.leader
@@ -317,20 +329,27 @@ def report(offender, witness, key, other_clan, group, naming=True, level=None):
 
             friends.reported(offender, witness)
     _post(group, offender, witness, key, other_clan)
+    if scolded:
+        _post("scolded", offender, witness, None, other_clan)
     if naming:
         name_others(offender)
 
 
-def came_out(cat, key, other_clan, level=None, by=None):
+def came_out(cat, key, other_clan, level=None, by=None, can_scold=False):
     """step 4: judged at the next full moon. Step 8: a leader loses Clan trust instead.
-    by is the cat who told, if anyone"""
+    by is the cat who told, if anyone. True if they scolded the cat on the spot (no leader or deputy)"""
     from scripts.honor import heart, judgment, leader, moments
 
     if key == heart.ACT:
         # Other Clans step 2: both Clans hear, and the pair decides what's next
         heart.came_out(cat)
+    scolded = False
     if leader.is_leader(cat):
         leader.misdeed_out(cat, key, level)
+    elif can_scold and by is not None and by is not cat and judgment._judge_for(cat) is None:
+        # no leader and no deputy to judge it: the cat who told scolds them, and that's the end of it
+        judgment.apply(cat, by, judgment.WARNING)
+        scolded = True
     else:
         judgment.queue(cat, key, other_clan, level)
         # your cat may get a say, as their mentor, parent or the deputy
@@ -341,6 +360,7 @@ def came_out(cat, key, other_clan, level=None, by=None):
     from scripts import feelings
 
     feelings.came_out(cat)
+    return scolded
 
 
 def name_others(caught):
