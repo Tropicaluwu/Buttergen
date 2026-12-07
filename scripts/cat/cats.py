@@ -710,6 +710,8 @@ class Cat:
         :param grief_allowed: defaults to True, set to False if death should not trigger grief
         """
         clan = self.status.fetch_clan_object() if self.status.is_leader else None
+        # BUTTERGEN: murder effects, killing a sick or hurt cat costs more honor
+        self.hurt_when_died = any(c != "pregnant" for c in self.temporary_conditions)
         if (
             self.status.is_leader
             and "pregnant" in self.temporary_conditions

@@ -2,7 +2,7 @@
 
 A Warrior Cats game where you play as your own cat, every cat has real, inheritable genes so kits look like their parents, and cats come in a huge variety of looks. This is just the beginning, and plenty more features are on the way: see [Planned features](#planned-features) below.
 
-Updated December 2, 2026.
+Updated December 6, 2026.
 
 **This is the dev branch:** the newest features, before they're ready for a stable version. To download it, check that the branch button above the files says **dev**, then use the green **Code** button. For the stable version, go to the [main page](https://github.com/Tropicaluwu/Buttergen).
 
@@ -229,7 +229,10 @@ If it's still blocked and the error mentions `Python312\Lib\site-packages`, Wind
 - Multi clan mode (optional, picked when you make a new clan), where the other Clans have their own real cats
 - The honor system (dev build): honor, reputation and Clan trust, temptations to break the warrior code, witnesses and secrets, judgments at the full moon, exile and coming home, leader challenges, switching Clans, and choices as a mentor, parent, deputy or leader
 - Your own warrior code (dev build): pick the rules your Clan follows, when making a new Clan or any time in the Clan settings
-- Other Clans (dev build, multi clan mode): meet other Clans' cats at Gatherings, on border patrols and on exploring patrols, talk with them, and fall into forbidden romance across borders
+- Other Clans (dev build, multi clan mode): meet other Clans' cats at Gatherings, on border patrols and on exploring patrols, talk with them, and fall into forbidden romance across borders. Add, remove and rename the other Clans any time
+- Play as your cat (dev build, optional): your cat can only do what their rank allows
+- Murder with consequences (dev build): honor loss, a Clan that makes up its mind about the killer, judgments, angry neighbors and kin who never forgive
+- Skipping by weeks, moods, kit mischief, long disasters and war plans (dev build)
 - Built on the newest development versions of Genemod, Lifegen and Clangen
 
 See [changelog.txt](changelog.txt) for what's new.
@@ -238,7 +241,7 @@ See [changelog.txt](changelog.txt) for what's new.
 
 Buttergen is just getting started. These are on the way, roughly in this order (plans can change):
 
-- **Play as your cat mode:** an optional mode where what you can do depends on your cat's rank, so only a leader picks mentors or exiles cats, and patrols go out without you unless you lead them
+- **Play as your cat mode, part 2:** patrols go out without you unless you lead them, and the patrols the game sends follow your cat's rank
 - **Affairs:** a reworked affairs system
 - **Code and Borders:** more patrols where your choice counts for honor, and murder of other Clans' cats, with angry neighbors and even war
 - **Skills and mentors:** seven skills that level up with experience and change how patrols and your choices go, with mentors who teach them

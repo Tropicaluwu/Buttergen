@@ -1,0 +1,56 @@
+{
+    "views": {
+        "outraged": [
+            "The Clan is horrified. Even m_c's friends won't meet {PRONOUN/m_c/poss} eyes.",
+            "Shocked yowls fill the camp. Nobody can believe m_c would do such a thing."
+        ],
+        "uneasy": [
+            "The camp is quiet and tense. Cats keep their distance from m_c.",
+            "Few cats say anything, but many sleep with one eye open now."
+        ],
+        "divided": [
+            "The Clan is divided over m_c's crime.",
+            "Some of the Clan want m_c gone. Others say {PRONOUN/m_c/subject} had {PRONOUN/m_c/poss} reasons."
+        ],
+        "lenient": [
+            "Few in the Clan mourn [victim]. Most say m_c only did what had to be done.",
+            "The Clan murmurs about m_c, but nobody asks for {PRONOUN/m_c/object} to be punished."
+        ],
+        "lenient_murderer": [
+            "Few in the Clan mourn [victim], who was a killer too."
+        ],
+        "lenient_war": [
+            "Most of the Clan shrug it off. c_n is at war with o_c_n, after all."
+        ],
+        "names": [
+            "Only [names] say [victim] had it coming.",
+            "[names] quietly take m_c's side."
+        ]
+    },
+    "views_you": {
+        "outraged": ["The Clan is horrified. Even your friends won't meet your eyes."],
+        "uneasy": ["The camp goes quiet when you pass. Cats keep their distance."],
+        "divided": ["The Clan is divided. Some want you gone, others say you had your reasons."],
+        "lenient": ["Few in the Clan mourn [victim]. Most say you only did what had to be done."]
+    },
+    "judgment": {
+        "clan_harsh": ["The Clan yowls for justice for [victim]."],
+        "exile": ["r_c doesn't need to think about it. There is no place in c_n for a cat who would kill [victim]."]
+    },
+    "other_clan": {
+        "normal": [
+            "Word reaches o_c_n that m_c killed [victim]. o_c_n's warriors want blood.",
+            "o_c_n has heard what m_c did to [victim]. Their patrols watch the border with hard eyes."
+        ],
+        "kit_elder": ["o_c_n will never forgive c_n for [victim]. Their leader says so at the border."],
+        "war": ["o_c_n mourns [victim]. It's one more grudge in a war full of them."]
+    },
+    "grudge_log": "Will never forgive m_c for killing [victim].",
+    "keepers": {
+        "others": [
+            "The Clan learns that r_c knew about m_c's crime and said nothing.",
+            "r_c kept m_c's secret. Not everyone will forget that."
+        ],
+        "you": ["The Clan learns that you knew what m_c did and said nothing."]
+    }
+}

@@ -170,7 +170,7 @@ def _post(text, cat, judge, important=True, other_clan=None):
     return text
 
 
-def _sentence_text(step, cat, key, deputy_push, clan_push):
+def _sentence_text(step, cat, key, deputy_push, clan_push, clan_line=None):
     t = texts()
     you = cat is _you()
     who = "you" if you else "others"
@@ -189,6 +189,9 @@ def _sentence_text(step, cat, key, deputy_push, clan_push):
     text = choice(lines)
     them, yours = _phrases(key)
     from scripts.honor import moments
+    from scripts.honor.murder import fill_victim
+
+    them, yours = fill_victim(them, cat), fill_victim(yours, cat)
 
     them += moments.reason_suffix(cat, key)
     text = text.replace("[act you]", yours).replace("[act]", them)
@@ -197,7 +200,7 @@ def _sentence_text(step, cat, key, deputy_push, clan_push):
         line = choice(t["deputy_for" if deputy_push < 0 else "deputy_against"])
         text += " " + line.replace("[deputy]", str(deputy.name) if deputy is not _you() else "You")
     if clan_push:
-        text += " " + choice(t["clan_mercy" if clan_push < 0 else "clan_harsh"])
+        text += " " + (clan_line or choice(t["clan_mercy" if clan_push < 0 else "clan_harsh"]))
     return text
 
 
@@ -214,6 +217,10 @@ def judge(entry) -> bool:
         return False
     key = entry["act"]
     points, deputy_push, clan_push = points_for(cat, judge_cat, key, entry.get("extra", 0), entry.get("level"))
+    if "murder_push" in entry:
+        # murder effects: what the Clan thinks of the murder stands in for the usual Clan push
+        points += entry["murder_push"] - clan_push
+        clan_push = entry["murder_push"]
     if "deputy_choice" in entry:
         # your cat as deputy asked for a harsher or softer sentence
         points += entry["deputy_choice"] - deputy_push
@@ -224,6 +231,9 @@ def judge(entry) -> bool:
     step = LADDER[min(len(LADDER) - 1, LADDER.index(step) + harsher)]
     # your cat covered for them as their mentor or parent
     step = LADDER[max(0, LADDER.index(step) - entry.get("softer", 0))]
+    if entry.get("exile"):
+        # murder effects: a kit's or an elder's killer is always exiled
+        step = EXILE
     if judge_cat is _you():
         # your leader picks the sentence, with this one as the usual pick
         from scripts.honor import moments
@@ -250,7 +260,12 @@ def finish(entry, cat, judge_cat, step, deputy_push, clan_push, spite_line=""):
     if ACTS[key]["other_clan"] and other_clan is None:
         # the other Clan is gone, so name any of them
         other_clan = choice(game.clan.all_other_clans) if game.clan.all_other_clans else None
-    text = _sentence_text(step, cat, key, deputy_push, clan_push)
+    from scripts.honor.murder import judgment_lines
+
+    before, clan_line = judgment_lines(entry, clan_push)
+    text = _sentence_text(step, cat, key, deputy_push, clan_push, clan_line)
+    if before and step == EXILE:
+        text = before + " " + text
     if spite_line:
         text = spite_line + " " + text
     apply(cat, judge_cat, step, clan_push, entry.get("level") or ACTS[key]["level"])

@@ -53,7 +53,9 @@ def _render(text, main_cat, random_cat=None, other_clan=None):
 def _phrase(cat, key) -> str:
     from scripts.honor.witness import _phrase as phrase
 
-    return phrase(key, False) + reason_suffix(cat, key)
+    from scripts.honor.murder import fill_victim
+
+    return fill_victim(phrase(key, False), cat) + reason_suffix(cat, key)
 
 
 def _post(text, cats):

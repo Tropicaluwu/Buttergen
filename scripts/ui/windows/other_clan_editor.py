@@ -1,11 +1,14 @@
-"""BUTTERGEN: edit the other Clans' name, symbol, temperament and relations (a player suggestion),
-from Clan Allegiances. Changes only apply on Done."""
+"""BUTTERGEN: edit the other Clans' name, symbol, temperament and relations, and add or remove Clans
+(player suggestions), from Clan Allegiances. Changes only apply on Done."""
+
+from random import choice
 
 import pygame
 import pygame_gui
 
 from scripts.cat.sprites.load_sprites import sprites
 from scripts.game_structure import game
+from scripts.other_clan_changes import MAX_CLANS, MIN_CLANS, add_other_clan, remove_other_clan
 from scripts.ui.elements.image_button import UIImageButton
 from scripts.ui.scale import ui_scale
 from scripts.ui.windows.cat_editor import EditorWindowBase
@@ -52,13 +55,18 @@ class OtherClanEditorWindow(EditorWindowBase):
     def __init__(self, on_close=None):
         super().__init__(pygame.Rect((50, 20), (700, 660)))
         self.on_close = on_close
-        self.clans = list(game.clan.all_other_clans)
+        # group ID (or "new1", "new2"... for added ones) -> the Clan, None for added ones
+        self.objects = {c.group_ID: c for c in game.clan.all_other_clans}
+        self.keys = list(self.objects)
+        self.removed = []
+        self.added = 0
+        self.confirm = False
         self.index = 0
-        # group ID -> the picks so far, applied on Done
+        # key -> the picks so far, applied on Done
         self.drafts = {
             c.group_ID: {"prefix": c.prefix, "symbol": c.chosen_symbol, "temper": list(c.temperament),
                          "rep": int(c.reputation)}
-            for c in self.clans
+            for c in self.objects.values()
         }
         self.symbol_page = None
         self.name_entry = None
@@ -67,20 +75,24 @@ class OtherClanEditorWindow(EditorWindowBase):
         self.redraw_content()
 
     @property
+    def key(self):
+        return self.keys[self.index]
+
+    @property
     def clan(self):
-        return self.clans[self.index]
+        return self.objects.get(self.key)
 
     @property
     def draft(self):
-        return self.drafts[self.clan.group_ID]
+        return self.drafts[self.key]
 
     def _name_problem(self) -> str:
-        for gid, d in self.drafts.items():
-            prefix = d["prefix"].strip()
+        for gid in self.keys:
+            prefix = self.drafts[gid]["prefix"].strip()
             if not prefix:
                 return "Every Clan needs a name."
             others = [str(game.clan.prefix).lower()] + [
-                o["prefix"].strip().lower() for g, o in self.drafts.items() if g != gid]
+                self.drafts[g]["prefix"].strip().lower() for g in self.keys if g != gid]
             if prefix.lower() in others:
                 return f"{prefix}Clan is taken."
         return ""
@@ -93,9 +105,10 @@ class OtherClanEditorWindow(EditorWindowBase):
         self.name_entry = self.slider = self.rep_text = None
         clan, draft = self.clan, self.draft
         self._text("Edit other Clans", (0, 10, 700, 34), "#text_box_34_horizcenter")
-        self._button("<", (20, 50, 40, 32), self._prev_clan, disabled=len(self.clans) < 2)
-        self._text(f"{draft['prefix'].strip() or '...'}Clan", (70, 50, 560, 32), "#text_box_30_horizcenter")
-        self._button(">", (640, 50, 40, 32), self._next_clan, disabled=len(self.clans) < 2)
+        self._button("<", (20, 50, 40, 32), self._prev_clan, disabled=len(self.keys) < 2 or self.confirm)
+        new = " (new)" if clan is None else ""
+        self._text(f"{draft['prefix'].strip() or '...'}Clan{new}", (70, 50, 560, 32), "#text_box_30_horizcenter")
+        self._button(">", (640, 50, 40, 32), self._next_clan, disabled=len(self.keys) < 2 or self.confirm)
 
         # name
         self._text("Name", (20, 100, 110, 32))
@@ -136,7 +149,11 @@ class OtherClanEditorWindow(EditorWindowBase):
 
         # temperament: one word from each of the game's two lists
         self._text("Temperament", (20, 462, 140, 32))
-        for slot, x in ((0, 170), (1, 430)):
+        if game.clan.clancount == "multiclan":
+            # the game works it out from the Clan's cats every time, so it can't be picked here
+            words = ", ".join(clan.temperament) + " (from its cats)" if clan else "set by its cats once it forms"
+            self._text(words, (170, 462, 510, 32))
+        for slot, x in ((0, 170), (1, 430)) if game.clan.clancount != "multiclan" else ():
             self._button("<", (x, 462, 36, 32), lambda s=slot: self._turn_temper(s, -1))
             self._text(draft["temper"][slot], (x + 40, 462, 160, 32), "#text_box_30_horizcenter")
             self._button(">", (x + 204, 462, 36, 32), lambda s=slot: self._turn_temper(s, 1))
@@ -148,9 +165,19 @@ class OtherClanEditorWindow(EditorWindowBase):
         self.elements.append(self.slider)
         self.rep_text = self._text(self._rep_label(), (520, 512, 170, 32))
 
+        if self.confirm:
+            self._text(f"Remove {draft['prefix'].strip()}Clan? Its living cats become loners, and it can't "
+                       "be undone after Done.", (20, 560, 660, 30), "#text_box_26_horizleft_pad_10_14")
+            self._button("Yes, remove", (360, 610, 150, 34), self._remove_clan)
+            self._button("Keep it", (530, 610, 150, 34), self._cancel_remove)
+            return
         problem = self._name_problem()
         self._text(problem or "Changes apply on Done. Old events keep a renamed Clan's old name.",
                    (20, 560, 660, 30), "#text_box_26_horizleft_pad_10_14")
+        self._button("Add a Clan", (20, 610, 150, 34), self._add_clan, disabled=len(self.keys) >= MAX_CLANS,
+                     tooltip=f"At most {MAX_CLANS} other Clans.")
+        self._button("Remove this Clan", (180, 610, 170, 34), self._ask_remove,
+                     disabled=len(self.keys) <= MIN_CLANS, tooltip=f"At least {MIN_CLANS} other Clan.")
         self._button("Cancel", (360, 610, 150, 34), self.kill)
         self._button("Done", (530, 610, 150, 34), self._done, disabled=bool(problem))
 
@@ -159,11 +186,49 @@ class OtherClanEditorWindow(EditorWindowBase):
         return f"{value} ({relations_word(value)})"
 
     def _prev_clan(self):
-        self.index = (self.index - 1) % len(self.clans)
+        self.index = (self.index - 1) % len(self.keys)
         self.symbol_page = None
 
     def _next_clan(self):
-        self.index = (self.index + 1) % len(self.clans)
+        self.index = (self.index + 1) % len(self.keys)
+        self.symbol_page = None
+
+    def _add_clan(self):
+        """a draft with a random name, symbol and temperament, like the game picks at the start"""
+        from scripts.clan import OtherClan
+        from scripts.clan_package.clan_names import get_possible_clan_names
+
+        if len(self.keys) >= MAX_CLANS:
+            return
+        taken = {str(game.clan.prefix).lower()} | {self.drafts[k]["prefix"].strip().lower() for k in self.keys}
+        names = [n for n in get_possible_clan_names() if n.lower() not in taken] or ["New"]
+        symbols = [s for s in self._symbols() if s not in {self.drafts[k]["symbol"] for k in self.keys}]
+        used = {w for k in self.keys for w in self.drafts[k]["temper"]}
+        first = [w for w in OtherClan.first_temper_list if w not in used] or OtherClan.first_temper_list
+        second = [w for w in OtherClan.second_temper_list if w not in used] or OtherClan.second_temper_list
+        self.added += 1
+        key = f"new{self.added}"
+        self.drafts[key] = {"prefix": choice(names), "symbol": choice(symbols or self._symbols()),
+                            "temper": [choice(first), choice(second)], "rep": 50}
+        self.keys.append(key)
+        self.index = len(self.keys) - 1
+        self.symbol_page = None
+
+    def _ask_remove(self):
+        if len(self.keys) > MIN_CLANS:
+            self.confirm = True
+
+    def _cancel_remove(self):
+        self.confirm = False
+
+    def _remove_clan(self):
+        self.confirm = False
+        if len(self.keys) <= MIN_CLANS:
+            return
+        key = self.keys.pop(self.index)
+        if self.objects.get(key):
+            self.removed.append(self.objects[key])
+        self.index = min(self.index, len(self.keys) - 1)
         self.symbol_page = None
 
     def _pick_symbol(self, symbol):
@@ -186,8 +251,14 @@ class OtherClanEditorWindow(EditorWindowBase):
     def _done(self):
         if self._name_problem():
             return
-        for clan in self.clans:
-            draft = self.drafts[clan.group_ID]
+        for clan in self.removed:
+            remove_other_clan(clan)
+        for key in self.keys:
+            clan = self.objects.get(key)
+            draft = self.drafts[key]
+            if clan is None:
+                add_other_clan(draft["prefix"].strip(), draft["symbol"], tuple(draft["temper"]), int(draft["rep"]))
+                continue
             if draft["prefix"].strip() != clan.prefix:
                 rename_clan(clan, draft["prefix"].strip())
             clan.chosen_symbol = draft["symbol"]

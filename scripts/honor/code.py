@@ -41,11 +41,12 @@ RULE_OF = {
     "hide_news": "code honesty", "twist_words": "code honesty", "spread_rumors": "code honesty",
     "unfair_patrols": "code honesty", "favorite_off": "code honesty", "spite": "code honesty",
     "neglect_kit": "code honesty", "kits_wander": "code honesty", "break_shunning": "code honesty",
+    "murder": "code no needless killing", "murder_war": "code no needless killing",
 }
 
 
 # nothing can break these yet: grayed out on the Clan creation page
-LATER = ("code no needless killing",)
+LATER = ()
 
 
 def starting_rules() -> dict:

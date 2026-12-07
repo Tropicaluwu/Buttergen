@@ -368,15 +368,21 @@ class ShortEvent:
                     )
 
             should_shun = clan_reveal and not no_shun
-            self.main_cat.history.reveal_murder(
+            # BUTTERGEN: murder effects. The Clan may let it go, or the leader judges it instead
+            outcome = self.main_cat.history.reveal_murder(
                 victim=self.victim_cat,
                 murderer_id=self.main_cat.ID,
                 clan_reveal=clan_reveal,
                 aware_individuals=[self.random_cat.ID] if self.random_cat else [],
                 shunned_cat=self.main_cat if should_shun else None,
+                judge=not no_shun,
             )
+            if outcome.get("text"):
+                self.additional_event_text = (
+                    f"{self.additional_event_text} {outcome['text']}".strip()
+                )
 
-            if should_shun:
+            if outcome.get("shunned"):
                 demotion_text = self.main_cat.shunned_demotion()
                 if demotion_text:
                     self.additional_event_text = (

@@ -1615,12 +1615,18 @@ class Clan:
             count = 0
             for other_clan in game.clan.all_other_clans:
                 count += 1
+                # BUTTERGEN: only Clans whose ID isn't an other Clan's (old saves with 5 to 7) move.
+                # This compared the ID's group type to the Clan object, so it was always true and every
+                # Clan was renumbered 8, 9, 10... on each load: with a Clan removed, the next one took
+                # its number and the removed Clan's cats' histories
                 if (
                     other_clan.group_ID in game.used_group_IDs
-                    and game.used_group_IDs[other_clan.group_ID] != other_clan
+                    and game.used_group_IDs[other_clan.group_ID] != CatGroup.OTHER_CLAN
                 ):
                     # generate the new ID. adds to the last number in the existing list (7)
                     new_group_id = 7 + count
+                    while str(new_group_id) in game.used_group_IDs and str(new_group_id) != other_clan.group_ID:
+                        new_group_id += 1
                     if other_clan.group_ID != str(new_group_id):
                         group_id_remap[other_clan.group_ID] = str(new_group_id)
                     other_clan.group_ID = str(new_group_id)

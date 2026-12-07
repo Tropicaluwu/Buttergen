@@ -722,7 +722,11 @@ def _get_id_for_group(
         group_list.append(match_group)
 
     # now find IDs for the groups
+    # BUTTERGEN: a removed Clan's ID stays known (cats' histories), but it isn't a Clan anymore
+    live_clans = {c.group_ID for c in game.clan.all_other_clans}
     for ID, group in game.used_group_IDs.items():
+        if group == CatGroup.OTHER_CLAN and ID not in live_clans:
+            continue
         if group in group_list:
             # only allow this event's chosen other clan
             if group == CatGroup.OTHER_CLAN and (other_clan and ID != other_clan.group_ID or ID == clan.group_ID):
@@ -736,7 +740,8 @@ def _get_id_for_group(
 
     if not possible_groups and CatGroup.OTHER_CLAN in group_list:
         possible_groups = [ID for ID, group in game.used_group_IDs.items()
-                           if group in (CatGroup.OTHER_CLAN, CatGroup.PLAYER_CLAN) and ID != clan.group_ID]
+                           if group in (CatGroup.OTHER_CLAN, CatGroup.PLAYER_CLAN) and ID != clan.group_ID
+                           and (group != CatGroup.OTHER_CLAN or ID in live_clans)]
     group = choice(possible_groups)
     return group
 

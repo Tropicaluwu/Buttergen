@@ -115,6 +115,11 @@ ACTS = {
     "mark_their_land": brk("minor", frozenset(), (), other_clan=True),
     "herb_border": brk("minor", frozenset(), (), other_clan=True),
     "break_shunning": brk("minor", frozenset(), ()),
+    # murder effects (scripts/honor/murder.py): from the game's murders, never from temptation.
+    # A kit's murder has no rule, so it always counts
+    "murder": brk("grave", frozenset(), ()),
+    "murder_kit": brk("grave", frozenset(), ()),
+    "murder_war": brk("serious", frozenset(), (), other_clan=True),
 }
 
 # honor lost for breaking the code, by level

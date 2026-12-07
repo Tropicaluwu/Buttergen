@@ -1,0 +1,6 @@
+{
+    "en": {
+        "formed": "Word reaches the Clan that a new Clan has formed nearby: %{clan}.",
+        "gone": "Word reaches the Clan that %{clan} is no more. Its cats have scattered."
+    }
+}

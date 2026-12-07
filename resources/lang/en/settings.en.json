@@ -197,7 +197,7 @@
         "healers cross borders_tooltip": "Healers and their apprentices can cross borders to gather herbs or help other Clans without breaking the code. Turn this off and they're judged like anyone else.",
         "healer mates break the code_tooltip": "Healers can still take mates and have kits, but it's against the warrior code. If the Clan finds out, they can be shunned, made a warrior or exiled. If it's unticked, the Clan doesn't follow this rule: breaking it isn't a misdeed.",
         "code no needless killing": "No needless killing, not even in battle",
-        "code no needless killing_tooltip": "(Comes with a later update.) If it's unticked, the Clan doesn't follow this rule: breaking it isn't a misdeed.",
+        "code no needless killing_tooltip": "Murder breaks this rule. If it's unticked, the Clan doesn't follow this rule: breaking it isn't a misdeed. Killing a kit always is.",
         "code border markers": "Renew the border markers and respect other Clans' markers",
         "code border markers_tooltip": "Letting markers go stale, letting trespassers go or marking another Clan's land breaks the code. If it's unticked, the Clan doesn't follow this rule: breaking it isn't a misdeed.",
         "code gathering truce": "Keep the Gathering truce",

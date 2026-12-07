@@ -788,6 +788,15 @@ def _one_moon_impl():
         import traceback
 
         traceback.print_exc()
+    # BUTTERGEN: murder effects, the victim's kin never forgive
+    try:
+        from scripts.honor import murder
+
+        murder.on_skip()
+    except Exception:  # pylint: disable=broad-except
+        import traceback
+
+        traceback.print_exc()
     # BUTTERGEN: Gatherings and the cats the player's cat has met (Other Clans step 1)
     try:
         from scripts import outsiders

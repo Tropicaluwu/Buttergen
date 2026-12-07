@@ -70,6 +70,8 @@ def honor_log_lines(cat) -> list:
         if not template or ("%{act}" in template and not phrase):
             template = t["why"]["broke_any" if e["amount"] < 0 else "kept_any"]
         about = Cat.fetch_cat(e["about"]) if e.get("about") else None
+        if phrase and about:
+            phrase = phrase.replace("[victim]", str(about.name))
         line = event_text_adjust(Cat, template.replace("%{act}", phrase or ""), main_cat=about or cat,
                                  clan=cat.status.fetch_clan_object(game.clan), other_clan=e.get("clan"))
         out.append(t["line"].replace("%{moon}", str(e["moon"])).replace("%{line}", line)

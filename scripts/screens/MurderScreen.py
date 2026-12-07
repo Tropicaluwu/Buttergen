@@ -2128,6 +2128,8 @@ class MurderScreen(Screens):
             # shunning is applied in choose_discover_punishment so it matches
             # who the Clan actually blames (you, the accomplice, or both)
             shunned_cat=None,
+            # BUTTERGEN: so are the murder effects
+            effects=False,
         )
 
         if discovered:
@@ -2337,6 +2339,33 @@ class MurderScreen(Screens):
             "complication": comp,
         }
 
+    @staticmethod
+    def _murder_effects(you, cat_to_murder, accomplice, punishment_chance) -> bool:
+        """runs the murder effects (scripts/honor/murder.py) on the blamed cats. True if the Clan
+        lets it go"""
+        from scripts.honor import murder
+
+        blamed = []
+        if punishment_chance in (1, 3):
+            blamed.append(you)
+        if punishment_chance in (2, 3) and accomplice:
+            blamed.append(accomplice)
+        lenient = bool(blamed)
+        for cat in blamed:
+            try:
+                outcome = murder.on_reveal(cat, cat_to_murder, judge=False)
+            except Exception:  # pylint: disable=broad-except
+                import traceback
+
+                traceback.print_exc()
+                return False
+            if outcome.get("text"):
+                game.cur_events_list.insert(
+                    2, EventInformation(outcome["text"], ["alert", "birth_death"], [cat.ID, cat_to_murder.ID])
+                )
+            lenient = lenient and outcome.get("lenient", False)
+        return lenient
+
     def choose_discover_punishment(self, you, cat_to_murder, accomplice, accompliced):
         """determines punishment text, shunned and guilt outcomes"""
         # 1 = you punished, 2 = accomplice punished, 3 = both punished
@@ -2356,6 +2385,11 @@ class MurderScreen(Screens):
 
         if not accomplice or not accompliced:
             punishment_chance = 1
+
+        # BUTTERGEN: murder effects for whoever the Clan blames. If the Clan lets it go, no punishment
+        lenient = self._murder_effects(you, cat_to_murder, accomplice, punishment_chance)
+        if lenient:
+            return
 
         # shun whoever the Clan blames, matching the punishment outcome
         # (1 = you, 2 = accomplice, 3 = both)

@@ -722,6 +722,15 @@ class History:
         if self.cat:
             self.cat.starclan_affinity -= 100
             self.cat.dark_forest_affinity += 100
+            # BUTTERGEN: murder effects, the killer's honor
+            try:
+                from scripts.honor import murder
+
+                murder.on_murder(self.cat, victim)
+            except Exception:  # pylint: disable=broad-except
+                import traceback
+
+                traceback.print_exc()
 
     def reveal_murder(
         self,
@@ -731,22 +740,46 @@ class History:
         aware_individuals: list = None,
         # LG
         shunned_cat=None,
+        judge: bool = True,
+        effects: bool = True,
     ):
         """
         This adds reveal information to both the murderer and victim's history. This should be called from the murderer's history.
         :param victim: cat object for the victim
         :param clan_reveal: set to True if the whole Clan now knows about the murder
         :param aware_individuals: if only individual cats are learning about the murder, give a list of their cat objects
+        BUTTERGEN: when the whole Clan finds out, the murder effects run (scripts/honor/murder.py) and
+        their outcome is returned: shunned_cat is only shunned if the Clan doesn't let it go and
+        there's no judgment instead. judge=False leaves the punishment to the caller, effects=False
+        skips the murder effects (the caller runs them, the murder screen)
         """
         if aware_individuals is None:
             aware_individuals = []
+
+        outcome = {"lenient": False, "judged": False, "text": "", "shunned": False}
+        if clan_reveal and self.cat and effects:
+            knowers = []
+            for murder in self.murder["is_murderer"]:
+                if murder["victim"] == victim.ID and not murder["revealed"]["to_clan"]:
+                    knowers += [i for i in murder["revealed"]["aware_individuals"] if i not in knowers]
+            if any(m["victim"] == victim.ID and not m["revealed"]["to_clan"]
+                   for m in self.murder["is_murderer"]):
+                try:
+                    from scripts.honor import murder as murder_effects
+
+                    outcome.update(murder_effects.on_reveal(self.cat, victim, knowers, judge))
+                except Exception:  # pylint: disable=broad-except
+                    import traceback
+
+                    traceback.print_exc()
 
         for murder in self.murder["is_murderer"]:
             if murder["victim"] == victim.ID:
                 if clan_reveal:
                     murder["revealed"]["to_clan"] = True
-                    if shunned_cat:
+                    if shunned_cat and not outcome["lenient"] and not outcome["judged"]:
                         shunned_cat.status.shun_from_group()
+                        outcome["shunned"] = True
                 else:
                     murder["revealed"]["aware_individuals"].extend(aware_individuals)
 
@@ -756,6 +789,7 @@ class History:
                     murder["revealed"]["to_clan"] = True
                 else:
                     murder["revealed"]["aware_individuals"].extend(aware_individuals)
+        return outcome
 
     @staticmethod
     def get_murder_status_text(murder: dict, Cat) -> str:
