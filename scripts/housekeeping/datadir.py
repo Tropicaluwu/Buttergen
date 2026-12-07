@@ -34,9 +34,13 @@ def get_data_dir():
 
     from platformdirs import user_data_dir
 
-    if get_version_info().is_dev():
+    from scripts.housekeeping.bg_update import update_channel
+
+    # BUTTERGEN: the stable app keeps its Clans apart from the dev app's, so a Clan saved by a dev
+    # build is never opened by an older stable one (Open saves folder.bat picks the same way)
+    if update_channel() == "dev":
         return user_data_dir("Buttergen", "Buttergen")
-    return user_data_dir("Buttergen", "Buttergen")
+    return user_data_dir("Buttergen Stable", "Buttergen")
 
 
 def get_log_dir():
