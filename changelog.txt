@@ -1,3 +1,12 @@
+<strong>Buttergen v0.4-dev.27</strong>
+
+A development build, so keep a copy of your saves folder before playing.
+
+Fixes:
+- The game crashed on launch when it showed the changelog (dev.26, a player report)
+- Cat editor: blue eyes wouldn't stick on a cat whose white was picked patch by patch (a player report)
+- A birth could crash the moon skip when the kits' other parent was a surrogate and the mother had no mates (a Lifegen bug)
+
 <strong>Buttergen v0.4-dev.26</strong>
 
 A development build, so keep a copy of your saves folder before playing.
