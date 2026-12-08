@@ -1,4 +1,4 @@
-"""BUTTERGEN: adding and removing other Clans mid-game (apri_2's suggestion), from the Edit other Clans
+"""BUTTERGEN: adding and removing other Clans mid-game (east_xi's suggestion), from the Edit other Clans
 window. A removed Clan's living cats become loners; its dead cats stay where they are, and its ID stays
 known (cats' histories point at it), it just isn't one of the other Clans anymore."""
 
