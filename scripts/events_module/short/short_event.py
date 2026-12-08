@@ -389,6 +389,28 @@ class ShortEvent:
                         f"{self.additional_event_text} {demotion_text}".strip()
                     )
 
+            # BUTTERGEN: a cat who killed for them (the hitman events) is found out along with them
+            for accomplice in self._murder_accomplices():
+                in_clan = accomplice.status.alive_in_player_clan
+                self.additional_event_text = (
+                    f"{self.additional_event_text} {accomplice.name} did the killing.".strip()
+                )
+                acc_outcome = accomplice.history.reveal_murder(
+                    victim=self.victim_cat,
+                    murderer_id=accomplice.ID,
+                    clan_reveal=clan_reveal,
+                    aware_individuals=[self.random_cat.ID] if self.random_cat else [],
+                    shunned_cat=accomplice if should_shun and in_clan else None,
+                    judge=not no_shun and in_clan,
+                    effects=in_clan,
+                )
+                if acc_outcome.get("text"):
+                    self.additional_event_text = f"{self.additional_event_text} {acc_outcome['text']}".strip()
+                if acc_outcome.get("shunned"):
+                    demotion_text = accomplice.shunned_demotion()
+                    if demotion_text:
+                        self.additional_event_text = f"{self.additional_event_text} {demotion_text}".strip()
+
         # change outsider rep
         if self.outsider:
             change_clan_reputation(self.outsider["changed"], clan)
@@ -803,6 +825,18 @@ class ShortEvent:
 
         else:
             return
+
+    def _murder_accomplices(self) -> list:
+        """BUTTERGEN: other cats the Clan hasn't found out yet who murdered the same victim (a cat hired to kill)"""
+        if not self.victim_cat:
+            return []
+        out = []
+        for record in self.victim_cat.history.murder.get("is_victim", []):
+            cat = Cat.fetch_cat(record["murderer"])
+            if not cat or cat is self.main_cat or cat.dead or record["revealed"]["to_clan"] or cat in out:
+                continue
+            out.append(cat)
+        return out
 
     def handle_death_history(self, clan):
         """
