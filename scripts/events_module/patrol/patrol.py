@@ -100,6 +100,36 @@ def get_patrol_temperament(patrol_cats: list, patrol_leader=None) -> tuple[str, 
     )
 
 
+# BUTTERGEN: the player's patrols about the Clan's kits, and how many kits they need
+PATROLS_NEEDING_KITS = {
+    "lifegen_app13": 2,
+    "lg_elder_shunned_J1": 1,
+    "life_elder_R2": 1,
+    "lifegen_kit4": 2,
+    "lifegen_kit10": 2,
+    "lifegen_kit14": 1,
+    "lifegen_kit18": 2,
+    "life_med_og4": 1,
+    "life_med_Guy1": 1,
+    "life_Med_Guy2": 1,
+    "life_medapp_og3": 1,
+    "life_queen_og1": 1,
+    "life_queen_og2": 1,
+    "life_queen_og3": 1,
+    "life_queen_R1": 2,
+    "life_queen_R2": 1,
+    "life_queen_R4": 1,
+    "life_queen_R5": 1,
+    "life_queen_R6": 1,
+    "lg_queen_shunned_J1": 1,
+    "life_qapp_og2": 1,
+    "life_qapp_og3": 2,
+    "life_qapp_R2": 1,
+    "lg_queenapp_shunned_J1": 1,
+    "life_warrior_og9": 1,
+}
+
+
 class Patrol:
     used_patrols = {"romance": [], "normal": []}
 
@@ -670,6 +700,14 @@ class Patrol:
         category = switch_get_value(Switch.patrol_category)
         is_shunned = your_cat.status.is_shunned()
 
+        # BUTTERGEN: patrols about the Clan's kits need kits in the Clan, not counting your cat (a player
+        # report). The ones that pick a kit as r_c already check that
+        need = PATROLS_NEEDING_KITS.get(patrol.event_id)
+        if need and len([c for c in Cat.all_cats_list
+                         if c is not your_cat and c.status.alive_in_player_clan
+                         and c.status.rank in (CatRank.KITTEN, CatRank.NEWBORN)]) < need:
+            return False
+
         # BUTTERGEN: friend patrols need a friend in multi clan mode
         from scripts import friend_patrols
 
@@ -806,6 +844,15 @@ class Patrol:
                 o
                 for o in fail_outcomes
                 if not any("med_name" in text for text in o.strings)
+            ] or fail_outcomes
+        # BUTTERGEN: the same for dep_name, so a leader's patrol doesn't name the leader as their own deputy
+        deputy = game.clan.deputy if game.clan else None
+        if not deputy or deputy.dead or not deputy.status.alive_in_player_clan:
+            success_outcomes = [
+                o for o in success_outcomes if not any("dep_name" in text for text in o.strings)
+            ] or success_outcomes
+            fail_outcomes = [
+                o for o in fail_outcomes if not any("dep_name" in text for text in o.strings)
             ] or fail_outcomes
 
         debug_outcome = None
@@ -951,6 +998,8 @@ class Patrol:
             f"Outcome Frequency: {chosen_outcome.frequency} | Outcome Weight: {chosen_outcome.weight}"
         )
 
+        # BUTTERGEN: to spot orphaned kits the patrol brings home (adoption)
+        before_ids = {c.ID for c in Cat.all_cats_list}
         processed_text, results, rel_results = handle_consequences.execute_outcome(
             chosen_outcome,
             self.outcome_cats[PatrolOutcome.SUCCESS if success else PatrolOutcome.FAILURE],
@@ -1001,6 +1050,10 @@ class Patrol:
             self.outcome_cats[PatrolOutcome.SUCCESS if success else PatrolOutcome.FAILURE], success,
         )
         friend_patrols.after_outcome(self, chosen_outcome, success)
+        # BUTTERGEN: orphaned kits the patrol found may be adopted (furbydoc's suggestion)
+        from scripts import adoption
+
+        final_results.extend(adoption.after_patrol(self, before_ids))
         final_results.extend(explore_patrol.after_outcome(self))
 
         # Run the chosen outcome

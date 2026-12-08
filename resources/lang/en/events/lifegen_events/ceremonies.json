@@ -610,5 +610,29 @@
     ],
     "rogue_senior": [
         "m_c feels {PRONOUN/m_c/self} begin to slow down in {PRONOUN/m_c/poss} old age."
+    ],
+    "warrior_ceremony no leader no deputy": [
+        "With no leader and no deputy left in c_n, it falls to l_n to speak the words. {PRONOUN/l_n/subject/CAP} {VERB/l_n/call/calls} you forward, and with the Clan listening, {PRONOUN/l_n/subject} {VERB/l_n/name/names} you y_c, a warrior of c_n."
+    ],
+    "warrior_ceremony no one": [
+        "There is nobody left to lead your ceremony, but you know your time has come. Under the open sky you speak your own name, y_c, and promise to hunt and fight for what's left of c_n."
+    ],
+    "medicine cat_ceremony no leader no deputy": [
+        "There is no leader to speak the words, so l_n does it for c_n. Under the stars, {PRONOUN/l_n/subject} {VERB/l_n/name/names} you y_c, and the Clan's sick and hurt are now yours to care for."
+    ],
+    "medicine cat_ceremony no one": [
+        "There is no leader to speak the words, so you sit alone under the stars. When dawn comes, you know your name is y_c, and that c_n's sick and hurt are yours to care for."
+    ],
+    "mediator_ceremony no leader no deputy": [
+        "Nobody who leads c_n is left to name you, so l_n steps in. \"y_c,\" {PRONOUN/l_n/subject} {VERB/l_n/say/says}, and you promise to keep the Clan at peace with its neighbors."
+    ],
+    "mediator_ceremony no one": [
+        "Nobody is left to name you, so you name yourself. \"y_c,\" you say to the quiet camp, and promise to keep c_n at peace with its neighbors."
+    ],
+    "queen_ceremony no leader no deputy": [
+        "With no leader to speak for c_n, l_n names you instead. \"y_c,\" {PRONOUN/l_n/subject} {VERB/l_n/purr/purrs}, and the Clan's kits will be safe with you."
+    ],
+    "queen_ceremony no one": [
+        "With no leader to speak for c_n, you settle into the nursery and tell yourself your new name, y_c. The Clan's kits will be safe with you."
     ]
 }

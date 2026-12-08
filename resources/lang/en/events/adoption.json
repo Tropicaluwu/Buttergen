@@ -1,0 +1,21 @@
+{
+    "patrol": {
+        "one": "r_c can't take {PRONOUN/r_c/poss} eyes off m_c. By sunset, {PRONOUN/r_c/subject} {VERB/r_c/have/has} made a nest for {PRONOUN/m_c/object} in the nursery, and m_c is {PRONOUN/r_c/poss} kit now.",
+        "many": "r_c can't take {PRONOUN/r_c/poss} eyes off the kits. By sunset, {PRONOUN/r_c/subject} {VERB/r_c/have/has} made a nest for them in the nursery. The kits are r_c's now."
+    },
+    "moon": {
+        "one": "r_c has been visiting m_c in the nursery every day. Today {PRONOUN/r_c/subject} asked if m_c could be {PRONOUN/r_c/poss} kit, and now {PRONOUN/m_c/subject} {VERB/m_c/are/is}.",
+        "many": "r_c has been visiting m_c in the nursery every day. Today {PRONOUN/r_c/subject} asked if m_c could be {PRONOUN/r_c/poss} kit, and now {PRONOUN/m_c/subject} {VERB/m_c/are/is}."
+    },
+    "you": {
+        "one": "You can't take your eyes off m_c. By sunset you've made a nest for {PRONOUN/m_c/object} in the nursery, and {PRONOUN/m_c/subject} {VERB/m_c/are/is} your kit now.",
+        "many": "You can't take your eyes off the kits. By sunset you've made a nest for them in the nursery, and they are your kits now."
+    },
+    "ask": {
+        "prompt_one": "The patrol brought m_c home, with no parents to care for {PRONOUN/m_c/object}. Do you want to take {PRONOUN/m_c/object} in?",
+        "prompt_many": "The patrol brought the kits home, with no parents to care for them. Do you want to take them in?",
+        "take_one": "Take {PRONOUN/m_c/object} in",
+        "take_many": "Take them in",
+        "leave": "Leave it to the Clan"
+    }
+}

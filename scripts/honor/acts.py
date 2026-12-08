@@ -15,7 +15,9 @@ KITS = {R.KITTEN}
 LEADER = {R.LEADER}
 
 HUNGER, LONGING, GRUDGE, RESTLESS, DARK, DUTY = "hunger", "longing", "grudge", "restless", "dark", "duty"
-CAUSES = (HUNGER, LONGING, GRUDGE, RESTLESS, DARK)
+# caring about one cat more than the rest (a favorite, or a queen's own kits)
+FONDNESS = "fondness"
+CAUSES = (HUNGER, LONGING, GRUDGE, RESTLESS, DARK, FONDNESS)
 
 
 def act(kind, roles, causes, level=None, other=None, other_clan=False, full_moon=False, hungry=False):
@@ -76,7 +78,7 @@ ACTS = {
     # healers
     "hide_sign": brk("serious", HEALERS, (DARK, GRUDGE), other="leader"),
     "bend_sign": brk("grave", HEALERS, (DARK,), other="leader"),
-    "favorite_herbs": brk("minor", HEALERS, (HUNGER, GRUDGE), other="liked"),
+    "favorite_herbs": brk("minor", HEALERS, (FONDNESS, GRUDGE), other="liked"),
     "leave_den": brk("minor", HEALERS, (RESTLESS,), other="sick"),
     "honest_sign": fol(HEALERS, other="leader"),
     "sick_vigil": fol(HEALERS, other="sick"),
@@ -88,7 +90,7 @@ ACTS = {
     "settle_fairly": fol(MEDIATORS, other="clanmate"),
     # queens
     "kits_wander": brk("minor", QUEENS, (RESTLESS,)),
-    "best_nest": brk("minor", QUEENS, (HUNGER, GRUDGE), other="queen"),
+    "best_nest": brk("minor", QUEENS, (FONDNESS, GRUDGE), other="queen"),
     "nurse_kit": fol(QUEENS, other="queen"),
     "watch_nursery": fol(QUEENS),
     # elders

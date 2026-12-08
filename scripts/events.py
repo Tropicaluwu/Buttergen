@@ -817,6 +817,17 @@ def _one_moon_impl():
 
         traceback.print_exc()
 
+    # BUTTERGEN: orphaned kits may be adopted by a Clanmate (furbydoc's suggestion)
+    if full_moon:
+        try:
+            from scripts import adoption
+
+            adoption.on_moon()
+        except Exception:  # pylint: disable=broad-except
+            import traceback
+
+            traceback.print_exc()
+
     # BUTTERGEN: war plans: raids bring prey home (a player suggestion)
     try:
         from scripts import war_plans
@@ -2544,7 +2555,9 @@ def generate_app_ceremony():
                 no_medcat = True
 
             add_on_lead = ""
-            if len(game.clan.clan_cats) == 1:
+            # BUTTERGEN: clan_cats keeps the dead too, count the living
+            if not [c for c in Cat.all_cats_list
+                    if c is not game.clan.your_cat and c.status.alive_in_player_clan]:
                 add_on_lead = " no one"
             elif no_leader and no_deputy and no_medcat:
                 add_on_lead = " no leader no deputy no med"
@@ -2572,19 +2585,17 @@ def generate_app_ceremony():
                 r"(?<!\/)d_n(?!\/)", str(game.clan.deputy.name), ceremony_txt
             )
             cat_dict["d_n"] = game.clan.deputy
-        if (
-            len(
-                find_alive_cats_with_rank(
-                    Cat, CatRank.MEDICINE_APPRENTICE, CatRank.MEDICINE_CAT
-                )
+        # BUTTERGEN: the ranks went in without a list, so "apprentice" matched as part of "medicine cat
+        # apprentice" and your new apprentice could stand in for the leader at their own ceremony
+        meds = [
+            c
+            for c in find_alive_cats_with_rank(
+                Cat, [CatRank.MEDICINE_APPRENTICE, CatRank.MEDICINE_CAT]
             )
-            > 0
-        ):
-            random_med = random.choice(
-                find_alive_cats_with_rank(
-                    Cat, CatRank.MEDICINE_APPRENTICE, CatRank.MEDICINE_CAT
-                )
-            )
+            if c is not game.clan.your_cat
+        ]
+        if meds:
+            random_med = random.choice(meds)
             ceremony_txt = re.sub(
                 r"(?<!\/)r_m(?!\/)", str(random_med.name), ceremony_txt
             )
@@ -2614,8 +2625,37 @@ def generate_app_ceremony():
         print("ERROR with app ceremony" + str(e))
 
 
+def _ceremony_stand_in(you):
+    """BUTTERGEN: who names the player's cat when the Clan has no leader and no deputy: the healer, else
+    the oldest grown Clanmate. None if nobody grown is left"""
+    grown = [
+        c for c in Cat.all_cats_list
+        if c is not you and c.status.alive_in_player_clan and not c.status.rank.is_baby()
+        and not c.status.rank.is_any_apprentice_rank()
+    ]
+    if not grown:
+        return None
+    healers = [c for c in grown if c.status.rank == CatRank.MEDICINE_CAT]
+    return max(healers or grown, key=lambda c: c.moons)
+
+
 def generate_ceremony():
-    if game.clan.your_cat.former_mentor:
+    # BUTTERGEN: no leader and no deputy (a player report): a Clanmate names the player's cat, or with
+    # nobody grown left, they name themselves
+    leader, deputy = game.clan.leader, game.clan.deputy
+    stand_in, lonely_key = None, None
+    if not (leader and leader.status.alive_in_player_clan) and not (
+        deputy and deputy.status.alive_in_player_clan
+    ):
+        stand_in = _ceremony_stand_in(game.clan.your_cat)
+        lonely_key = game.clan.your_cat.status.rank.lifegen_name() + (
+            "_ceremony no leader no deputy" if stand_in else "_ceremony no one"
+        )
+        if lonely_key not in lifegen_ceremonies:
+            lonely_key = None
+    if lonely_key:
+        ceremony_txt = random.choice(lifegen_ceremonies[lonely_key])
+    elif game.clan.your_cat.former_mentor:
         if (
             Cat.all_cats[game.clan.your_cat.former_mentor[-1]].dead
             and game.clan.your_cat.status.rank == CatRank.MEDICINE_CAT
@@ -2679,7 +2719,11 @@ def generate_ceremony():
         ceremony_txt = re.sub(
             r"(?<!\/)l_n(?!\/)", str(game.clan.deputy.name), ceremony_txt
         )
-        cat_dict["d_n"] = game.clan.deputy
+        # BUTTERGEN: the deputy stands in as l_n, so the l_n pronoun tags need them under l_n
+        cat_dict["l_n"] = game.clan.deputy
+    elif stand_in:
+        ceremony_txt = re.sub(r"(?<!\/)l_n(?!\/)", str(stand_in.name), ceremony_txt)
+        cat_dict["l_n"] = stand_in
 
     random_honor = None
 

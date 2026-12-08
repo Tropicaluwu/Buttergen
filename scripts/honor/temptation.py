@@ -13,7 +13,7 @@ from scripts.game_structure import game
 from scripts.game_structure.localization import load_lang_resource
 from scripts.honor import code, core
 from scripts.honor.acts import (
-    ACTS, CAUSES, COOLDOWN_MOONS, DARK, DUTY, GRUDGE, HONOR_GAIN, HONOR_LOSS, HUNGER, LONGING,
+    ACTS, CAUSES, COOLDOWN_MOONS, DARK, DUTY, FONDNESS, GRUDGE, HONOR_GAIN, HONOR_LOSS, HUNGER, LONGING,
     REPUTATION_GAIN, RESTLESS,
 )
 
@@ -123,11 +123,22 @@ def build(cat, scale: float):
         leader = game.clan.leader
         if leader and not leader.dead and broken(leader):
             dark = (dark + core.card("deputy_dark_base_when_broken")) * core.card("deputy_dark_when_broken")
-    gains = {HUNGER: hunger, LONGING: longing, GRUDGE: grudge, RESTLESS: restless, DARK: dark}
+    gains = {HUNGER: hunger, LONGING: longing, GRUDGE: grudge, RESTLESS: restless, DARK: dark,
+             FONDNESS: _fondness(cat)}
     for cause, amount in gains.items():
         t[cause] = min(MAX_TEMPTATION, t.get(cause, 0) + amount * scale * honor_mult)
     duty = 2 + cat.personality.lawfulness * 0.8 + max(0, cat.honor) / 15
     t[DUTY] = min(MAX_TEMPTATION, t.get(DUTY, 0) + duty * scale)
+
+
+def _fondness(cat) -> float:
+    """a favorite Clanmate (like over 30), or a queen's own kits in the nursery"""
+    mates = clanmates(exclude=cat)
+    best = max((cat.relationships[c.ID].like for c in mates if c.ID in cat.relationships), default=0)
+    fond = min(10, best / 6) if best > 30 else 0
+    if cat.status.rank == CatRank.QUEEN and _nursery_kits(cat, own=True):
+        fond = max(fond, 8)
+    return fond
 
 
 def find_other(cat, need):
@@ -211,6 +222,10 @@ def options_for(cat, full_moon: bool) -> list:
             other = find_other(cat, a["other"])
             if other is None:
                 continue
+            # saving the best herbs for a favorite needs someone else who needs them (a player report:
+            # in a Clan of two, the only other cat was "the favorite" with nobody waiting)
+            if key == "favorite_herbs" and not _others_waiting(cat, other):
+                continue
         oc = None
         if a["other_clan"]:
             oc = pick_other_clan(cat)
@@ -223,6 +238,11 @@ def options_for(cat, full_moon: bool) -> list:
         if weight > 0:
             out.append((weight, key, other, oc))
     return out
+
+
+def _others_waiting(cat, favorite) -> bool:
+    return any(c is not favorite and (c.temporary_conditions or c.permanent_conditions)
+               for c in clanmates(exclude=cat))
 
 
 # nursery acts: "own" needs the cat's own kits (born or adopted) in the nursery, "any" any kits there

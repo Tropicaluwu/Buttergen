@@ -1,3 +1,23 @@
+<strong>Buttergen v0.4-dev.26</strong>
+
+A development build, so keep a copy of your saves folder before playing.
+
+New:
+- Orphaned kits can be adopted: a cat on the patrol that found them may take them in, and later a Clanmate who likes them or wants kits may. The player's cat is asked if they were on that patrol. Healers only with Healers may adopt on (furbydoc's suggestion)
+- With no leader and no deputy, a Clanmate names the player's cat at their warrior, healer, mediator or queen ceremony, or the player's cat names themselves if nobody grown is left (a player suggestion)
+- A healer saving the best herbs for a favorite, or a queen taking the best nest, does it out of fondness now. "Why did they do it?" no longer offers hunger or "Just for fun" for these (a player report)
+
+Fixes:
+- The player's cat no longer gets a mate on their own: the other cat asks, and the player answers (a player report)
+- A healer only saves the best herbs for a favorite when another Clanmate is sick or hurt and has to wait (a player report)
+- The player's cat could stand in for the missing leader at their own apprentice ceremony (a player report)
+- With no leader, the player's cat's warrior, healer, mediator and queen ceremonies are led by the deputy with the right pronouns
+- Patrols for the player's cat about the Clan's kits (watching the nursery, a kit going missing...) no longer come up when the Clan has no kits (a player report)
+- A Clangen line about a cat's curved back could show r_c, and three healer apprentice ceremony lines could show r_c0
+- Some war events could crash the moon skip in single Clan mode
+- Two leader patrol lines for the player's cat could show d_n, and a Clangen border patrol line could show s_c0
+- With no leader and no deputy, a cat's ceremony could show lead_name
+
 <strong>Buttergen v0.4-dev.25</strong>
 
 A development build, so keep a copy of your saves folder before playing.

@@ -70,6 +70,7 @@ def pending():
         or (c["kind"] in _half_kinds() and _half().pending_gone(c))
         or (c["kind"] in _feel().KINDS and _feel().pending_gone(c))
         or (c["kind"] in _old().KINDS and _old().pending_gone(c))
+        or (c["kind"] in _adopt().KINDS and _adopt().pending_gone(c))
         or (c["kind"] == WITNESS and c["act"] in _half().ACTS
             and not _half().has_secret(Cat.fetch_cat(c["offender"]), c["act"]))
     )
@@ -128,6 +129,12 @@ def _old():
     from scripts import old_parents
 
     return old_parents
+
+
+def _adopt():
+    from scripts import adoption
+
+    return adoption
 
 
 def _offer(entry):
@@ -225,6 +232,8 @@ def window_text():
         prompt, options = _feel().window_text(c)
     elif c["kind"] in _old().KINDS:
         prompt, options = _old().window_text(c)
+    elif c["kind"] in _adopt().KINDS:
+        prompt, options = _adopt().window_text(c)
     elif c["kind"] in SWITCH_KINDS:
         from scripts.honor import switching
 
@@ -338,6 +347,8 @@ def _resolve(option):
         return _feel().resolve_choice(c, option)
     if c["kind"] in _old().KINDS:
         return _old().resolve_choice(c, option)
+    if c["kind"] in _adopt().KINDS:
+        return _adopt().resolve_choice(c, option)
     if c["kind"] in SWITCH_KINDS:
         from scripts.honor import switching
 

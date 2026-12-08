@@ -335,8 +335,29 @@ def _attempt_confession(cat_from: Cat) -> bool:
 
     if feelings.offer_confession(cat_from, cat_to):
         return True
+    if _player_answers(cat_from, cat_to):
+        return True
 
     return confess(cat_from, cat_to)
+
+
+def _player_answers(cat_from, cat_to) -> bool:
+    """BUTTERGEN: the player's cat never takes a mate without the player saying yes (a player report). When
+    they'd confess or fall for a Clanmate on their own, the other cat asks them instead. True if the
+    player's cat is in the pair and the game shouldn't pair them up itself (asked now, or a choice is
+    already waiting); False if the game decides, like with Let your cat decide mates on or a healer
+    (the healer code asks then)"""
+    from scripts import feelings, let_decide
+    from scripts.honor import healer as honor_healer
+
+    you = game.clan.your_cat if game.clan else None
+    if you is None or you not in (cat_from, cat_to) or let_decide.on(let_decide.MATES):
+        return False
+    if honor_healer.on() and (honor_healer.is_healer(cat_from) or honor_healer.is_healer(cat_to)):
+        return False
+    other = cat_to if cat_from is you else cat_from
+    feelings.offer_confession(other, you)
+    return True
 
 
 def _held_back(cat_from, cat_to, relationship):
@@ -587,6 +608,8 @@ def _attempt_mutual_interest_mates(
     from scripts.honor import healer as honor_healer
 
     if not honor_healer.gate(cat_from, cat_to):
+        return
+    if _player_answers(cat_from, cat_to):
         return
 
     if poly:

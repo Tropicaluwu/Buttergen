@@ -50,6 +50,7 @@
             "grudge": "To get back at someone",
             "restless": "Because {PRONOUN/m_c/subject} {VERB/m_c/are/is} restless",
             "dark": "Something darker is pulling at {PRONOUN/m_c/object}",
+            "fondness": "Because {PRONOUN/m_c/subject} {VERB/m_c/care/cares} about someone more than the others",
             "fun": "Just for fun"
         },
         "reasons": {
@@ -58,6 +59,7 @@
             "grudge": "to get back at someone",
             "restless": "out of restlessness",
             "dark": "because something darker is pulling at {PRONOUN/m_c/object}",
+            "fondness": "out of fondness for someone",
             "fun": "just for fun"
         },
         "answer": "You decide that m_c [act].",
