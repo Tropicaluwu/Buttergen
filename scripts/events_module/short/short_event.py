@@ -818,6 +818,12 @@ class ShortEvent:
                         self.random_cat.history.add_murder(
                             murderer_id=self.random_cat.ID, victim=self.main_cat
                         )
+                        # BUTTERGEN: in the hitman events the new cat (n_c:0) does the killing for r_c, so
+                        # they're a murderer too and lose honor for it (a player report)
+                        if "hitmanmurder" in self.event_id and self.new_cats and self.new_cats[0]:
+                            hired = self.new_cats[0][0]
+                            if hired and hired is not self.random_cat and hired is not self.main_cat:
+                                hired.history.add_murder(murderer_id=hired.ID, victim=self.main_cat)
 
                     # find history
                     death_history = history_text_adjust(
