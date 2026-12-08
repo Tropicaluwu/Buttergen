@@ -61,6 +61,9 @@ class OtherClanEditorWindow(EditorWindowBase):
         self.removed = []
         self.added = 0
         self.confirm = False
+        # the remove window's options (see _ask_remove)
+        self.opt_forget = False
+        self.opt_backstories = False
         self.index = 0
         # key -> the picks so far, applied on Done
         self.drafts = {
@@ -158,19 +161,25 @@ class OtherClanEditorWindow(EditorWindowBase):
             self._text(draft["temper"][slot], (x + 40, 462, 160, 32), "#text_box_30_horizcenter")
             self._button(">", (x + 204, 462, 36, 32), lambda s=slot: self._turn_temper(s, 1))
 
+        if self.confirm:
+            # the two options take the relations row's place while asking
+            self._text(f"Remove {draft['prefix'].strip()}Clan? Its living cats become loners, and it can't "
+                       "be undone after Done.", (20, 500, 660, 30), "#text_box_26_horizleft_pad_10_14")
+            self._checkbox(self.opt_forget, (20, 536), "Forget they were Clan cats", self._toggle_forget,
+                           "When they die, they go to the Unknown Residence as loners, unless they join a "
+                           "Clan first.")
+            self._checkbox(self.opt_backstories, (20, 572), "Change their backstories", self._toggle_backstories,
+                           "Founders and Clan-born cats get a backstory about their Clan breaking apart.")
+            self._button("Yes, remove", (360, 610, 150, 34), self._remove_clan)
+            self._button("Keep it", (530, 610, 150, 34), self._cancel_remove)
+            return
+
         # relations
         self._text("Relations", (20, 512, 140, 32))
         self.slider = pygame_gui.elements.UIHorizontalSlider(
             ui_scale(pygame.Rect((170, 514), (340, 28))), draft["rep"], (1, 100), container=self)
         self.elements.append(self.slider)
         self.rep_text = self._text(self._rep_label(), (520, 512, 170, 32))
-
-        if self.confirm:
-            self._text(f"Remove {draft['prefix'].strip()}Clan? Its living cats become loners, and it can't "
-                       "be undone after Done.", (20, 560, 660, 30), "#text_box_26_horizleft_pad_10_14")
-            self._button("Yes, remove", (360, 610, 150, 34), self._remove_clan)
-            self._button("Keep it", (530, 610, 150, 34), self._cancel_remove)
-            return
         problem = self._name_problem()
         self._text(problem or "Changes apply on Done. Old events keep a renamed Clan's old name.",
                    (20, 560, 660, 30), "#text_box_26_horizleft_pad_10_14")
@@ -180,6 +189,25 @@ class OtherClanEditorWindow(EditorWindowBase):
                      disabled=len(self.keys) <= MIN_CLANS, tooltip=f"At least {MIN_CLANS} other Clan.")
         self._button("Cancel", (360, 610, 150, 34), self.kill)
         self._button("Done", (530, 610, 150, 34), self._done, disabled=bool(problem))
+
+    def _checkbox(self, checked, pos, label, action, tooltip):
+        # the plain @checked_checkbox style has no images in this ClanGen's theme
+        box = UIImageButton(
+            ui_scale(pygame.Rect(pos, (30, 30))),
+            "",
+            container=self,
+            object_id="@checked_checkbox_smalltooltip" if checked else "@unchecked_checkbox_smalltooltip",
+            tool_tip_text=tooltip,
+        )
+        self.elements.append(box)
+        self.actions[box] = action
+        self._text(label, (pos[0] + 36, pos[1], 300, 30))
+
+    def _toggle_forget(self):
+        self.opt_forget = not self.opt_forget
+
+    def _toggle_backstories(self):
+        self.opt_backstories = not self.opt_backstories
 
     def _rep_label(self):
         value = self.draft["rep"]
@@ -217,6 +245,8 @@ class OtherClanEditorWindow(EditorWindowBase):
     def _ask_remove(self):
         if len(self.keys) > MIN_CLANS:
             self.confirm = True
+            # both options start off every time
+            self.opt_forget = self.opt_backstories = False
 
     def _cancel_remove(self):
         self.confirm = False
@@ -227,7 +257,7 @@ class OtherClanEditorWindow(EditorWindowBase):
             return
         key = self.keys.pop(self.index)
         if self.objects.get(key):
-            self.removed.append(self.objects[key])
+            self.removed.append((self.objects[key], self.opt_forget, self.opt_backstories))
         self.index = min(self.index, len(self.keys) - 1)
         self.symbol_page = None
 
@@ -251,8 +281,8 @@ class OtherClanEditorWindow(EditorWindowBase):
     def _done(self):
         if self._name_problem():
             return
-        for clan in self.removed:
-            remove_other_clan(clan)
+        for clan, forget, new_backstories in self.removed:
+            remove_other_clan(clan, forget=forget, new_backstories=new_backstories)
         for key in self.keys:
             clan = self.objects.get(key)
             draft = self.drafts[key]

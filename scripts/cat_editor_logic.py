@@ -586,3 +586,63 @@ def remove_from_family(cat: Cat, other: Cat):
         if child.parent2 and not child.parent1:
             child.parent1, child.parent2 = child.parent2, None
     _refresh_family([cat, other])
+
+
+# BUTTERGEN: backstories (a player suggestion). Changing one only changes text and which events a cat
+# fits; what a backstory decides when a cat is made (rank, parents) is already done by then.
+# Left out: groups with no name of their own (the profile would show "prrp! lifegen bug") and Dark Forest
+# kits (picking one would give an achievement).
+BACKSTORY_SKIP_GROUPS = {"dark_forest_kits"}
+
+
+def backstory_groups() -> dict:
+    """group label -> backstory keys, in the profile's order. Groups with the same label (the four
+    "dead" ones) are one group, and each backstory is only in the group the profile names it by."""
+    import i18n
+
+    from scripts.cat.constants import BACKSTORIES
+
+    groups, seen = {}, set()
+    for category, keys in BACKSTORIES["backstory_categories"].items():
+        if category in BACKSTORY_SKIP_GROUPS:
+            seen.update(keys)
+            continue
+        label = i18n.t(f"cat.backstories.{category}")
+        own = [k for k in keys if k not in seen]
+        seen.update(keys)
+        if label == f"cat.backstories.{category}":
+            continue
+        if own:
+            groups.setdefault(label, []).extend(own)
+    return groups
+
+
+def backstory_preview(cat: Cat, key: str) -> str:
+    """the backstory's text the way the profile shows it for this cat (the profile picks an older
+    Clanmate for r_c, the preview just says a Clanmate)"""
+    from random import choice
+
+    import i18n
+
+    from scripts.events_module.text_adjust import process_text
+    from scripts.game_structure import game
+
+    text = i18n.t(f"cat.backstories.{key}").replace("o_c_n", cat.backstory_str or "another Clan")
+    text = process_text(text, {"m_c": (str(cat.name), choice(cat.pronouns))})
+    if game.clan:
+        text = text.replace("c_n", str(game.clan.name))
+    return text.replace("r_c", "a Clanmate")
+
+
+def backstory_group_label(cat: Cat) -> str:
+    for label, keys in backstory_groups().items():
+        if cat.backstory in keys:
+            return label
+    return cat.backstory or "none"
+
+
+def set_backstory(cat: Cat, key: str) -> bool:
+    if not any(key in keys for keys in backstory_groups().values()):
+        return False
+    cat.backstory = key
+    return True

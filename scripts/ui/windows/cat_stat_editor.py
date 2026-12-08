@@ -16,6 +16,9 @@ from scripts.cat_editor_logic import (
     PERSONALITY_FACETS,
     SKILL_SLOTS,
     all_traits,
+    backstory_group_label,
+    backstory_groups,
+    backstory_preview,
     clear_permanent,
     condition_options,
     get_stat,
@@ -37,6 +40,7 @@ from scripts.cat_editor_logic import (
     set_moons,
     set_hidden,
     set_rank,
+    set_backstory,
     set_skill_path,
     set_trait,
     skill_options,
@@ -172,6 +176,10 @@ class CatStatEditorWindow(EditorWindowBase):
         self._button("change", (400, 418, 170, 32), lambda: self._open_prey_picker(False))
         self._text(f"Dislikes: {favorite_prey.disliked(cat)}", (20, 458, 380, 30))
         self._button("change", (400, 456, 170, 32), lambda: self._open_prey_picker(True))
+        # BUTTERGEN: backstory (a player suggestion)
+        self._text(f"Backstory: {backstory_group_label(cat)}", (20, 496, 380, 30))
+        self._button("change", (400, 494, 170, 32), self._open_backstory_picker,
+                     tooltip=backstory_preview(cat, cat.backstory) if cat.backstory else None)
         self._max_reset(
             560,
             lambda: max_stats(cat, PERSONALITY_FACETS),
@@ -329,6 +337,20 @@ class CatStatEditorWindow(EditorWindowBase):
             self._open_picker("Choose a favorite prey", favorite_prey.options(cat, favorite_prey.disliked(cat)),
                               lambda p: setattr(cat, "favorite_prey", p))
 
+    def _open_backstory_picker(self):
+        """first the group (Clan founder, formerly a loner...), then the backstory, shown by its text"""
+        groups = backstory_groups()
+        self._open_picker("Choose a backstory", list(groups), self._open_backstory_group)
+
+    def _open_backstory_group(self, label):
+        cat = self.the_cat
+        options = []
+        for key in backstory_groups().get(label, []):
+            text = backstory_preview(cat, key)
+            short = text if len(text) <= 80 else text[:77].rstrip() + "..."
+            options.append((short, key, text))
+        self._open_picker(f"Backstory: {label}", options, lambda key: set_backstory(cat, key))
+
     def _open_trait_picker(self):
         self._open_picker("Choose a trait", all_traits(self.the_cat), lambda t: set_trait(self.the_cat, t))
 
@@ -353,9 +375,12 @@ class CatStatEditorWindow(EditorWindowBase):
                           lambda n: give_condition(self.the_cat, kind, n))
 
     def _pick(self, option):
-        _title, _options, on_pick = self.picker
+        picker = self.picker
+        _title, _options, on_pick = picker
         on_pick(option)
-        self.picker = None
+        # a pick can open the next picker (backstory group --> backstory)
+        if self.picker is picker:
+            self.picker = None
 
     def _close_picker(self):
         self.picker = None
@@ -363,11 +388,19 @@ class CatStatEditorWindow(EditorWindowBase):
     def _build_picker(self):
         title, options, _on_pick = self.picker
         self._text(title, (0, 10, 700, 34), "#text_box_34_horizcenter")
-        pages = max(1, (len(options) + PICKER_PAGE - 1) // PICKER_PAGE)
+        # (label, value, tooltip) options are long texts (backstories): one wide column
+        wide = bool(options) and isinstance(options[0], tuple)
+        columns = 1 if wide else PICKER_COLUMNS
+        per_page = columns * PICKER_ROWS
+        pages = max(1, (len(options) + per_page - 1) // per_page)
         self.page = max(0, min(self.page, pages - 1))
-        chunk = options[self.page * PICKER_PAGE:(self.page + 1) * PICKER_PAGE]
+        chunk = options[self.page * per_page:(self.page + 1) * per_page]
         for i, option in enumerate(chunk):
-            col, row = i % PICKER_COLUMNS, i // PICKER_COLUMNS
+            col, row = i % columns, i // columns
+            if wide:
+                label, value, tooltip = option
+                self._button(label, (20, 56 + row * 58, 660, 44), lambda v=value: self._pick(v), tooltip=tooltip)
+                continue
             # internal condition names use underscores, like broken_bone
             self._button(option.replace("_", " "), (20 + col * 222, 56 + row * 58, 214, 44),
                          lambda o=option: self._pick(o))

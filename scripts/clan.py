@@ -209,6 +209,8 @@ class Clan:
         self.long_disaster = None
         # war plans per enemy Clan (scripts/war_plans.py)
         self.war_plans = {}
+        # Clans removed in Edit other Clans: group ID -> {"name", "forgotten"} (scripts/other_clan_changes.py)
+        self.removed_clans = {}
         # your cat's elder parents: choices made and when the next one comes (scripts/old_parents.py)
         self.old_parents = {}
         # the warrior code rules as of the last skip, so a change gets announced (scripts/honor/code.py)
@@ -1179,6 +1181,7 @@ class Clan:
             "deputy_none_shown": self.deputy_none_shown,
             "long_disaster": self.long_disaster,
             "war_plans": self.war_plans,
+            "removed_clans": self.removed_clans,
             "old_parents": self.old_parents,
             "code_rules_seen": self.code_rules_seen,
             "other_codes": self.other_codes,
@@ -1494,7 +1497,7 @@ class Clan:
                     rank=choice([CatRank.WARRIOR, CatRank.WARRIOR, CatRank.ELDER]),
                     group_ID=CatGroup.STARCLAN_ID,
                 ),
-                boosted_genes=self.boosted_genes
+                boosted_genes=game.clan.boosted_genes
             )
             game.clan.instructor.status.group_history.insert(0, {"rank": game.clan.instructor.status.rank, "group": CatGroup.PLAYER_CLAN_ID, "moons_as": self.instructor.moons})
             # update_sprite(game.clan.instructor)
@@ -1799,6 +1802,7 @@ class Clan:
         game.clan.deputy_none_shown = dict(clan_data.get("deputy_none_shown") or {})
         game.clan.long_disaster = clan_data.get("long_disaster")
         game.clan.war_plans = dict(clan_data.get("war_plans") or {})
+        game.clan.removed_clans = dict(clan_data.get("removed_clans") or {})
         game.clan.old_parents = dict(clan_data.get("old_parents") or {})
         game.clan.code_rules_seen = clan_data.get("code_rules_seen")
         game.clan.other_codes = dict(clan_data.get("other_codes") or {})

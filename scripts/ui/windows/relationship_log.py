@@ -390,42 +390,24 @@ class RelationshipLogWindow(GameWindow):
     @staticmethod
     def _get_status_info(cat):
         output = ""
+        # BUTTERGEN: clan_name knows removed Clans too; the old lookups crashed on [][0] when the Clan
+        # (or a loner/rogue group) wasn't one of the other Clans
+        from scripts.other_clan_changes import clan_name
+
         if cat.dead:
-            old_clan = cat.status.get_last_living_group()
-            if old_clan == CatGroup.PLAYER_CLAN_ID:
-                name = game.clan.name
-            # if they had an old clan that wasn't the player's, find it!
-            elif old_clan:
-                name = [
-                    c
-                    for c in game.clan.all_other_clans
-                    if c.group_ID == cat.status.get_last_living_group()
-                ][0].name
-            # otherwise they had no clan
-            else:
-                name = None
+            # None if they had no Clan
+            name = clan_name(cat.status.get_last_living_group())
 
         # if cat is alive and in another clan, find that clan's name
         elif cat.status.is_other_clancat:
-            name = [
-                c
-                for c in game.clan.all_other_clans
-                if c.group_ID == cat.status.group_ID
-            ][0].name
+            name = clan_name(cat.status.group_ID)
         # otherwise, assume the cat takes the player clan's name
         # it's okay if this is an outsider, if they don't actually have a group to refer to then they won't use this variable
         else:
             name = game.clan.name
 
-        if cat.status.is_exiled():
-            if not name:
-                name = [
-                    c
-                    for c in game.clan.all_other_clans
-                    if c.group_ID == cat.status.get_last_living_group()
-                ]
-            if not name:
-                name = game.clan.name
+        if (exile_clan := cat.status.is_exiled()) and not name:
+            name = clan_name(exile_clan) or game.clan.name
 
         cat_clan = name
 

@@ -1604,7 +1604,10 @@ class ProfileScreen(Screens):
             old_group = game.used_group_IDs.get(old_clan) if old_clan else None
             # LG: rogue/loner/kittypet groups arent clans so they dont get a clan name
             if old_group and CatGroup(old_group).is_any_clan_group():
-                name = the_cat.status.fetch_clan_object(game.clan).name
+                # BUTTERGEN: a removed Clan keeps its own name (it used to fall back to the player's Clan)
+                from scripts.other_clan_changes import clan_name
+
+                name = clan_name(old_clan)
             # otherwise they had no clan
             else:
                 name = None
@@ -1619,7 +1622,10 @@ class ProfileScreen(Screens):
 
         exiled_name = ""
         if exile_clan := the_cat.status.is_exiled():
-            exiled_name = the_cat.status.fetch_clan_object(game.clan, exile_clan).name
+            # BUTTERGEN: a removed Clan's name too, not the player's Clan
+            from scripts.other_clan_changes import clan_name
+
+            exiled_name = clan_name(exile_clan) or ""
 
         cat_clan = name
 
@@ -2412,12 +2418,12 @@ class ProfileScreen(Screens):
             and self.the_cat != game.clan.instructor
             and self.the_cat != game.clan.demon
         ):
-            clan = [
-                clan.name
-                for clan in game.clan.all_other_clans
-                if clan.group_ID == self.the_cat.status.get_last_living_group()
-            ]
-            bs_blurb = i18n.t("cat.backstories.other_clan_cat", clan=clan[0])
+            # BUTTERGEN: a removed Clan isn't in all_other_clans anymore (clan[0] crashed)
+            from scripts.other_clan_changes import clan_name
+
+            old_clan_name = clan_name(self.the_cat.status.get_last_living_group())
+            if old_clan_name:
+                bs_blurb = i18n.t("cat.backstories.other_clan_cat", clan=old_clan_name)
         if bs_blurb is not None:
             adjust_text = str(bs_blurb).replace("This cat", str(self.the_cat.name))
             if self.the_cat.dead:

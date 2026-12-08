@@ -679,6 +679,8 @@ class Status:
         # if we have an outsider who has never been a clancat, they go to the unknown residence
         if self.is_outsider and (
             self.is_exiled(CatGroup.PLAYER_CLAN_ID) or not self.is_former_clancat
+            # BUTTERGEN: every Clan they were in was removed with "Forget they were Clan cats"
+            or self._only_forgotten_clans()
         ):
             return CatGroup.UNKNOWN_RESIDENCE_ID
 
@@ -706,7 +708,17 @@ class Status:
             )
             return
 
-        self.add_to_group(new_group_ID=self.get_default_afterlife_id())
+        target_ID = self.get_default_afterlife_id()
+        # BUTTERGEN: a cat whose Clan was removed and forgotten stays a loner, not their old Clan rank
+        if target_ID == CatGroup.UNKNOWN_RESIDENCE_ID and self.is_outsider and self._only_forgotten_clans():
+            self.add_to_group(new_group_ID=target_ID, become_rank=self.rank)
+            return
+        self.add_to_group(new_group_ID=target_ID)
+
+    def _only_forgotten_clans(self) -> bool:
+        from scripts.other_clan_changes import only_forgotten_clans
+
+        return only_forgotten_clans(self.group_history)
 
     def _change_rank(self, new_rank: CatRank):
         """

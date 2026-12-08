@@ -1,3 +1,18 @@
+<strong>Buttergen v0.4-dev.24</strong>
+
+A development build, so keep a copy of your saves folder before playing.
+
+New:
+- Brought up to date with Genemod (December 6, 2026): a crash fix for loading a Clan, and some braided, sokoke, ghosted and grizzled coats look a little lighter
+- Removing a Clan has two options, both off to start: forget its cats were Clan cats (when they die they go to the Unknown Residence as loners, unless they join a Clan first), and give its founders and Clan-born cats a backstory about their Clan breaking apart (a player report)
+- Cat editor: change a cat's backstory, on the Personality tab
+
+Fixes:
+- Some patrols showed r_c or s_c instead of a cat's name (Clangen typos)
+- A dead cat from a removed Clan showed the player's Clan as their old Clan, and their relationship log or profile could crash (a player report)
+- In a new Clan, the player's cat could flirt with their own littermates until the game was restarted (a Lifegen Genetics player report)
+- With litters that can have several sires, the affair birth event could name a partner who fathered none of the kits (a Lifegen Genetics player report)
+
 <strong>Buttergen v0.4-dev.23</strong>
 
 A development build, so keep a copy of your saves folder before playing.
