@@ -2,6 +2,9 @@
 
 A development build, so keep a copy of your saves folder before playing.
 
+New:
+- Cat voices: a cat's typing sound fits them. Kits squeak, and grown cats sound deeper the bigger they are. Turn it off with Cat voices in the audio settings to go back to one sound for everyone (furbydoc's suggestion)
+
 Fixes:
 - When a cat hired another cat to kill for them, only the one who hired them was a murderer. The cat who did the killing is one now too, loses honor for it, and is found out along with them (a player report)
 - Loners, rogues and kittypets getting better (like healing after a litter) showed up in the Clan's moon events (a player report)

@@ -276,6 +276,8 @@
         "become_med_tooltip": "Warriors and elders will have a chance to become healers upon moonskip.",
         "dialogue_typing_sound": "Dialogue sound effects",
         "dialogue_typing_sound_tooltip": "Whether or not typing sounds will play as dialogue displays.",
+        "dialogue_cat_voices": "Cat voices",
+        "dialogue_cat_voices_tooltip": "Each cat's typing sound fits them: kits are squeaky and bigger cats sound deeper. Off: every cat uses the same sound.",
         "cat_editor": "Cat Editor",
         "cat_editor_tooltip": "Adds edit buttons for faith and relationships, and the 'edit' commands in the console (F3 or ` key)."
     }

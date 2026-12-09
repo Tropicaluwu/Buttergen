@@ -64,6 +64,10 @@
         dialogue_typing_sound = [
             true, false
         ]
+        # BUTTERGEN: each cat's talk blip fits their age and size (off: Clangen's single blip)
+        dialogue_cat_voices = [
+            true, false
+        ]
 
 [clan]
     [clan.general]

@@ -26,5 +26,68 @@
     "dialogue/classic/low_02.wav",
     "dialogue/classic/low_03.wav",
     "dialogue/classic/low_03.wav"
+  ],
+  "dialogue_voice_kit": [
+    "dialogue/voices/kit_01.wav",
+    "dialogue/voices/kit_01.wav",
+    "dialogue/voices/kit_01.wav",
+    "dialogue/voices/kit_02.wav",
+    "dialogue/voices/kit_02.wav",
+    "dialogue/voices/kit_03.wav",
+    "dialogue/voices/kit_03.wav"
+  ],
+  "dialogue_voice_young": [
+    "dialogue/voices/young_01.wav",
+    "dialogue/voices/young_01.wav",
+    "dialogue/voices/young_01.wav",
+    "dialogue/voices/young_02.wav",
+    "dialogue/voices/young_02.wav",
+    "dialogue/voices/young_03.wav",
+    "dialogue/voices/young_03.wav"
+  ],
+  "dialogue_voice_small": [
+    "dialogue/voices/small_01.wav",
+    "dialogue/voices/small_01.wav",
+    "dialogue/voices/small_01.wav",
+    "dialogue/voices/small_02.wav",
+    "dialogue/voices/small_02.wav",
+    "dialogue/voices/small_03.wav",
+    "dialogue/voices/small_03.wav"
+  ],
+  "dialogue_voice_adult": [
+    "dialogue/voices/adult_01.wav",
+    "dialogue/voices/adult_01.wav",
+    "dialogue/voices/adult_01.wav",
+    "dialogue/voices/adult_02.wav",
+    "dialogue/voices/adult_02.wav",
+    "dialogue/voices/adult_03.wav",
+    "dialogue/voices/adult_03.wav"
+  ],
+  "dialogue_voice_large": [
+    "dialogue/voices/large_01.wav",
+    "dialogue/voices/large_01.wav",
+    "dialogue/voices/large_01.wav",
+    "dialogue/voices/large_02.wav",
+    "dialogue/voices/large_02.wav",
+    "dialogue/voices/large_03.wav",
+    "dialogue/voices/large_03.wav"
+  ],
+  "dialogue_voice_giant": [
+    "dialogue/voices/giant_01.wav",
+    "dialogue/voices/giant_01.wav",
+    "dialogue/voices/giant_01.wav",
+    "dialogue/voices/giant_02.wav",
+    "dialogue/voices/giant_02.wav",
+    "dialogue/voices/giant_03.wav",
+    "dialogue/voices/giant_03.wav"
+  ],
+  "dialogue_voice_goliath": [
+    "dialogue/voices/goliath_01.wav",
+    "dialogue/voices/goliath_01.wav",
+    "dialogue/voices/goliath_01.wav",
+    "dialogue/voices/goliath_02.wav",
+    "dialogue/voices/goliath_02.wav",
+    "dialogue/voices/goliath_03.wav",
+    "dialogue/voices/goliath_03.wav"
   ]
 }

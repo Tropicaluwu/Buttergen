@@ -567,6 +567,28 @@ class SettingsScreen(Screens):
             check=game_setting_get("dialogue_typing_sound"),
             manager=MANAGER,
         )
+        # BUTTERGEN: cat voices (furbydoc's suggestion), off goes back to the single blip
+        self.volume_elements["cat_voices_text"] = pygame_gui.elements.UITextBox(
+            "settings.dialogue_cat_voices",
+            ui_scale(pygame.Rect((-18, 5), (180, 35))),
+            object_id=get_text_box_theme("#text_box_30_horizcenter"),
+            manager=MANAGER,
+            anchors={
+                "top_target": self.volume_elements["typing_sounds_text"],
+                "centerx": "centerx",
+            },
+        )
+        self.checkboxes["dialogue_cat_voices"] = UICheckbox(
+            position=(20, 7),
+            container=None,
+            tool_tip_text="settings.dialogue_cat_voices_tooltip",
+            anchors={
+                "top_target": self.volume_elements["typing_sounds_text"],
+                "left_target": self.volume_elements["cat_voices_text"],
+            },
+            check=game_setting_get("dialogue_cat_voices", default=True),
+            manager=MANAGER,
+        )
         # ---
 
     def update_ambiance_volume_indicator(self):

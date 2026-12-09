@@ -536,7 +536,10 @@ class TalkScreen(Screens):
                     and not action_line
                     and game_setting_get("dialogue_typing_sound")
                 ):
-                    game.audio.sound.play("dialogue_type_classic_high")
+                    # BUTTERGEN: the speaking cat's own voice (furbydoc's suggestion)
+                    from scripts import cat_voices
+
+                    game.audio.sound.play(cat_voices.sound_for(self.speaking_cat))
         # the end of the line
         if self.text_index == len(self.text_frames) - 1:
             if self.frame_index == len(self.text_frames[self.text_index]) - 1:
