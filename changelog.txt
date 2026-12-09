@@ -4,6 +4,7 @@ A development build, so keep a copy of your saves folder before playing.
 
 Fixes:
 - When a cat hired another cat to kill for them, only the one who hired them was a murderer. The cat who did the killing is one now too, loses honor for it, and is found out along with them (a player report)
+- Loners, rogues and kittypets getting better (like healing after a litter) showed up in the Clan's moon events (a player report)
 
 <strong>Buttergen v0.4-dev.27</strong>
 
