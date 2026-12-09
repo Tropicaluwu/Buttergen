@@ -67,12 +67,18 @@ def _cooldown_text(cat, t) -> str:
     return text.replace("%{moons}", str(moons)).replace("%{moon_word}", word)
 
 
+def too_young(cat) -> bool:
+    """the age rule of check_if_can_have_kits"""
+    from scripts.cat.enums import CatAge
+
+    return cat.age in (CatAge.NEWBORN, CatAge.KITTEN, CatAge.ADOLESCENT) or cat.moons < 15
+
+
 def _cat_reason(cat, t) -> str:
     """why the cat itself can't have kits right now, in the order check_if_can_have_kits checks"""
-    from scripts.cat.enums import CatAge
     from scripts.events_module.pregnancy.check_parents import check_parent_rank
 
-    if cat.age in (CatAge.NEWBORN, CatAge.KITTEN, CatAge.ADOLESCENT) or cat.moons < 15:
+    if too_young(cat):
         return t["young"]
     if "pregnant" in cat.temporary_conditions or cat.ID in game.clan.pregnancy_data:
         return t["pregnant"]
@@ -88,12 +94,18 @@ def _cat_reason(cat, t) -> str:
 
 
 def _mate_reason(cat, t) -> str:
-    """if every living mate had kits too recently, the first one's wait (kits need both parents ready)"""
+    """if every living mate had kits too recently, the first one's wait (kits need both parents ready).
+    The same if every living mate is too young (player report: it only said so on the young cat's profile)"""
     from scripts.cat.cats import Cat
 
     mates = [m for m in (Cat.fetch_cat(i) for i in cat.mate) if m and not m.dead]
     if mates and all(m.birth_cooldown for m in mates):
         return _cooldown_text(mates[0], t)
+    if mates and all(too_young(m) for m in mates):
+        you = game.clan.your_cat if game.clan else None
+        if mates[0] is you:
+            return t["young_mate_you"]
+        return t["young_mate"].replace("%{name}", str(mates[0].name))
     return ""
 
 

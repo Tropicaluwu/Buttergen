@@ -9,6 +9,7 @@ Fixes:
 - When a cat hired another cat to kill for them, only the one who hired them was a murderer. The cat who did the killing is one now too, loses honor for it, and is found out along with them (a player report)
 - Loners, rogues and kittypets getting better (like healing after a litter) showed up in the Clan's moon events (a player report)
 - Moving another Clan's deputy or leader into the player's Clan kept their rank, so the Clan had two deputies or leaders. They start over as a warrior now, like when joining any other Clan (a player report)
+- Try for kits on a cat whose mate is too young (under 15 moons) didn't say why no kits came. It says so now (a player report)
 
 <strong>Buttergen v0.4-dev.27</strong>
 
