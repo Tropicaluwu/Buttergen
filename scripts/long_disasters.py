@@ -122,12 +122,12 @@ def _harm(d):
 def on_skip():
     if not game.clan:
         return
-    state = current()
+    state = current() or {}
     if not on():
         game.clan.long_disaster = None
         return
     disasters = all_disasters()
-    if state is None:
+    if not state:
         chance = START_CHANCE * (CRUEL_START if _cruel() else 1)
         if random() >= chance:
             return

@@ -505,7 +505,7 @@ class PatrolScreen(Screens):
         elif event.ui_element == self.elements.get("rel_detail"):
             RelChangeDetailWindow(self.rel_results)
         elif event.ui_element == self.elements.get("explore_talk"):
-            cat = self.patrol_obj.explore["talk"]
+            cat = (getattr(self.patrol_obj, "explore", None) or {}).get("talk")
             self.in_progress_data = None
             explore_patrol.talk_return["screen"] = GameScreen.PATROL
             switch_set_value(Switch.cat, cat.ID)
@@ -1497,7 +1497,7 @@ class PatrolScreen(Screens):
         self.elements["antagonize"].hide()
 
         # BUTTERGEN: caught exploring, one of their patrol has words with the player's cat
-        explore = getattr(self.patrol_obj, "explore", None)
+        explore = getattr(self.patrol_obj, "explore", None) or {}
         if explore and explore.get("talk") is not None:
             self.elements["explore_talk"] = UISurfaceImageButton(
                 ui_scale(pygame.Rect((550, 433), (172, 30))),

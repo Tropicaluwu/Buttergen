@@ -312,9 +312,10 @@ class MakeClanScreenBase(Screens):
         if _clan_name_exists(save_id):
             save_id = _generate_unique_clan_name(save_id)
 
-        info = self.clan_info.get_dict()
-        code_rules = info.pop("code_rules", {})
-        start = info.pop("protag_start", "random")
+        # Buttergen's own picks don't go into Clan(): they're set on the Clan after create_clan
+        info = {k: v for k, v in self.clan_info.get_dict().items() if k not in ("code_rules", "protag_start")}
+        code_rules = self.clan_info.code_rules
+        start = self.clan_info.protag_start
         game.clan = Clan(
             save_id=save_id,
             **info,

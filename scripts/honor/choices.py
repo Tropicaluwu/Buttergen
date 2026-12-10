@@ -51,7 +51,7 @@ def _clan(name):
 
 def pending():
     """the choice waiting for you, or None"""
-    c = getattr(game.clan, "code_choice", None) if game.clan else None
+    c = (getattr(game.clan, "code_choice", None) if game.clan else None) or {}
     if not c:
         return None
     gone = (

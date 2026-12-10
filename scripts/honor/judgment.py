@@ -316,7 +316,7 @@ def apply(cat, judge_cat, step, clan_push=0, level=None):
 
 def sentence(cat):
     """the timed sentence the cat is serving, or None"""
-    s = getattr(cat, "code_sentence", None)
+    s = getattr(cat, "code_sentence", None) or {}
     if s and game.clan and s.get("until", 0) > game.clan.age:
         return s
     return None

@@ -74,7 +74,7 @@ def reason(action: str) -> str:
     return i18n.t(f"screens.play_as_cat.{'mediation' if action == 'mediate' else action}")
 
 
-class _Locked:
+class _LockedMixin:
     """a disabled button that still shows its tooltip (like UIReasonButton)"""
 
     def can_hover(self) -> bool:
@@ -104,14 +104,14 @@ _classes = {}
 
 def _lockable(button):
     cls = type(button)
-    if issubclass(cls, _Locked):
+    if issubclass(cls, _LockedMixin):
         return
     from scripts.ui.elements.reason_button import UIReasonButton
 
     if isinstance(button, UIReasonButton):
         return
     if cls not in _classes:
-        _classes[cls] = type("PlayAsCat" + cls.__name__, (_Locked, cls), {})
+        _classes[cls] = type("PlayAsCat" + cls.__name__, (_LockedMixin, cls), {})
     button.__class__ = _classes[cls]
 
 
