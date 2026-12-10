@@ -13,6 +13,7 @@ Fixes:
 - Other Clans' healers at the Moonplace crashed the game when the Clan's modded suffixes were off (a player report)
 - Visions, dreams and signs in some patrols, thoughts and events could show a broken pronoun tag instead of the cat's pronoun (a player report, a Clangen bug)
 - Cruel Season founding cards (like Small Paws) changed every other Clan too in multiclan, so they all started as kits with no leader. They only change the player's Clan now (a player report)
+- Renaming, adding or removing another Clan didn't change the Clan list that opens over the Clan's name at the top until the game was reloaded (a player report)
 
 <strong>Buttergen v0.4-dev.27</strong>
 

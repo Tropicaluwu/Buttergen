@@ -294,6 +294,11 @@ class OtherClanEditorWindow(EditorWindowBase):
             clan.chosen_symbol = draft["symbol"]
             clan.temperament = tuple(draft["temper"])
             clan.reputation = int(draft["rep"])
+        if getattr(game.clan, "clancount", "singleclan") == "multiclan":
+            # the Clan name dropdown at the top keeps the names it was made with
+            from scripts.screens.screens_core.screens_core import rebuild_top_menu_buttons
+
+            rebuild_top_menu_buttons()
         self.kill()
 
     def process_event(self, event):
