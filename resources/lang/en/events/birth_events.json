@@ -495,7 +495,7 @@
     },
     "birth_thunderpath": {
         "gen": [
-            "{cap_insert} are found beside a roaring thunderpath, wet and shivering, right where Twolegs left you. A patrol carries you home to the nursery. You're safe now, y_c."
+            "{cap_insert} are found beside a roaring Thunderpath, wet and shivering, right where Twolegs left you. A patrol carries you home to the nursery. You're safe now, y_c."
         ],
         "clan": [],
         "rogue_group": [],
@@ -505,7 +505,7 @@
     },
     "birth_thunderpath_parent": {
         "gen": [
-            "Twolegs leave m_c and {insert} beside a thunderpath and drive away. A patrol finds you all, and c_n takes you in. m_c curls around you in the strange new nursery. You're safe now, y_c."
+            "Twolegs leave m_c and {insert} beside a Thunderpath and drive away. A patrol finds you all, and c_n takes you in. m_c curls around you in the strange new nursery. You're safe now, y_c."
         ],
         "clan": [],
         "rogue_group": [],
