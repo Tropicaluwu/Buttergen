@@ -11,6 +11,7 @@ Fixes:
 - Moving another Clan's deputy or leader into the player's Clan kept their rank, so the Clan had two deputies or leaders. They start over as a warrior now, like when joining any other Clan (a player report)
 - Try for kits on a cat whose mate is too young (under 15 moons) didn't say why no kits came. It says so now (a player report)
 - Other Clans' healers at the Moonplace crashed the game when the Clan's modded suffixes were off (a player report)
+- Visions, dreams and signs in some patrols, thoughts and events could show {PRONOUN/cat_tag/poss} instead of the cat's pronoun (a player report, a Clangen bug)
 
 <strong>Buttergen v0.4-dev.27</strong>
 
