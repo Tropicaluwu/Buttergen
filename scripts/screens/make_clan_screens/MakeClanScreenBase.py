@@ -74,6 +74,8 @@ class ClanInfo:
     clan_age: str = "new"
     # BUTTERGEN: the warrior code page's ticks, rule --> followed
     code_rules: dict = field(default_factory=dict)
+    # BUTTERGEN: the player's cat's Start (scripts/protag_start.py)
+    protag_start: str = "random"
     def __getitem__(self, name):
         return getattr(self, name)
 
@@ -99,6 +101,7 @@ class ClanInfo:
         self.starting_size = "small"
         self.clan_age = "new"
         self.code_rules = {}
+        self.protag_start = "random"
 
     def clear_cats(self):
         self.leader = None
@@ -129,6 +132,7 @@ class ClanInfo:
         self.starting_size = saved_info["starting_size"]
         self.clan_age = saved_info["clan_age"]
         self.code_rules = saved_info.get("code_rules", {})
+        self.protag_start = saved_info.get("protag_start", "random")
 
     def get_dict(self) -> dict:
         """
@@ -151,6 +155,7 @@ class ClanInfo:
             "starting_size": self.starting_size,
             "clan_age": self.clan_age,
             "code_rules": self.code_rules,
+            "protag_start": self.protag_start,
             "boosted_genes": self.boosted_genes,
         }
 
@@ -309,6 +314,7 @@ class MakeClanScreenBase(Screens):
 
         info = self.clan_info.get_dict()
         code_rules = info.pop("code_rules", {})
+        start = info.pop("protag_start", "random")
         game.clan = Clan(
             save_id=save_id,
             **info,
@@ -325,6 +331,10 @@ class MakeClanScreenBase(Screens):
                 set_clan_setting(rule, followed)
             save_clan_settings()
         EventsScreen.current_clan = None
+        # BUTTERGEN: read at the player's cat's birth
+        from scripts import protag_start
+
+        protag_start.pick(start)
 
         game.cur_events_list.clear()
         game.herb_events_list.clear()

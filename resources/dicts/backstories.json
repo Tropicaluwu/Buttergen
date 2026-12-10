@@ -98,6 +98,21 @@
             "outsider1", "outsider2", "outsider3", "outsider4", "outsider5", "outsider6",
             "guided5", "refugee7", "tragedy_survivor5", "tragedy_survivor6", "wandering_healer3"
         ],
+        "start_abandoned_backstories": [
+            "thunderpath1", "thunderpath2", "thunderpath_parent1", "left_loner1", "left_clan1"
+        ],
+        "start_half_clan_backstories": [
+            "brought_home1", "brought_home2"
+        ],
+        "start_orphaned_backstories": [
+            "stolen_cover1", "healer_kit_cover1"
+        ],
+        "start_stolen_backstories": [
+            "stolen_clan1", "stolen_twoleg1"
+        ],
+        "start_healer_kit_backstories": [
+            "healer_kit1"
+        ],
         "broken_clan_backstories": [
             "broken_clan1", "broken_clan_founder1"
         ],

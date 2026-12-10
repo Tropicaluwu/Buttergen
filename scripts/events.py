@@ -179,6 +179,13 @@ class BirthType(Enum):
     TWO_LONER_PARENTS = "birth_two_loner_parents"
     TWO_ROGUE_PARENTS = "birth_two_rogue_parents"
     MIXED_OUTSIDER_PARENTS = "birth_mixed_outsider_parents"
+    # BUTTERGEN: more starts for the player's cat (scripts/protag_start.py, furbydoc's suggestion)
+    THUNDERPATH = "birth_thunderpath"
+    THUNDERPATH_PARENT = "birth_thunderpath_parent"
+    BROUGHT_HOME = "birth_brought_home"
+    STOLEN = "birth_stolen"
+    LEFT_WITH_CLAN = "birth_left_with_clan"
+    HEALER_KIT = "birth_healer_kit"
 
     def birth_type_weights(self, mc_group=None):
         # Base weights, used as-is for clan MCs
@@ -190,6 +197,11 @@ class BirthType(Enum):
             BirthType.TWO_ADOPTIVE_PARENTS: 3,
             BirthType.ONE_OUTSIDER_PARENT: 2,
             BirthType.TWO_OUTSIDER_PARENTS: 1,
+            BirthType.THUNDERPATH: 1,
+            BirthType.BROUGHT_HOME: 1,
+            BirthType.STOLEN: 1,
+            BirthType.LEFT_WITH_CLAN: 1,
+            BirthType.HEALER_KIT: 1,
         }
 
         # For outsider MCs: replace the generic outsider-parent types with group-specific ones, biased towards parents matching the player cat's group.
@@ -201,6 +213,10 @@ class BirthType(Enum):
         if mc_group in outsider_match:
             del weights[BirthType.ONE_OUTSIDER_PARENT]
             del weights[BirthType.TWO_OUTSIDER_PARENTS]
+            # the new starts are about coming to a Clan
+            for bt in (BirthType.THUNDERPATH, BirthType.BROUGHT_HOME, BirthType.STOLEN,
+                       BirthType.LEFT_WITH_CLAN, BirthType.HEALER_KIT):
+                del weights[bt]
             matching = outsider_match[mc_group]
             for bt in (
                 BirthType.TWO_KITTYPET_PARENTS,
@@ -1743,6 +1759,7 @@ def get_acc_name(acc):
 
 def generate_birth_event():
     """Handles birth event generation and creation of inheritance for your cat"""
+    from scripts import protag_start
 
     # idk how to do weights the real way. dont look at me
     weighted_birth_types = []
@@ -1763,6 +1780,20 @@ def generate_birth_event():
                 weighted_birth_types.append(birthtype)
 
         birth_type = random.choice(weighted_birth_types)
+        # BUTTERGEN: the Start picked at Clan creation (scripts/protag_start.py)
+        start = protag_start.picked()
+        if start != protag_start.RANDOM and game.clan.your_cat.status.is_clancat:
+            birth_type = {
+                protag_start.CLANBORN: BirthType.TWO_PARENTS,
+                protag_start.ABANDONED: random.choice(
+                    [BirthType.NO_PARENTS, BirthType.ONE_ADOPTIVE_PARENT, BirthType.TWO_ADOPTIVE_PARENTS]
+                ),
+                protag_start.THUNDERPATH: BirthType.THUNDERPATH,
+                protag_start.BROUGHT: BirthType.BROUGHT_HOME,
+                protag_start.STOLEN: BirthType.STOLEN,
+                protag_start.LEFT: BirthType.LEFT_WITH_CLAN,
+                protag_start.HEALER_KIT: BirthType.HEALER_KIT,
+            }[start]
     # debug
     # birth_type = BirthType.TWO_PARENTS
 
@@ -1793,8 +1824,13 @@ def generate_birth_event():
         return kits
     
     made_up_parents = []
+    # BUTTERGEN: a stolen kit's or a healer's secret kit's real parents, not in the family tree yet
+    hidden_parents = []
+    # BUTTERGEN: a Start the player picked keeps its promise: if no Clan cat could be the parent, the
+    # parent is made up (made-up parents' genes are matched to the kit)
+    chosen_start = protag_start.picked() if game.clan.your_cat.status.is_clancat else protag_start.RANDOM
 
-    def generate_outsider_parent(group=None, mate=None, dead=False, arrived=False):
+    def generate_outsider_parent(group=None, mate=None, dead=False, arrived=False, rank=None):
         """
         Generates an outsider parent for the MC
 
@@ -1802,6 +1838,7 @@ def generate_birth_event():
         :param mate: The Cat object of the first parent, if there is one.
         :param dead: If the parent is dead before MC is born.
         :param arrived: If the parent comes to the Clan from outside with the MC (the one outsider parent birth).
+        :param rank: BUTTERGEN: the parent's rank, instead of a random one for the group.
         """
         if group:
             parent_group = group
@@ -1868,7 +1905,7 @@ def generate_birth_event():
             },
         }
 
-        parent1_rank = random.choice(attribute_dict[parent_group]["possible_ranks"])
+        parent1_rank = rank or random.choice(attribute_dict[parent_group]["possible_ranks"])
         parent1_outside = attribute_dict[parent_group]["outside"]
         parent1_social = attribute_dict[parent_group]["cat_social"]
         parent1_backstory = random.choice(attribute_dict[parent_group]["possible_backstories"])
@@ -1956,7 +1993,8 @@ def generate_birth_event():
             BirthType.ONE_ADOPTIVE_PARENT,
             BirthType.TWO_ADOPTIVE_PARENTS,
         )
-        if birth_type in clan_parent_types and pick_valid_parent(adoptive=True) is None:
+        if (birth_type in clan_parent_types and pick_valid_parent(adoptive=True) is None
+                and chosen_start != protag_start.CLANBORN):
             birth_type = BirthType.NO_PARENTS
 
         if birth_type in [BirthType.NO_PARENTS, BirthType.ALONE]:
@@ -1975,11 +2013,25 @@ def generate_birth_event():
 
         elif birth_type == BirthType.TWO_PARENTS:
             parent1 = pick_valid_parent()
+            if not parent1 and chosen_start == protag_start.CLANBORN:
+                # BUTTERGEN: picked Clanborn, but nobody in the Clan fits: two Clan cats who do
+                parent1 = generate_outsider_parent(group=CatGroup.PLAYER_CLAN_ID, dead=False, rank=CatRank.WARRIOR)
+                parent2 = generate_outsider_parent(group=CatGroup.PLAYER_CLAN_ID, mate=parent1, dead=False,
+                                                   rank=CatRank.WARRIOR)
+                parent1.set_mate(parent2)
+                init_all_relationships(parent1)
+                init_all_relationships(parent2)
+                return birth_type, parent1, parent2, []
             if not parent1:
                 # nobody in the Clan could have had your cat
                 birth_type = BirthType.NO_PARENTS
                 return birth_type, generate_outsider_parent(dead=True), None, []
             parent2 = pick_valid_parent(parent1)
+            if not parent2 and chosen_start == protag_start.CLANBORN:
+                # BUTTERGEN: picked Clanborn: the other parent is a Clan cat who fits
+                parent2 = generate_outsider_parent(group=CatGroup.PLAYER_CLAN_ID, mate=parent1, dead=False,
+                                                   rank=CatRank.WARRIOR)
+                init_all_relationships(parent2)
             if parent2 and parent2.ID not in parent1.mate:
                 parent1.set_mate(parent2)
             elif not parent2:
@@ -2070,6 +2122,96 @@ def generate_birth_event():
             init_all_relationships(parent1)
             init_all_relationships(parent2)
 
+        # BUTTERGEN: the new starts (scripts/protag_start.py). Each falls back to no parents if the
+        # Clan has nobody who fits
+        elif birth_type in (BirthType.THUNDERPATH, BirthType.THUNDERPATH_PARENT):
+            if random.random() < protag_start.PARENT_COMES:
+                # the kittypet parent was dumped too, and joins the Clan
+                birth_type = BirthType.THUNDERPATH_PARENT
+                parent1 = generate_outsider_parent(group=CatGroup.PLAYER_CLAN_ID, dead=False, arrived=True)
+                parent1.backstory = "thunderpath_parent1"
+                init_all_relationships(parent1)
+            else:
+                # the kittypet parent is still with the Twolegs who dumped the litter
+                birth_type = BirthType.THUNDERPATH
+                parent1 = generate_outsider_parent(group=CatGroup.HOUSEHOLD_ID, dead=False)
+
+        elif birth_type == BirthType.BROUGHT_HOME:
+            parent1 = pick_valid_parent()
+            if parent1:
+                parent2 = generate_outsider_parent(
+                    group=random.choice(
+                        [CatGroup.LONER_GROUP_ID, CatGroup.HOUSEHOLD_ID, CatGroup.ROGUE_GROUP_ID]
+                    ),
+                    mate=parent1,
+                    dead=False,
+                )
+                init_all_relationships(parent2)
+            else:
+                birth_type = BirthType.NO_PARENTS
+                parent1 = generate_outsider_parent(dead=True)
+
+        elif birth_type == BirthType.STOLEN:
+            thief = pick_valid_parent(adoptive=True)
+            if thief:
+                clans = list(game.clan.all_other_clans)
+                clan = random.choice(clans) if clans and random.random() < protag_start.FROM_CLAN else None
+                if clan:
+                    real = protag_start.other_clan_family(clan)
+                    made_up_parents.extend(real)
+                    if not real:
+                        # single Clan mode: nobody to meet over there
+                        real = [generate_outsider_parent(dead=True)]
+                else:
+                    real = [generate_outsider_parent(group=CatGroup.HOUSEHOLD_ID, dead=False)]
+                    real.append(generate_outsider_parent(group=CatGroup.HOUSEHOLD_ID, mate=real[0], dead=False))
+                    real[0].set_mate(real[1])
+                hidden_parents.extend(real)
+                adoptive_parents = [thief.ID]
+                protag_start.record()["kind"] = protag_start.STOLEN
+                protag_start.note_stolen(game.clan.your_cat, thief, clan, real)
+            else:
+                birth_type = BirthType.NO_PARENTS
+                parent1 = generate_outsider_parent(dead=True)
+
+        elif birth_type == BirthType.LEFT_WITH_CLAN:
+            clans = list(game.clan.all_other_clans)
+            family = []
+            if clans and random.random() < protag_start.LEFT_BY_CLAN:
+                family = protag_start.other_clan_family(random.choice(clans))
+                made_up_parents.extend(family)
+            if not family:
+                family = [generate_outsider_parent(group=CatGroup.LONER_GROUP_ID, dead=False)]
+                family.append(generate_outsider_parent(group=CatGroup.LONER_GROUP_ID, mate=family[0], dead=False))
+                family[0].set_mate(family[1])
+            parent1, parent2 = family
+            init_all_relationships(parent1)
+            init_all_relationships(parent2)
+
+        elif birth_type == BirthType.HEALER_KIT:
+            healer = protag_start.healer_parent(game.clan.your_cat, could_be_parents)
+            if not healer:
+                # no healer could be the parent: a healer who could
+                healer = generate_outsider_parent(group=CatGroup.PLAYER_CLAN_ID, dead=False,
+                                                  rank=CatRank.MEDICINE_CAT)
+                init_all_relationships(healer)
+                hidden_parents.append(healer)
+            foster = protag_start.foster_for(healer) if healer else None
+            if healer and foster:
+                real = [healer]
+                if not get_clan_setting("single parentage"):
+                    # the other parent is nobody the Clan knows
+                    other = generate_outsider_parent(dead=True)
+                    real.append(other)
+                    hidden_parents.append(other)
+                adoptive_parents = [foster.ID]
+                protag_start.record()["kind"] = protag_start.HEALER_KIT
+                protag_start.note_healer_kit(game.clan.your_cat, healer, foster)
+                protag_start.record()["parents"] = [c.ID for c in real]
+            else:
+                birth_type = BirthType.NO_PARENTS
+                parent1 = generate_outsider_parent(dead=True)
+
         return birth_type, parent1, parent2, adoptive_parents
 
     def handle_backstory(siblings):
@@ -2134,6 +2276,21 @@ def generate_birth_event():
             backstory = "clanborn"
         elif birth_type == BirthType.ONE_OUTSIDER_PARENT:
             backstory = "outsider1"
+        # BUTTERGEN: the new starts. A stolen kit and a healer's kit start with the Clan's version
+        elif birth_type == BirthType.THUNDERPATH:
+            backstory = random.choice(["thunderpath1", "thunderpath2"])
+        elif birth_type == BirthType.THUNDERPATH_PARENT:
+            backstory = "thunderpath_parent1"
+        elif birth_type == BirthType.BROUGHT_HOME:
+            backstory = random.choice(["brought_home1", "brought_home2"])
+        elif birth_type == BirthType.STOLEN:
+            backstory = "stolen_cover1"
+        elif birth_type == BirthType.LEFT_WITH_CLAN:
+            family = Cat.fetch_cat(game.clan.your_cat.parent1)
+            in_a_clan = family and family.status.group and family.status.group.is_any_clan_group()
+            backstory = "left_clan1" if in_a_clan else "left_loner1"
+        elif birth_type == BirthType.HEALER_KIT:
+            backstory = "healer_kit_cover1"
         elif birth_type == BirthType.TWO_KITTYPET_PARENTS:
             backstory = random.choice(
                 ["kittypet1", "kittypet2", "kittypet3", "kittypet4", "kittypet5"]
@@ -2221,6 +2378,13 @@ def generate_birth_event():
             BirthType.TWO_ROGUE_PARENTS: [parent1, parent2],
             BirthType.MIXED_OUTSIDER_PARENTS: [parent1, parent2],
             BirthType.ALONE: [parent1, None],
+            # BUTTERGEN: the new starts
+            BirthType.THUNDERPATH: [None, None],
+            BirthType.THUNDERPATH_PARENT: [parent1, None],
+            BirthType.BROUGHT_HOME: [parent1, parent2],
+            BirthType.STOLEN: [Cat.fetch_cat(adoptive_parents[0]) if adoptive_parents else None, None],
+            BirthType.LEFT_WITH_CLAN: [parent1, parent2],
+            BirthType.HEALER_KIT: [Cat.fetch_cat(adoptive_parents[0]) if adoptive_parents else None, None],
         }
         # this sucks
 
@@ -2276,12 +2440,14 @@ def generate_birth_event():
 
     birth_type, parent1, parent2, adoptive_parents = get_parents(birth_type)
     match_parents_to_kit(
-        game.clan.your_cat, [p for p in (parent1, parent2) if p in made_up_parents]
+        game.clan.your_cat, [p for p in (parent1, parent2, *hidden_parents) if p in made_up_parents]
     )
-    match_breeds_to_kit(game.clan.your_cat, (parent1, parent2), made_up_parents)
+    match_breeds_to_kit(game.clan.your_cat, (parent1, parent2, *hidden_parents), made_up_parents)
+    # BUTTERGEN: a stolen kit, a kit left with the Clan and a healer's secret kit come alone
+    no_littermates = birth_type in (BirthType.STOLEN, BirthType.LEFT_WITH_CLAN, BirthType.HEALER_KIT)
     siblings = (
         create_siblings(parent1, parent2, adoptive_parents)
-        if random.randint(1, 4) != 1
+        if random.randint(1, 4) != 1 and not no_littermates
         else []
     )
     handle_inheritance(parent1, parent2, adoptive_parents, siblings)

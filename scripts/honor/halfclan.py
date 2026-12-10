@@ -557,6 +557,10 @@ def _mate_learns(litter):
 def came_out(cat, key, other_clan=None):
     """called for every misdeed that comes out (witness.came_out)"""
     from scripts.honor import healer
+    from scripts import protag_start
+
+    # the player's cat's own start: the cat who took them, or their healer parent
+    protag_start.came_out(cat, key)
 
     if key == STEAL_ACT:
         _out_now[(cat.ID, key)] = game.clan.age

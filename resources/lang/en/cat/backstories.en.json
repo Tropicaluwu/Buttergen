@@ -210,6 +210,23 @@
         "current_rogue3": "m_c is part of a small rogue group that holds their own corner of the territory through tooth and claw.",
         "current_rogue4": "m_c learned early that the world wouldn't give {PRONOUN/m_c/object} anything, and {PRONOUN/m_c/subject} {VERB/m_c/have/has} been taking it for {PRONOUN/m_c/self} ever since.",
         "current_rogue5": "m_c is a rogue with a reputation that precedes {PRONOUN/m_c/object} — other cats know to stay out of {PRONOUN/m_c/poss} way.",
-        "current_rogue6": "m_c was driven out of {PRONOUN/m_c/poss} old home, and now {PRONOUN/m_c/subject} {VERB/m_c/wander/wanders}, using {PRONOUN/m_c/poss} claws against any who get too close."
+        "current_rogue6": "m_c was driven out of {PRONOUN/m_c/poss} old home, and now {PRONOUN/m_c/subject} {VERB/m_c/wander/wanders}, using {PRONOUN/m_c/poss} claws against any who get too close.",
+        "start_abandoned_backstories": "abandoned as a kitten",
+        "start_half_clan_backstories": "half-Clan roots",
+        "start_orphaned_backstories": "orphaned as a kitten",
+        "start_stolen_backstories": "stolen as a kitten",
+        "start_healer_kit_backstories": "a healer's secret kit",
+        "thunderpath1": "m_c was found beside a thunderpath as a tiny kit, dumped there by Twolegs. The Clan took {PRONOUN/m_c/object} in.",
+        "thunderpath2": "Twolegs left m_c in a box beside a thunderpath. A patrol heard {PRONOUN/m_c/poss} cries over the roar of the monsters and carried {PRONOUN/m_c/object} home.",
+        "thunderpath_parent1": "m_c and {PRONOUN/m_c/poss} kittypet parent were dumped beside a thunderpath by Twolegs. The Clan took them both in.",
+        "brought_home1": "m_c's other parent never belonged to a Clan. When m_c was born, {PRONOUN/m_c/poss} Clan parent carried the litter home to be raised in camp.",
+        "brought_home2": "m_c was born far from camp, to a Clan cat and a cat from beyond the borders. {PRONOUN/m_c/poss/CAP} Clan parent brought {PRONOUN/m_c/object} home before {PRONOUN/m_c/subject} could open {PRONOUN/m_c/poss} eyes.",
+        "stolen_cover1": "m_c was found alone near the border as a newborn kit, and the Clan raised {PRONOUN/m_c/object} as its own.",
+        "stolen_clan1": "m_c was stolen from another Clan as a newborn kit. {PRONOUN/m_c/poss/CAP} real family still lives across the border.",
+        "stolen_twoleg1": "m_c was taken from a Twoleg nest as a tiny kit and raised in the Clan as if {PRONOUN/m_c/subject} had always belonged there.",
+        "left_loner1": "m_c's family were loners who couldn't feed another mouth. They left {PRONOUN/m_c/object} at the edge of camp, hoping the Clan would give {PRONOUN/m_c/object} a better life.",
+        "left_clan1": "m_c's family in another Clan couldn't keep {PRONOUN/m_c/object}, and carried {PRONOUN/m_c/object} across the border to be raised here.",
+        "healer_kit_cover1": "m_c was taken in by a Clanmate as a newborn kit. Nobody ever said who {PRONOUN/m_c/poss} real parents were.",
+        "healer_kit1": "m_c was born in secret to a healer, and given to a Clanmate to raise so the healer could stay a healer."
     }
 }

@@ -492,5 +492,65 @@
         "none": [
             "{cap_insert} are born to m_c and r_c, two outsiders whose paths shouldn't have crossed. They built a little den far from any group of cats, and they built it for you."
         ]
+    },
+    "birth_thunderpath": {
+        "gen": [
+            "{cap_insert} are found beside a roaring thunderpath, wet and shivering, right where Twolegs left you. A patrol carries you home to the nursery. You're safe now, y_c."
+        ],
+        "clan": [],
+        "rogue_group": [],
+        "loner_group": [],
+        "kittypet": [],
+        "none": []
+    },
+    "birth_thunderpath_parent": {
+        "gen": [
+            "Twolegs leave m_c and {insert} beside a thunderpath and drive away. A patrol finds you all, and c_n takes you in. m_c curls around you in the strange new nursery. You're safe now, y_c."
+        ],
+        "clan": [],
+        "rogue_group": [],
+        "loner_group": [],
+        "kittypet": [],
+        "none": []
+    },
+    "birth_brought_home": {
+        "gen": [
+            "{cap_insert} are born far from camp, where r_c lives. Before your eyes are even open, m_c carries you home to c_n, one kit at a time. Welcome to the Clan, y_c."
+        ],
+        "clan": [],
+        "rogue_group": [],
+        "loner_group": [],
+        "kittypet": [],
+        "none": []
+    },
+    "birth_stolen": {
+        "gen": [
+            "m_c comes back to camp at dawn with {insert} held gently in {PRONOUN/m_c/poss} jaws, and says you were found alone by the border. The Clan makes room for you in the nursery. Welcome home, y_c."
+        ],
+        "clan": [],
+        "rogue_group": [],
+        "loner_group": [],
+        "kittypet": [],
+        "none": []
+    },
+    "birth_left_with_clan": {
+        "gen": [
+            "m_c leaves {insert} at the edge of camp with one last lick, and slips away before anyone can ask questions. c_n takes you in. Welcome to your new home, y_c."
+        ],
+        "clan": [],
+        "rogue_group": [],
+        "loner_group": [],
+        "kittypet": [],
+        "none": []
+    },
+    "birth_healer_kit": {
+        "gen": [
+            "m_c brings {insert} into the nursery in the dead of night and won't say where you came from. {PRONOUN/m_c/subject/CAP} {VERB/m_c/curl/curls} around you as if you were {PRONOUN/m_c/poss} own. Welcome to the world, y_c."
+        ],
+        "clan": [],
+        "rogue_group": [],
+        "loner_group": [],
+        "kittypet": [],
+        "none": []
     }
 }

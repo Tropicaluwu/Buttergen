@@ -4,6 +4,7 @@ A development build, so keep a copy of your saves folder before playing.
 
 New:
 - Cat voices: a cat's typing sound fits them. Kits squeak, and grown cats sound deeper the bigger they are. Turn it off with Cat voices in the audio settings to go back to one sound for everyone (furbydoc's suggestion)
+- Starts: pick how the player's cat came to the Clan when naming them. Clanborn, Abandoned or orphaned, Found by the thunderpath, Brought home by a parent, Stolen as a kit, Left with the Clan, or A healer's secret kit, or leave it Random. A stolen kit and a healer's secret kit don't know the truth, and it may come out later (furbydoc's suggestion)
 - Queens come first when orphaned kits need a home: a queen on the patrol that found them takes them in before other cats, and any queen may adopt an orphan at the moon, mate or no mate. Queens could always adopt; only healers need Healers may adopt on (tanglethekittypet's suggestion)
 - Brought up to date with Genemod (December 8, 2026): Cruel Season cards that only allow kits in some seasons (Newleaf Kits, Greenleaf Kits, Leaf-fall Kits, Leaf-bare Kits, Anestrus), cats nursing kits stay off patrols unless queen patrols are allowed, older cats have big litters less often, and Survival Of The Fittest is now called Earn Your Keep
 

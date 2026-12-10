@@ -234,6 +234,8 @@ class Clan:
         self.code_heart = {}
         # kits with a parent outside the Clan, and cats looking for their birth family (scripts/honor/halfclan.py)
         self.code_kits = {}
+        # BUTTERGEN: how the player's cat came to the Clan (scripts/protag_start.py)
+        self.protag_start = {}
         # what changed since the last skip, and recent deaths (scripts/feelings.py)
         self.feelings = {}
         # let your cat decide: cat ID --> the moon they decided not to retire
@@ -1194,6 +1196,7 @@ class Clan:
             "code_switch": self.code_switch,
             "code_heart": self.code_heart,
             "code_kits": self.code_kits,
+            "protag_start": self.protag_start,
             "feelings": self.feelings,
             "decide_retire_no": self.decide_retire_no,
             "custom_pronouns": self.custom_pronouns,
@@ -1815,6 +1818,7 @@ class Clan:
         game.clan.code_switch = dict(clan_data.get("code_switch") or {})
         game.clan.code_heart = dict(clan_data.get("code_heart") or {})
         game.clan.code_kits = dict(clan_data.get("code_kits") or {})
+        game.clan.protag_start = dict(clan_data.get("protag_start") or {})
         game.clan.feelings = dict(clan_data.get("feelings") or {})
         game.clan.decide_retire_no = dict(clan_data.get("decide_retire_no") or {})
 

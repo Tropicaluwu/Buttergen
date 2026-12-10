@@ -1,0 +1,24 @@
+{
+    "start_label": "Start:",
+    "start_note": "The Clan doesn't know. It may come out later.",
+    "starts": {
+        "random": "Random",
+        "clanborn": "Clanborn",
+        "abandoned": "Abandoned or orphaned",
+        "thunderpath": "Found by the thunderpath",
+        "brought": "Brought home by a parent",
+        "stolen": "Stolen as a kit",
+        "left": "Left with the Clan",
+        "healer_kit": "A healer's secret kit"
+    },
+    "out": {
+        "stolen_clan": "The truth comes out at last: r_c stole m_c from o_c_n as a newborn kit. m_c's real family has been across the border all along.",
+        "stolen_twoleg": "The truth comes out at last: r_c took m_c from a Twoleg nest as a tiny kit.",
+        "healer_kit": "Whispers spread through camp: m_c is r_c's kit. The healer hid the litter and gave m_c to a Clanmate to raise."
+    },
+    "alone": {
+        "stolen_clan": "You overhear r_c whispering to {PRONOUN/r_c/self} about the night {PRONOUN/r_c/subject} carried you away from o_c_n. Your real family has been across the border all along.",
+        "stolen_twoleg": "You find an old scrap of Twoleg collar buried under r_c's nest. When you ask about it, {PRONOUN/r_c/subject} can't meet your eyes. You were never found by the border at all.",
+        "healer_kit": "r_c takes you aside, voice shaking. {PRONOUN/r_c/subject/CAP} {VERB/r_c/are/is} your parent. {PRONOUN/r_c/subject/CAP} gave you away so {PRONOUN/r_c/subject} could stay the Clan's healer."
+    }
+}
