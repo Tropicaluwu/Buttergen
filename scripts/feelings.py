@@ -335,7 +335,8 @@ def _jealousy_over(cat, j) -> bool:
     if why == "mentor":
         return j.get("extra") != cat.mentor
     if why == "sibling":
-        return not cat.status.rank.is_any_apprentice_rank()
+        # older saves: a healer or mediator apprentice could be jealous of a mediator or healer
+        return cat.status.rank != CatRank.APPRENTICE or other.status.rank != CatRank.WARRIOR
     if why == "role":
         return _want_done(cat, {"kind": j.get("extra")})
     return False
@@ -439,9 +440,12 @@ def _changes():
             continue
         cat = Cat.fetch_cat(cat_id)
         data(cat)["happy"] = clan.age
+        # the line says "became a warrior first": only a warrior, and only a sibling on the same path
+        if rank != str(CatRank.WARRIOR):
+            continue
         for sib_id in cat.get_siblings():
             sib = Cat.fetch_cat(sib_id)
-            if _alive_in_clan(sib) and sib.status.rank.is_any_apprentice_rank() and abs(sib.moons - cat.moons) <= 1:
+            if _alive_in_clan(sib) and sib.status.rank == CatRank.APPRENTICE and abs(sib.moons - cat.moons) <= 1:
                 _maybe_jealous(sib, cat, "sibling")
     # deaths, for grieving
     died = [i for i in old.get("alive", []) if i not in new["alive"]]

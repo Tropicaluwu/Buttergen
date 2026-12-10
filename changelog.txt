@@ -15,6 +15,7 @@ Fixes:
 - Cruel Season founding cards (like Small Paws) changed every other Clan too in multiclan, so they all started as kits with no leader. They only change the player's Clan now (a player report)
 - Renaming, adding or removing another Clan didn't change the Clan list that opens over the Clan's name at the top until the game was reloaded (a player report)
 - In a big Clan the camp filled up before the kits were placed, so no kits showed in camp. The player's cat and the high ranks still always show, and everyone else gets a fair turn (a player report)
+- A healer or mediator apprentice could be jealous that a sibling "became a warrior first" when the sibling became a mediator or healer. Only a warrior apprentice gets jealous of a new warrior sibling now, and the wrong ones end (a player report)
 
 <strong>Buttergen v0.4-dev.27</strong>
 
