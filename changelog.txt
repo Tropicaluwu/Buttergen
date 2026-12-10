@@ -4,6 +4,7 @@ A development build, so keep a copy of your saves folder before playing.
 
 New:
 - Cat voices: a cat's typing sound fits them. Kits squeak, and grown cats sound deeper the bigger they are. Turn it off with Cat voices in the audio settings to go back to one sound for everyone (furbydoc's suggestion)
+- Queens come first when orphaned kits need a home: a queen on the patrol that found them takes them in before other cats, and any queen may adopt an orphan at the moon, mate or no mate. Queens could always adopt; only healers need Healers may adopt on (tanglethekittypet's suggestion)
 
 Fixes:
 - When a cat hired another cat to kill for them, only the one who hired them was a murderer. The cat who did the killing is one now too, loses honor for it, and is found out along with them (a player report)

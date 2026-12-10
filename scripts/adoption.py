@@ -53,6 +53,11 @@ def can_adopt(cat, kits) -> bool:
     return not any(k.ID in cat.get_siblings() or k is cat for k in kits)
 
 
+def _is_queen(cat) -> bool:
+    # caring for the Clan's kits is a queen's job: they come first (tanglethekittypet's suggestion)
+    return cat.status.rank == CatRank.QUEEN
+
+
 def _render(text, kit, parent):
     return event_text_adjust(Cat, text, main_cat=kit, random_cat=parent, clan=game.clan)
 
@@ -95,7 +100,8 @@ def _patrol_cat_adopts(kits, cats) -> list:
     takers = [c for c in cats if can_adopt(c, kits)]
     if not takers or random() >= PATROL_CHANCE:
         return []
-    parent = choice(takers)
+    queens = [c for c in takers if _is_queen(c)]
+    parent = choice(queens or takers)
     adopt(parent, kits)
     text = _line("patrol", kits, parent)
     _post(text, [parent, *kits])
@@ -103,7 +109,8 @@ def _patrol_cat_adopts(kits, cats) -> list:
 
 
 def on_moon():
-    """each orphan kit, 1 in 8: a Clanmate who likes them 20+ or has a mate and no kits takes them in"""
+    """each orphan kit, 1 in 8: a Clanmate who likes them 20+, has a mate and no kits, or is a queen
+    takes them in"""
     if not game.clan:
         return
     you = _you()
@@ -116,7 +123,7 @@ def on_moon():
                 continue
             rel = cat.relationships.get(kit.ID)
             like = rel.like if rel else 0
-            wants_kits = bool(cat.mate) and not cat.get_children()
+            wants_kits = (bool(cat.mate) and not cat.get_children()) or _is_queen(cat)
             if like >= LIKE_NEEDED or wants_kits:
                 takers.append((like, cat))
         if not takers:
