@@ -5,6 +5,7 @@ A development build, so keep a copy of your saves folder before playing.
 New:
 - Cat voices: a cat's typing sound fits them. Kits squeak, and grown cats sound deeper the bigger they are. Turn it off with Cat voices in the audio settings to go back to one sound for everyone (furbydoc's suggestion)
 - Queens come first when orphaned kits need a home: a queen on the patrol that found them takes them in before other cats, and any queen may adopt an orphan at the moon, mate or no mate. Queens could always adopt; only healers need Healers may adopt on (tanglethekittypet's suggestion)
+- Brought up to date with Genemod (December 8, 2026): Cruel Season cards that only allow kits in some seasons (Newleaf Kits, Greenleaf Kits, Leaf-fall Kits, Leaf-bare Kits, Anestrus), cats nursing kits stay off patrols unless queen patrols are allowed, older cats have big litters less often, and Survival Of The Fittest is now called Earn Your Keep
 
 Fixes:
 - When a cat hired another cat to kill for them, only the one who hired them was a murderer. The cat who did the killing is one now too, loses honor for it, and is found out along with them (a player report)
@@ -17,6 +18,7 @@ Fixes:
 - Renaming, adding or removing another Clan didn't change the Clan list that opens over the Clan's name at the top until the game was reloaded (a player report)
 - In a big Clan the camp filled up before the kits were placed, so no kits showed in camp. The player's cat and the high ranks still always show, and everyone else gets a fair turn (a player report)
 - A healer or mediator apprentice could be jealous that a sibling "became a warrior first" when the sibling became a mediator or healer. Only a warrior apprentice gets jealous of a new warrior sibling now, and the wrong ones end (a player report)
+- The five season kit cards (new from Genemod) never matched the game's season names, so a Clan with one of them could never have kits
 
 <strong>Buttergen v0.4-dev.27</strong>
 
