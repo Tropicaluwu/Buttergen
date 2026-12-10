@@ -1,3 +1,11 @@
+<strong>Buttergen v0.4-dev.29</strong>
+
+A development build, so keep a copy of your saves folder before playing.
+
+Fixes:
+- A new Clan's cats all had the same founder backstory again; they get the varied ones back (spies, prophecies, former kittypets...), and an established Clan's cats are mostly Clanborn (a Lifegen Genetics player report)
+- In single Clan mode, switching to another Clan's dead cat and reviving it moved the player into that Clan. Other Clans' dead cats can't be picked anymore (a Lifegen Genetics player report)
+
 <strong>Buttergen v0.4-dev.28</strong>
 
 A development build, so keep a copy of your saves folder before playing.

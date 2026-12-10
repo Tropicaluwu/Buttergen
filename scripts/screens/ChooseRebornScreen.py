@@ -451,6 +451,10 @@ class ChooseRebornScreen(Screens):
                 ):
                     valid_mentors.append(cat)
             else:
+                # LG: in single Clan mode, other Clans' dead cats can't be picked; reviving one
+                # moved the player into that Clan
+                if game.clan.clancount != "multiclan" and cat.status.is_other_clancat:
+                    continue
                 if self.current_sublist == "darkforest":
                     if (
                         cat.status.group == CatGroup.DARK_FOREST
