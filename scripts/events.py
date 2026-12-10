@@ -2038,7 +2038,8 @@ def generate_birth_event():
                 parent2 = pick_valid_parent(parent1, adoptive=True)
                 if parent2:
                     birth_type = BirthType.TWO_ADOPTIVE_PARENTS
-                    adoptive_parents = [parent1, parent2]
+                    # LG: IDs, not the cats: the save can't write a cat, so the game closed at the next save
+                    adoptive_parents = [parent1.ID, parent2.ID]
                     parent1 = None
                     parent2 = None
                 else:
