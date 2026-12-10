@@ -2601,8 +2601,8 @@ class OtherClan:
 
             member_amount = get_config("clan_creation.neighbourclan_cats")
             possible_cats, boosted_genes = create_example_cats(
-                majority_rank=get_config("clan_creation.majority_rank"),
-                rank_weights=get_config("clan_creation.rank_weights"),
+                majority_rank=get_config("clan_creation.majority_rank", creating_clan=True),
+                rank_weights=get_config("clan_creation.rank_weights", creating_clan=True),
                 max_cats=member_amount[1]+3,
                 clan=self.group_ID
             )
@@ -2635,13 +2635,13 @@ class OtherClan:
             self.instructor.dead_for = randint(20, 200)
             self.instructor.status.group_history.insert(0, {"rank": instructor_rank, "group": self.group_ID, "moons_as": self.instructor.moons})
 
-            if grown_cats and get_config("clan_creation.ranks_needed.leader"):
+            if grown_cats and get_config("clan_creation.ranks_needed.leader", creating_clan=True):
                 self.new_leader(choice(grown_cats))
                 grown_cats.remove(self.leader)
-            if grown_cats and get_config("clan_creation.ranks_needed.deputy"):
+            if grown_cats and get_config("clan_creation.ranks_needed.deputy", creating_clan=True):
                 self.new_deputy(choice(grown_cats))
                 grown_cats.remove(self.deputy)
-            if grown_cats and get_config("clan_creation.ranks_needed.medicine_cat"):
+            if grown_cats and get_config("clan_creation.ranks_needed.medicine_cat", creating_clan=True):
                 self.new_medicine_cat(choice(grown_cats))
                 grown_cats.remove(self.medicine_cat)
             member_amount = randint(member_amount[0], member_amount[1])

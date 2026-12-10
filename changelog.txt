@@ -12,6 +12,7 @@ Fixes:
 - Try for kits on a cat whose mate is too young (under 15 moons) didn't say why no kits came. It says so now (a player report)
 - Other Clans' healers at the Moonplace crashed the game when the Clan's modded suffixes were off (a player report)
 - Visions, dreams and signs in some patrols, thoughts and events could show a broken pronoun tag instead of the cat's pronoun (a player report, a Clangen bug)
+- Cruel Season founding cards (like Small Paws) changed every other Clan too in multiclan, so they all started as kits with no leader. They only change the player's Clan now (a player report)
 
 <strong>Buttergen v0.4-dev.27</strong>
 
