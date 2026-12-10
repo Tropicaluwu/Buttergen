@@ -4,7 +4,7 @@ A Warrior Cats game where you play as your own cat, every cat has real, inherita
 
 Updated December 10, 2026.
 
-**This is the dev branch:** the newest features, before they're ready for a stable version. To download it, check that the branch button above the files says **dev**, then use the green **Code** button. For the stable version, go to the [main page](https://github.com/Tropicaluwu/Buttergen).
+**This is the dev branch:** the newest features, before they're ready for a stable version. On Windows, get the [dev build app](#windows-the-app). To run it from source instead, check that the branch button above the files says **dev**, then use the green **Code** button. For the stable version, go to the [main page](https://github.com/Tropicaluwu/Buttergen).
 
 **Buttergen is in early development.** Things will change, and there may be bugs. If you find one, please report it on the [Issues page](https://github.com/Tropicaluwu/Buttergen/issues).
 
@@ -14,13 +14,15 @@ I ask that if you make a fork or a version of this mod built off of my code, you
 
 ## How to play
 
-On Windows you can download Buttergen as an app. On Mac and Linux (or if the app doesn't work on your PC), it runs from its source code: you install **uv**, and after that, starting the game is a double-click (or one command on Linux).
+**On Windows, download the app** (just below). There's nothing to install, it updates itself, and you don't need the source code or uv.
 
-Jump to: [Windows, the easy way](#windows-the-easy-way-no-setup) | [Windows (run.bat)](#windows-runbat) | [Mac](#mac) | [Linux](#linux) | [Updating](#updating-to-a-new-version) | [Problems](#if-something-goes-wrong)
+**On Mac or Linux** (or if the app won't start on your PC), the game runs from its source code: see [Running from source](#running-from-source).
+
+Jump to: [Windows app](#windows-the-app) | [Running from source](#running-from-source): [Windows (run.bat)](#windows-runbat), [Mac](#mac), [Linux](#linux) | [Updating](#updating-to-a-new-version) | [Problems](#if-something-goes-wrong)
 
 ---
 
-### Windows: the easy way (no setup)
+### Windows: the app
 
 1. [Download the newest dev build](https://github.com/Tropicaluwu/Buttergen/releases/download/dev-latest/Buttergen_Win64.zip).
 2. Find the zip in your Downloads, right-click it and choose **Extract All**. Put the **Buttergen** folder somewhere easy to find, like your Documents (not in Program Files).
@@ -31,7 +33,9 @@ Jump to: [Windows, the easy way](#windows-the-easy-way-no-setup) | [Windows (run
 
 **Where are my Clans?** In the **Buttergen** folder, double-click **Open saves folder**. A window opens with your Clans in it. They aren't inside the game folder, so updating or deleting the game never touches them.
 
-If Windows blocks the app completely (Smart App Control), use [run.bat](#windows-runbat) instead.
+**The game closed by itself?** Double-click **Open saves folder**, go up one folder (click the folder name before **saves** in the address bar) and open **logs**. Send the newest file there with your bug report.
+
+If the app won't start on your PC, you can still play from the source code with [run.bat](#windows-runbat) instead.
 
 #### I already have Clans from run.bat. How do I bring them along?
 
@@ -47,6 +51,10 @@ You only do this **one time**. It copies your Clans, so your old game keeps them
 Keep your old game folder until you've seen your Clans in the new one.
 
 ---
+
+## Running from source
+
+For Mac and Linux, or for Windows if the app won't start. If the Windows app works for you, you can skip all of this.
 
 You need an internet connection the first time you start the game with any of the ways below: uv downloads the right version of Python and everything the game needs.
 
