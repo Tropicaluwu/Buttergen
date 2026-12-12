@@ -2019,4 +2019,4 @@ def calculate_size(cat):
         height = round(cat.phenotype.shoulder_height - (difference * step), 2)
         return height
 
-    return cat.phenotype.shoulder_height
+    return cat.phenotype.shoulder_height
