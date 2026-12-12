@@ -1,6 +1,7 @@
 """BUTTERGEN: edit the other Clans' name, symbol, temperament and relations, and add or remove Clans
 (player suggestions), from Clan Allegiances. Changes only apply on Done."""
 
+import traceback
 from random import choice
 
 import pygame
@@ -324,3 +325,4 @@ class OtherClanEditorWindow(EditorWindowBase):
                 self.on_close()
             except Exception as error:  # pylint: disable=broad-except
                 print("Other Clan editor: on_close failed:", error)
+                traceback.print_exc()

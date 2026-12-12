@@ -1,3 +1,13 @@
+<strong>Buttergen v0.4-dev.30</strong>
+
+A development build, so keep a copy of your saves folder before playing.
+
+Fixes:
+- Making a Clan with the Bridge camp crashed the game, because the game looked for camp art that doesn't exist (a Lifegen Genetics player report)
+- In multi Clan mode, pressing Done in Edit other Clans left Clan Allegiances blank, and clicking anything then crashed the game (a player report)
+- Saying yes when a cat asked the player's cat to be mates didn't show a new mate ceremony at the next moon (a player report)
+- With Randomize relationship values on, a new Clan's cats started out with feelings about cats in other Clans they had never met. They start as strangers now, and family still knows each other (a player suggestion)
+
 <strong>Buttergen v0.4-dev.29</strong>
 
 A development build, so keep a copy of your saves folder before playing.

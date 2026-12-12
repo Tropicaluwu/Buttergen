@@ -104,8 +104,11 @@ def rebuild_top_menu_buttons():
         if menu_buttons.get(name):
             menu_buttons[name].kill()
 
+    # BUTTERGEN: the mute buttons are made by rebuild_mute, not here, so they carry over (a rebuild from
+    # the other Clan editor dropped them and the screen couldn't show them again, a player report)
+    mute = {k: menu_buttons[k] for k in ("mute_button", "unmute_button") if k in menu_buttons}
     # menu buttons are used very often, so they are generated here.
-    menu_buttons = dict()
+    menu_buttons = dict(mute)
     # they have to be added individually as some of them rely on others in anchors
     if mode != "classic":
         x_pos = 214

@@ -869,7 +869,13 @@ def resolve_choice(c, option):
         from scripts.events_module.relationship.romantic_events import confess
 
         answer = None if option == choices.DECIDE else option == YES
-        confess(Cat.fetch_cat(c["cat"]), _you(), answer, show_no=True)
+        cat = Cat.fetch_cat(c["cat"])
+        confess(cat, _you(), answer, show_no=True)
+        if cat and cat.ID in _you().mate:
+            # the next moon shows a gain_mate ceremony, like Lifegen's mate prompt (events.check_gain_mate)
+            from scripts.game_structure.game.switches import Switch, switch_set_value
+
+            switch_set_value(Switch.accept, True)
         return option
     cat, deputy = Cat.fetch_cat(c["cat"]), Cat.fetch_cat(c["deputy"])
     if option == choices.DECIDE:

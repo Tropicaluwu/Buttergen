@@ -1,7 +1,7 @@
 import os
 
 
-from random import randint, random
+from random import randint
 from typing import TYPE_CHECKING
 
 import ujson
@@ -86,7 +86,11 @@ def init_all_relationships(cat: "Cat"):
                     and the_cat.status.get_last_living_group() != cat.status.group_ID
                 ):
                     pass
-                elif (randint(1, 20) == 1 or (cat.status.group_ID != the_cat.status.group_ID and random() < 0.8)) and romance < 1:
+                elif cat.status.group_ID != the_cat.status.group_ID:
+                    # BUTTERGEN: cats from another Clan (or outside the Clans) haven't met yet, so they
+                    # start with no feelings (family still gets its usual start below)
+                    pass
+                elif randint(1, 20) == 1 and romance < 1:
                     like += randint(-25, 5)
                     respect += randint(-10, 15)
                     trust += randint(-15, 5)
