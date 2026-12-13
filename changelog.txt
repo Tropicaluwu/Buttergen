@@ -1,3 +1,11 @@
+<strong>Buttergen v0.3.16</strong>
+
+Fixes:
+- The profile could crash when flipping through cats with Next Cat, on a cat whose parent was missing from the save (a player report)
+- In the cat maker, picking an eye color re-rolled the white patches (a Lifegen Genetics player report)
+- With "only use my names" on for Clan names, other Clans still got the game's names, and two Clans could end up with the same name (a Lifegen Genetics player report)
+- In Predict offspring, the frame around a clicked kit showed up away from the kit (a player report)
+
 <strong>Buttergen v0.3.15</strong>
 
 New:
